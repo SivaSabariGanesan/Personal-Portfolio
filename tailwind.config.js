@@ -7,22 +7,23 @@ export default {
   theme: {
     extend: {
       colors: {
-        bg:      '#1F2229',
-        card:    '#2A2E3A',
-        border:  '#4B5565',
-        accent:  '#A786EA',
-        hover:   '#8B5CF6',
-        muted:   '#687280',
-        text:    '#E2E8F0',
-        'card-dark': '#232830',
+        bg: '#282C33',
+        primary: '#C778DD',
+        accent: '#C778DD',
+        gray: '#ABB2BF',
+        muted: '#ABB2BF',
+        white: '#FFFFFF',
+        text: '#ABB2BF',
+        border: '#ABB2BF',
+        card: '#282C33',
+        'card-dark': '#282C33',
       },
       fontFamily: {
-        mono: ['"JetBrains Mono"', '"Fira Code"', '"DM Mono"', 'monospace'],
+        mono: ['"Fira Code"', '"JetBrains Mono"', 'monospace'],
       },
       animation: {
         'blink': 'blink 1.2s step-end infinite',
-        'fade-in': 'fadeIn 0.6s ease forwards',
-        'slide-down': 'slideDown 0.3s ease forwards',
+        'fade-in': 'fadeIn 0.5s ease forwards',
       },
       keyframes: {
         blink: {
@@ -30,20 +31,9 @@ export default {
           '50%': { opacity: '0' },
         },
         fadeIn: {
-          from: { opacity: '0', transform: 'translateY(10px)' },
+          from: { opacity: '0', transform: 'translateY(8px)' },
           to: { opacity: '1', transform: 'translateY(0)' },
         },
-        slideDown: {
-          from: { opacity: '0', transform: 'translateY(-8px)' },
-          to: { opacity: '1', transform: 'translateY(0)' },
-        },
-      },
-      backgroundImage: {
-        'dot-pattern': 'radial-gradient(circle, #4B5565 1px, transparent 1px)',
-      },
-      backgroundSize: {
-        'dot-sm': '20px 20px',
-        'dot-md': '28px 28px',
       },
     },
   },

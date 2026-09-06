@@ -1,202 +1,169 @@
 // src/pages/AboutMe.jsx
-import heroPortrait from '../assets/hero_portrait.jpg';
+import React from 'react';
+import developerIllustration from '../assets/developer_illustration.jpg';
 import SkillTable from '../components/SkillTable';
 import { funFacts } from '../data/skills';
+import { PageHeader, SectionHeader, DotGrid, OverlappingSquares } from '../components/GeometricDecorations';
 import { GraduationCap, Briefcase, MapPin } from 'lucide-react';
 
-function TimelineItem({ icon: Icon, title, subtitle, period, points, accent = false }) {
+function TimelineItem({ icon: Icon, title, subtitle, period, points }) {
   return (
-    <div className="flex gap-4 group">
-      <div className="flex flex-col items-center">
-        <div
-          className={`p-2 rounded-lg border flex-shrink-0 transition-colors ${
-            accent
-              ? 'border-accent/40 bg-accent/10 text-accent'
-              : 'border-border bg-card-dark text-muted group-hover:border-accent/40 group-hover:text-accent'
-          }`}
-        >
-          <Icon size={16} />
-        </div>
-        <div className="w-px flex-1 bg-border/30 mt-2" />
-      </div>
-
-      <div className="pb-8 flex-1">
-        <div className="flex flex-wrap items-start justify-between gap-2 mb-1">
-          <div>
-            <h3 className="text-text font-bold text-sm">{title}</h3>
-            <p className="text-accent text-xs mt-0.5">{subtitle}</p>
+    <div className="border border-gray bg-bg p-5 mb-4 hover:border-primary transition-colors">
+      <div className="flex flex-wrap items-start justify-between gap-2 mb-3">
+        <div className="flex items-center gap-3">
+          <div className="p-2 border border-primary text-primary">
+            <Icon size={16} />
           </div>
-          <span className="text-muted text-xs bg-card border border-border/50 rounded-full px-2.5 py-0.5 whitespace-nowrap">
-            {period}
-          </span>
+          <div>
+            <h3 className="text-white font-bold text-base">{title}</h3>
+            <p className="text-gray text-xs">{subtitle}</p>
+          </div>
         </div>
-
-        {points && (
-          <ul className="mt-3 flex flex-col gap-1.5">
-            {points.map((pt, i) => (
-              <li key={i} className="flex items-start gap-2 text-muted text-xs leading-relaxed">
-                <span className="text-accent/60 mt-0.5 flex-shrink-0">▸</span>
-                {pt}
-              </li>
-            ))}
-          </ul>
-        )}
+        <span className="text-gray text-xs border border-gray px-2 py-1">
+          {period}
+        </span>
       </div>
+
+      {points && (
+        <ul className="mt-3 flex flex-col gap-1.5 border-t border-gray/20 pt-3">
+          {points.map((pt, i) => (
+            <li key={i} className="flex items-start gap-2 text-gray text-xs sm:text-sm leading-relaxed">
+              <span className="text-primary mt-0.5 flex-shrink-0">&gt;</span>
+              <span>{pt}</span>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }
 
 export default function AboutMe() {
   return (
-    <main className="py-12 md:py-16">
+    <main className="py-10 md:py-14">
       <div className="max-w-6xl mx-auto px-4 md:px-8">
 
-        {/* Page Header */}
-        <h1 className="text-accent font-bold text-2xl md:text-3xl mb-10">#about-me</h1>
+        {/* Page Header: /about-me Who am I? */}
+        <PageHeader title="about-me" subtitle="Who am I?" />
 
-        {/* Profile Section */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
-          {/* Photo */}
-          <div className="relative flex justify-center md:justify-start md:col-span-1">
-            <div className="absolute -top-3 -left-3 w-full h-full border border-accent/20 rounded-2xl pointer-events-none" />
-            <div className="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-accent/50 rounded-tl-sm z-10" />
-            <div className="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-accent/30 rounded-br-sm z-10" />
-            <img
-              src={heroPortrait}
-              alt="Siva Sabari Ganesan"
-              className="w-48 md:w-full rounded-2xl border border-border/50 object-cover"
-              style={{ aspectRatio: '3/4', maxHeight: '380px' }}
-            />
+        {/* Top Bio Section with Developer Illustration */}
+        <section className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-center mb-20">
+          {/* Left: Bio Text */}
+          <div className="md:col-span-7 flex flex-col items-start">
+            <h2 className="text-white text-lg md:text-xl font-bold mb-4">
+              Hello, i'm Siva!
+            </h2>
+
+            <p className="text-gray text-sm md:text-base leading-relaxed mb-4">
+              I'm a self-taught full-stack and front-end developer based in Chennai, India.
+              I can develop responsive websites from scratch and raise them into modern,
+              clean, and user-friendly web experiences.
+            </p>
+
+            <p className="text-gray text-sm md:text-base leading-relaxed mb-6">
+              Transforming creativity and system architecture into elegant web platforms
+              has been my passion. I've built platforms serving over 13,000+ users,
+              engineered high-concurrency payment and ticketing systems, and competed
+              in 14+ national hackathons. I always strive to master the newest technologies.
+            </p>
+
+            <div className="flex items-center gap-2 text-gray text-xs">
+              <MapPin size={14} className="text-primary" />
+              <span>Chennai, Tamil Nadu, India</span>
+            </div>
           </div>
 
-          {/* Bio */}
-          <div className="md:col-span-2">
-            <h2 className="text-text font-bold text-xl md:text-2xl mb-1">
-              Siva Sabari Ganesan A
-            </h2>
-            <div className="flex items-center gap-1.5 text-muted text-xs mb-4">
-              <MapPin size={11} className="text-accent" />
-              <span>Chennai, India</span>
-              <span className="text-border mx-1">·</span>
-              <span>Full Stack Developer</span>
+          {/* Right: Illustration */}
+          <div className="md:col-span-5 flex justify-center md:justify-end relative">
+            <div className="relative w-full max-w-[300px] sm:max-w-[340px]">
+              {/* Dot grid */}
+              <div className="absolute -top-4 -left-4 z-20 pointer-events-none">
+                <DotGrid rows={5} cols={5} />
+              </div>
+
+              {/* Purple frame */}
+              <div className="absolute -bottom-4 -right-4 w-28 h-28 border border-primary pointer-events-none z-0" />
+
+              {/* Image box */}
+              <div className="relative z-10 border border-gray overflow-hidden bg-bg">
+                <img
+                  src={developerIllustration}
+                  alt="Siva Sabari Ganesan"
+                  className="w-full h-auto object-cover object-center aspect-square"
+                />
+              </div>
             </div>
+          </div>
+        </section>
 
-            <p className="text-muted text-sm leading-relaxed mb-4">
-              I'm a final-year Computer Science student at Rajalakshmi Engineering College,
-              Chennai, building full-stack web applications with real-world impact.
-              I started coding out of curiosity and never stopped — I've shipped platforms
-              that handled 13,000+ users, integrated payment gateways, and built real-time
-              pipelines using WebSockets and Redis.
-            </p>
+        {/* #skills */}
+        <section className="mb-20">
+          <SectionHeader title="skills" className="mb-10" />
+          <SkillTable showDecorations={true} />
+        </section>
 
-            <p className="text-muted text-sm leading-relaxed mb-6">
-              My stack spans React, Next.js, Node.js, Django, FastAPI, and PostgreSQL.
-              I've also interned as a Full Stack Developer at WeDigi Studio, where I worked
-              on responsive interfaces, RESTful APIs, and production deployments.
-              When I'm not coding, you'll find me listening to music, exploring photography,
-              or participating in hackathons — I've competed in 14+ national-level ones.
-            </p>
+        {/* #my-fun-facts */}
+        <section className="mb-20">
+          <SectionHeader title="my-fun-facts" className="mb-10" />
 
-            {/* Quick stats */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              {[
-                { label: 'User Signups', value: '13K+' },
-                { label: 'Hackathons', value: '14+' },
-                { label: 'Projects', value: '9+' },
-                { label: 'CGPA', value: '7.16' },
-              ].map((stat) => (
-                <div key={stat.label} className="card-base rounded-xl text-center py-3">
-                  <div className="text-accent text-lg font-bold">{stat.value}</div>
-                  <div className="text-muted text-xs mt-0.5">{stat.label}</div>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            {/* Badges on left */}
+            <div className="lg:col-span-8 flex flex-wrap gap-3">
+              {funFacts.map((fact) => (
+                <div
+                  key={fact.text}
+                  className="border border-gray px-3 py-2 text-gray text-xs sm:text-sm hover:border-primary hover:text-white transition-colors cursor-default"
+                >
+                  <span className="mr-2">{fact.icon}</span>
+                  <span>{fact.text}</span>
                 </div>
               ))}
             </div>
-          </div>
-        </div>
 
-        {/* Timeline: Experience + Education */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
-          {/* Experience */}
+            {/* Geometric art on right */}
+            <div className="lg:col-span-4 relative hidden lg:flex items-center justify-center min-h-[160px]">
+              <div className="absolute top-2 left-6">
+                <OverlappingSquares />
+              </div>
+              <div className="absolute bottom-2 right-8">
+                <DotGrid rows={4} cols={5} />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Timeline: Experience & Education */}
+        <section className="grid grid-cols-1 md:grid-cols-2 gap-8">
           <div>
-            <h2 className="text-text font-bold text-base mb-6 flex items-center gap-2">
-              <span className="text-accent">#</span>experience
-            </h2>
+            <SectionHeader title="experience" className="mb-6" />
             <TimelineItem
               icon={Briefcase}
               title="Full Stack Developer Intern"
               subtitle="WeDigi Studio"
               period="Dec 2025 – Feb 2026"
-              accent
               points={[
-                'Built responsive React.js interfaces with pixel-perfect design fidelity',
-                'Developed RESTful APIs using FastAPI for core product features',
-                'Optimised API response times and PostgreSQL query performance',
-                'Deployed production apps using Coolify (self-hosted PaaS)',
-                'Collaborated with designers, product managers, and senior engineers',
+                'Engineered responsive React.js interfaces with pixel-perfect design precision',
+                'Developed performant FastAPI REST endpoints and optimized database schemas',
+                'Handled production builds and automated deployments via Coolify PaaS',
               ]}
             />
           </div>
 
-          {/* Education */}
           <div>
-            <h2 className="text-text font-bold text-base mb-6 flex items-center gap-2">
-              <span className="text-accent">#</span>education
-            </h2>
+            <SectionHeader title="education" className="mb-6" />
             <TimelineItem
               icon={GraduationCap}
               title="B.E. Computer Science"
               subtitle="Rajalakshmi Engineering College"
               period="Aug 2023 – May 2027"
               points={[
-                'CGPA: 7.16',
-                'Chennai, India',
-                'Focus: Full-stack development, system design, and DSA',
+                'Specializing in full-stack web platforms and system design',
+                'Website Lead for Titanium Fest (13,000+ registered users)',
+                '1st Place Winner at Saveetha Engineering College Hackathon',
               ]}
             />
-
-            <h2 className="text-text font-bold text-base mb-6 flex items-center gap-2">
-              <span className="text-accent">#</span>achievements
-            </h2>
-            <div className="flex flex-col gap-2">
-              {[
-                { icon: '🏆', text: '1st Place — Saveetha Engineering College Hackathon' },
-                { icon: '⚡', text: '14+ National-level hackathons participated' },
-                { icon: '🌐', text: 'Website Lead — Titanium Fest (13,000+ signups)' },
-                { icon: '⚙', text: 'Operational Head — DEVS-REC Tech Team' },
-              ].map((item, i) => (
-                <div
-                  key={i}
-                  className="flex items-start gap-3 card-base rounded-lg py-2.5 px-3 text-xs"
-                >
-                  <span className="flex-shrink-0">{item.icon}</span>
-                  <span className="text-muted">{item.text}</span>
-                </div>
-              ))}
-            </div>
           </div>
-        </div>
-
-        {/* Skills */}
-        <div className="mb-16">
-          <h2 className="text-accent font-bold text-xl md:text-2xl mb-6">#skills</h2>
-          <SkillTable />
-        </div>
-
-        {/* Fun Facts */}
-        <div>
-          <h2 className="text-accent font-bold text-xl md:text-2xl mb-6">#my-fun-facts</h2>
-          <div className="flex flex-wrap gap-2">
-            {funFacts.map((fact) => (
-              <span
-                key={fact.text}
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-border/60 bg-card text-muted text-xs hover:border-accent/50 hover:text-accent transition-all duration-150 cursor-default"
-              >
-                <span>{fact.icon}</span>
-                <span>{fact.text}</span>
-              </span>
-            ))}
-          </div>
-        </div>
+        </section>
 
       </div>
     </main>

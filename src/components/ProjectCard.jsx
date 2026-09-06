@@ -1,148 +1,144 @@
-import { ExternalLink } from 'lucide-react';
-import { Github, Figma } from './BrandIcons';
+// src/components/ProjectCard.jsx
+import React from 'react';
 
-// Visual icon placeholder for projects (used when no image is available)
-function ProjectThumbnail({ icon, color, title }) {
-  return (
-    <div
-      className="w-full h-36 md:h-44 rounded-lg flex items-center justify-center relative overflow-hidden"
-      style={{ backgroundColor: `${color}12` }}
-    >
-      {/* Dot grid */}
-      <div
-        className="absolute inset-0 opacity-20"
-        style={{
-          backgroundImage: `radial-gradient(circle, ${color} 1px, transparent 1px)`,
-          backgroundSize: '18px 18px',
-        }}
-      />
-      {/* Geometric lines */}
-      <div
-        className="absolute top-3 right-3 w-12 h-12 border border-current rounded-sm rotate-12 opacity-20"
-        style={{ color }}
-      />
-      <div
-        className="absolute bottom-3 left-3 w-6 h-6 border border-current rounded-sm -rotate-6 opacity-15"
-        style={{ color }}
-      />
-      {/* Icon */}
-      <span className="text-4xl relative z-10">{icon}</span>
-      {/* Title label */}
-      <div
-        className="absolute bottom-2 left-2 right-2 text-center text-xs font-mono opacity-40"
-        style={{ color }}
-      >
-        {title}
-      </div>
-    </div>
-  );
-}
-
-// Featured card (large, used in Projects page)
-export function FeaturedProjectCard({ project }) {
-  return (
-    <div className="card-base card-hover group rounded-xl flex flex-col md:flex-row gap-6">
-      {/* Thumbnail */}
-      <div className="md:w-80 flex-shrink-0">
-        <ProjectThumbnail
-          icon={project.icon}
-          color={project.color}
-          title={project.title}
-        />
-      </div>
-
-      {/* Content */}
-      <div className="flex-1 flex flex-col justify-between gap-4">
-        <div>
-          <div className="flex items-start justify-between gap-2 mb-2">
-            <div>
-              <h3 className="text-text font-bold text-base md:text-lg">{project.title}</h3>
-              <p className="text-accent text-xs mt-0.5">{project.subtitle}</p>
-            </div>
-          </div>
-
-          <p className="text-muted text-sm leading-relaxed mb-4">{project.description}</p>
-
-          {/* Stats */}
-          {project.stats && (
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-4">
-              {project.stats.map((stat) => (
-                <div key={stat.label} className="bg-bg border border-border/50 rounded-lg p-2 text-center">
-                  <div className="text-accent text-sm font-bold">{stat.value}</div>
-                  <div className="text-muted text-xs mt-0.5">{stat.label}</div>
-                </div>
-              ))}
-            </div>
-          )}
-
-          {/* Tags */}
-          <div className="flex flex-wrap gap-1.5">
-            {project.tags.map((tag) => (
-              <span key={tag} className="skill-tag">{tag}</span>
-            ))}
-          </div>
-        </div>
-
-        {/* Buttons */}
-        <div className="flex flex-wrap gap-2 pt-2 border-t border-border/40">
-          {project.live && (
-            <a href={project.live} target="_blank" rel="noreferrer" className="btn-outline text-xs py-1.5 px-3">
-              <ExternalLink size={12} /> Live ↗
-            </a>
-          )}
-          {project.github && (
-            <a href={project.github} target="_blank" rel="noreferrer" className="btn-ghost text-xs py-1.5 px-3">
-              <Github size={12} /> Github
-            </a>
-          )}
-          {project.figma && (
-            <a href={project.figma} target="_blank" rel="noreferrer" className="btn-ghost text-xs py-1.5 px-3">
-              <Figma size={12} /> Figma
-            </a>
-          )}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-// Standard preview card (used in home + projects grid)
+// Project Card (used in Complete Apps & Home Projects)
 export default function ProjectCard({ project }) {
-  return (
-    <div className="card-base card-hover group rounded-xl flex flex-col h-full">
-      {/* Thumbnail */}
-      <ProjectThumbnail
-        icon={project.icon}
-        color={project.color}
-        title={project.title}
-      />
+  const { title, description, tags, live, github, cached, icon, color = '#C778DD' } = project;
 
-      {/* Content */}
-      <div className="flex flex-col flex-1 gap-3 mt-4">
+  return (
+    <div className="border border-gray bg-bg flex flex-col h-full hover:border-white transition-colors duration-150">
+      {/* 1. Top Banner / Graphic */}
+      <div
+        className="w-full h-44 sm:h-48 border-b border-gray flex items-center justify-center relative overflow-hidden select-none"
+        style={{
+          background: `linear-gradient(135deg, #1E2229 0%, #282C33 100%)`,
+        }}
+      >
+        {/* Subtle grid pattern */}
+        <div
+          className="absolute inset-0 opacity-15"
+          style={{
+            backgroundImage: `radial-gradient(circle, ${color} 1px, transparent 1px)`,
+            backgroundSize: '16px 16px',
+          }}
+        />
+
+        {/* Decorative corner brackets */}
+        <div className="absolute top-2 left-2 w-3 h-3 border-t border-l border-gray/40" />
+        <div className="absolute top-2 right-2 w-3 h-3 border-t border-r border-gray/40" />
+        <div className="absolute bottom-2 left-2 w-3 h-3 border-b border-l border-gray/40" />
+        <div className="absolute bottom-2 right-2 w-3 h-3 border-b border-r border-gray/40" />
+
+        {/* Center Logo & Title Graphic */}
+        <div className="flex flex-col items-center gap-2 z-10">
+          <span className="text-4xl filter drop-shadow">{icon || '⚡'}</span>
+          <span
+            className="text-base sm:text-lg font-bold tracking-wider"
+            style={{ color: color || '#FFFFFF' }}
+          >
+            {title}
+          </span>
+        </div>
+      </div>
+
+      {/* 2. Middle Tech Stack Strip */}
+      <div className="px-3 py-2 border-b border-gray text-xs text-gray font-mono overflow-x-auto whitespace-nowrap scrollbar-hide">
+        {tags.join(' ')}
+      </div>
+
+      {/* 3. Card Body: Title, Description, Buttons */}
+      <div className="p-4 flex flex-col flex-1 justify-between gap-4">
         <div>
-          <h3 className="text-text font-bold text-sm">{project.title}</h3>
-          <p className="text-accent text-xs mt-0.5">{project.subtitle}</p>
+          <h3 className="text-white text-xl font-bold mb-2">{title}</h3>
+          <p className="text-gray text-sm leading-relaxed">{description}</p>
         </div>
 
-        <p className="text-muted text-xs leading-relaxed flex-1">{project.description}</p>
+        {/* Action Buttons with exact Elias labels */}
+        <div className="flex flex-wrap gap-3 pt-2">
+          {live && (
+            <a
+              href={live}
+              target="_blank"
+              rel="noreferrer"
+              className="btn-primary text-xs py-1.5 px-3"
+            >
+              Live &lt;~&gt;
+            </a>
+          )}
+          {cached && (
+            <a
+              href={cached}
+              target="_blank"
+              rel="noreferrer"
+              className="btn-secondary text-xs py-1.5 px-3"
+            >
+              Cached &gt;=
+            </a>
+          )}
+          {github && (
+            <a
+              href={github}
+              target="_blank"
+              rel="noreferrer"
+              className="btn-secondary text-xs py-1.5 px-3"
+            >
+              Github &lt;~&gt;
+            </a>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
 
-        {/* Tags */}
-        <div className="flex flex-wrap gap-1">
-          {project.tags.slice(0, 4).map((tag) => (
-            <span key={tag} className="skill-tag text-xs px-2 py-0.5">{tag}</span>
-          ))}
+// Small Project Card (used in #small-projects on Projects page)
+export function SmallProjectCard({ project }) {
+  const { title, description, tags, live, github, figma } = project;
+
+  return (
+    <div className="border border-gray bg-bg flex flex-col h-full hover:border-white transition-colors duration-150">
+      {/* Top Tech Header Strip */}
+      <div className="px-3 py-2 border-b border-gray text-xs text-gray font-mono overflow-x-auto whitespace-nowrap">
+        {tags.join(' ')}
+      </div>
+
+      {/* Body */}
+      <div className="p-4 flex flex-col flex-1 justify-between gap-3">
+        <div>
+          <h3 className="text-white text-lg font-bold mb-2">{title}</h3>
+          <p className="text-gray text-xs leading-relaxed">{description}</p>
         </div>
 
         {/* Buttons */}
-        <div className="flex gap-2 pt-2 border-t border-border/40">
-          {project.live && (
-            <a href={project.live} target="_blank" rel="noreferrer" className="btn-outline text-xs py-1 px-2.5">
-              <ExternalLink size={11} /> Live ↗
+        <div className="flex flex-wrap gap-2 pt-2">
+          {live && live !== '#' && (
+            <a
+              href={live}
+              target="_blank"
+              rel="noreferrer"
+              className="btn-primary text-xs py-1 px-3"
+            >
+              Live &lt;~&gt;
             </a>
           )}
-          {project.github && (
-            <a href={project.github} target="_blank" rel="noreferrer" className="btn-ghost text-xs py-1 px-2.5">
-              <Github size={11} /> Github
+          {github && (
+            <a
+              href={github}
+              target="_blank"
+              rel="noreferrer"
+              className="btn-secondary text-xs py-1 px-3"
+            >
+              Github &lt;~&gt;
+            </a>
+          )}
+          {figma && (
+            <a
+              href={figma}
+              target="_blank"
+              rel="noreferrer"
+              className="btn-secondary text-xs py-1 px-3"
+            >
+              Figma &lt;~&gt;
             </a>
           )}
         </div>

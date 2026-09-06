@@ -1,0 +1,68 @@
+// src/components/GeometricDecorations.jsx
+import React from 'react';
+
+// Geometric Logo Mark from Elias design
+export function LogoMark({ className = 'w-4 h-4', color = '#C778DD' }) {
+  return (
+    <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
+      <path d="M2 2H14V14H2V2Z" stroke={color} strokeWidth="1.5" />
+      <path d="M6 6H10V10H6V6Z" fill={color} />
+    </svg>
+  );
+}
+
+// 5x5 (or configurable) Dot Grid pattern
+export function DotGrid({ rows = 5, cols = 5, className = '' }) {
+  return (
+    <div
+      className={`grid gap-2 pointer-events-none select-none ${className}`}
+      style={{
+        gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`,
+        gridTemplateRows: `repeat(${rows}, minmax(0, 1fr))`,
+      }}
+    >
+      {Array.from({ length: rows * cols }).map((_, i) => (
+        <span key={i} className="w-1 h-1 rounded-full bg-gray/50 block" />
+      ))}
+    </div>
+  );
+}
+
+// Overlapping outlined squares (purple & gray)
+export function OverlappingSquares({ className = '' }) {
+  return (
+    <div className={`relative w-20 h-20 pointer-events-none select-none ${className}`}>
+      {/* Back purple square */}
+      <div className="absolute top-0 left-0 w-14 h-14 border border-primary" />
+      {/* Front gray square */}
+      <div className="absolute bottom-0 right-0 w-14 h-14 border border-gray/60" />
+    </div>
+  );
+}
+
+// Section Header with # prefix and horizontal accent line
+export function SectionHeader({ title, subtitle, line = true, className = '' }) {
+  return (
+    <div className={`flex items-center gap-4 ${className}`}>
+      <h2 className="text-white text-xl md:text-2xl font-bold flex items-center">
+        <span className="text-primary">#</span>
+        <span>{title}</span>
+      </h2>
+      {line && <div className="h-px bg-primary flex-1 max-w-[120px] sm:max-w-[240px] md:max-w-[320px]" />}
+      {subtitle && <span className="text-gray text-xs ml-2">{subtitle}</span>}
+    </div>
+  );
+}
+
+// Page Header with / prefix (e.g. /projects, /about-me, /contacts)
+export function PageHeader({ title, subtitle, className = '' }) {
+  return (
+    <div className={`mb-12 ${className}`}>
+      <h1 className="text-white text-2xl md:text-3xl font-bold flex items-center mb-2">
+        <span className="text-primary">/</span>
+        <span>{title}</span>
+      </h1>
+      {subtitle && <p className="text-gray text-xs md:text-sm">{subtitle}</p>}
+    </div>
+  );
+}

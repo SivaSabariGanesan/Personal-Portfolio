@@ -1,26 +1,35 @@
 // src/components/QuoteBlock.jsx
-export default function QuoteBlock() {
+import React from 'react';
+
+export default function QuoteBlock({
+  quote = "With great power comes great electricity bill",
+  author = "Dr. Who",
+}) {
   return (
-    <section className="py-8 md:py-12">
-      <div className="max-w-6xl mx-auto px-4 md:px-8">
-        <div className="relative card-base border-accent/30 rounded-2xl overflow-hidden">
-          {/* Subtle bg accent */}
-          <div className="absolute top-0 left-0 w-1 h-full bg-accent/40 rounded-l-2xl" />
+    <section className="py-12 md:py-16">
+      <div className="max-w-3xl mx-auto px-4 md:px-8">
+        <div className="flex flex-col items-end">
+          {/* Main Quote Container */}
+          <div className="w-full relative border border-gray p-6 md:p-8 text-center sm:text-left">
+            {/* Top-left quote symbol box */}
+            <div className="absolute -top-3.5 left-4 sm:left-6 bg-bg px-2 border border-gray text-gray text-2xl font-serif leading-none select-none">
+              &ldquo;
+            </div>
 
-          {/* Corner geo */}
-          <div className="absolute top-3 right-3 w-8 h-8 border border-accent/15 rounded-sm rotate-12" />
+            {/* Quote text */}
+            <p className="text-white text-base md:text-xl font-medium tracking-wide">
+              {quote}
+            </p>
 
-          <div className="pl-6 pr-4 py-6">
-            {/* Large quote mark */}
-            <div className="text-accent/60 text-6xl font-serif leading-none mb-2 select-none">"</div>
+            {/* Bottom-right quote symbol box */}
+            <div className="absolute -bottom-3.5 right-4 sm:right-6 bg-bg px-2 border border-gray text-gray text-2xl font-serif leading-none select-none">
+              &rdquo;
+            </div>
+          </div>
 
-            <blockquote className="text-text text-base md:text-lg font-mono leading-relaxed mb-4 max-w-2xl">
-              With great power comes great electricity bill.
-            </blockquote>
-
-            <footer className="text-muted text-xs">
-              — Dr. Who
-            </footer>
+          {/* Author Box */}
+          <div className="border border-gray border-t-0 px-4 py-2 text-gray text-sm md:text-base bg-bg">
+            - {author}
           </div>
         </div>
       </div>

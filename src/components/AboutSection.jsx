@@ -1,57 +1,56 @@
 // src/components/AboutSection.jsx
-import { ArrowRight } from 'lucide-react';
+import React from 'react';
 import { Link } from 'react-router-dom';
-import heroPortrait from '../assets/hero_portrait.jpg';
+import developerIllustration from '../assets/developer_illustration.jpg';
+import { DotGrid } from './GeometricDecorations';
 
 export default function AboutSection() {
   return (
-    <section id="about-me" className="py-12 md:py-16">
-      <div className="max-w-6xl mx-auto px-4 md:px-8">
-        {/* Heading */}
-        <h2 className="section-heading mb-8">#about-me</h2>
+    <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-center">
+      {/* Left side: Bio text */}
+      <div className="md:col-span-7 flex flex-col items-start">
+        <h3 className="text-gray text-base md:text-lg mb-6">
+          Hello, i'm Siva!
+        </h3>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
-          {/* Left — Photo */}
-          <div className="relative flex justify-center md:justify-start">
-            {/* Decorations */}
-            <div className="absolute -top-3 -left-3 w-full h-full border border-accent/20 rounded-2xl pointer-events-none" />
-            <div className="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-accent/50 rounded-tl-sm z-10" />
-            <div className="absolute bottom-6 right-0 w-4 h-4 border-b-2 border-r-2 border-accent/30 rounded-br-sm z-10" />
+        <p className="text-gray text-sm md:text-base leading-relaxed mb-4">
+          I'm a self-taught full-stack and front-end developer based in Chennai, India.
+          I can develop responsive websites from scratch and raise them into modern
+          user-friendly web experiences.
+        </p>
 
-            <img
-              src={heroPortrait}
-              alt="Siva Sabari Ganesan"
-              className="w-56 md:w-64 rounded-2xl border border-border/50 object-cover"
-              style={{ aspectRatio: '3/4' }}
-            />
+        <p className="text-gray text-sm md:text-base leading-relaxed mb-8">
+          Transforming my creativity and knowledge into websites has been my passion
+          for years. I have been helping various projects and clients establish their
+          presence online. I always strive to learn about the newest technologies and frameworks.
+        </p>
+
+        <Link to="/about-me" className="btn-primary">
+          Read more -&gt;
+        </Link>
+      </div>
+
+      {/* Right side: Developer Illustration with geometric art */}
+      <div className="md:col-span-5 flex justify-center md:justify-end relative">
+        <div className="relative w-full max-w-[280px] sm:max-w-[320px]">
+          {/* Dot matrix on top left */}
+          <div className="absolute -top-4 -left-4 z-20 pointer-events-none">
+            <DotGrid rows={5} cols={5} />
           </div>
 
-          {/* Right — Bio */}
-          <div>
-            <h3 className="text-text font-bold text-xl md:text-2xl mb-4">
-              Hey, I'm Siva! 👋
-            </h3>
+          {/* Overlapping purple square frame */}
+          <div className="absolute -bottom-4 -right-4 w-28 h-28 border border-primary pointer-events-none z-0" />
 
-            <p className="text-muted text-sm leading-relaxed mb-4">
-              I'm a final-year Computer Science student at Rajalakshmi Engineering College,
-              Chennai, and a self-taught full-stack developer. I started my journey out of
-              curiosity and fell in love with building scalable web applications that solve
-              real problems.
-            </p>
-
-            <p className="text-muted text-sm leading-relaxed mb-6">
-              I've built platforms that handled 13,000+ users, integrated real-time payment
-              gateways, and developed WebSocket pipelines — all while pursuing my degree.
-              I believe in shipping products that work, are clean, and make an impact.
-            </p>
-
-            <Link to="/about-me" className="btn-outline group">
-              More about me
-              <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
-            </Link>
+          {/* Illustration Container */}
+          <div className="relative z-10 border border-gray overflow-hidden bg-bg">
+            <img
+              src={developerIllustration}
+              alt="Siva Sabari Ganesan"
+              className="w-full h-auto object-cover object-center aspect-square"
+            />
           </div>
         </div>
       </div>
-    </section>
+    </div>
   );
 }

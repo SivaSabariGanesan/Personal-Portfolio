@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
+import SocialBar from './components/SocialBar';
 import Home from './pages/Home';
 import Projects from './pages/Projects';
 import AboutMe from './pages/AboutMe';
@@ -21,7 +22,8 @@ export default function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
-      <div className="min-h-screen flex flex-col bg-bg">
+      <div className="min-h-screen flex flex-col bg-bg text-text relative selection:bg-primary/30 selection:text-primary">
+        <SocialBar />
         <Navbar />
         <div className="flex-1">
           <Routes>

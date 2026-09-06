@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -7,15 +7,21 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    background-color: #282C33;
   }
 
   body {
-    @apply bg-bg text-text font-mono antialiased;
+    background-color: #282C33;
+    color: #ABB2BF;
+    font-family: 'Fira Code', 'JetBrains Mono', monospace;
+    -webkit-font-smoothing: antialiased;
     font-feature-settings: "liga" 1, "calt" 1;
+    margin: 0;
   }
 
   ::selection {
-    @apply bg-accent/30 text-accent;
+    background-color: rgba(199, 120, 221, 0.3);
+    color: #C778DD;
   }
 
   ::-webkit-scrollbar {
@@ -23,70 +29,95 @@
   }
 
   ::-webkit-scrollbar-track {
-    @apply bg-bg;
+    background-color: #282C33;
   }
 
   ::-webkit-scrollbar-thumb {
-    @apply bg-border rounded-full;
+    background-color: rgba(171, 178, 191, 0.4);
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    @apply bg-accent/60;
+    background-color: rgba(199, 120, 221, 0.7);
   }
 }
 
-@layer components {
-  .btn-outline {
-    @apply inline-flex items-center gap-2 px-4 py-2 text-sm border border-accent text-accent rounded-lg
-           hover:bg-accent/10 transition-all duration-200 font-mono cursor-pointer;
-  }
-
-  .btn-ghost {
-    @apply inline-flex items-center gap-2 px-4 py-2 text-sm border border-border text-muted rounded-lg
-           hover:border-accent hover:text-accent transition-all duration-200 font-mono cursor-pointer;
-  }
-
-  .section-heading {
-    @apply text-accent font-bold text-xl md:text-2xl mb-6;
-  }
-
-  .card-base {
-    @apply bg-card border border-border rounded-xl p-5 transition-all duration-200;
-  }
-
-  .card-hover {
-    @apply hover:border-accent/50 hover:bg-card/80;
-  }
-
-  .skill-tag {
-    @apply inline-flex items-center px-3 py-1 text-xs border border-border/70 bg-bg rounded-md
-           text-muted hover:border-accent/50 hover:text-accent transition-all duration-150;
-  }
-
-  .nav-link {
-    @apply text-sm text-muted hover:text-accent transition-colors duration-150 relative;
-  }
-
-  .nav-link-active {
-    @apply text-accent;
-  }
-
-  .geo-line {
-    @apply absolute border border-border/40;
-  }
+/* Elias Design Components (Pure Standard CSS) */
+.btn-primary,
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid #C778DD;
+  color: #FFFFFF;
+  background-color: transparent;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.875rem;
+  white-space: nowrap;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 150ms ease;
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
+.btn-primary:hover,
+.btn-outline:hover {
+  background-color: rgba(199, 120, 221, 0.2);
+}
 
-  .scrollbar-hide {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
+.btn-secondary,
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid #ABB2BF;
+  color: #ABB2BF;
+  background-color: transparent;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.875rem;
+  white-space: nowrap;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 150ms ease;
+}
 
-  .scrollbar-hide::-webkit-scrollbar {
-    display: none;
-  }
+.btn-secondary:hover,
+.btn-ghost:hover {
+  border-color: #FFFFFF;
+  color: #FFFFFF;
+  background-color: rgba(171, 178, 191, 0.1);
+}
+
+.card-elias,
+.card-base {
+  border: 1px solid #ABB2BF;
+  background-color: #282C33;
+  transition: all 150ms ease;
+}
+
+.card-hover:hover {
+  border-color: #C778DD;
+}
+
+/* Input fields matching Figma */
+.input-elias {
+  width: 100%;
+  background-color: transparent;
+  border: 1px solid #ABB2BF;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  color: #FFFFFF;
+  font-family: 'Fira Code', monospace;
+  transition: border-color 150ms ease;
+}
+
+.input-elias::placeholder {
+  color: rgba(171, 178, 191, 0.6);
+}
+
+.input-elias:focus {
+  outline: none;
+  border-color: #C778DD;
 }
