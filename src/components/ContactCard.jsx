@@ -1,61 +1,63 @@
 // src/components/ContactCard.jsx
 import React from 'react';
-import { Mail, Phone } from 'lucide-react';
-import { Linkedin } from './BrandIcons';
+import { Mail, MessageCircle, Phone } from 'lucide-react';
+import { Linkedin, Github } from './BrandIcons';
 
 export default function ContactCard() {
+  const contactLinks = [
+    {
+      label: 'Email',
+      value: 'asivasabariganesan@gmail.com',
+      href: 'mailto:asivasabariganesan@gmail.com',
+      icon: Mail,
+    },
+    {
+      label: 'LinkedIn',
+      value: 'linkedin.com/in/siva-sabari-ganesan',
+      href: 'https://linkedin.com/in/siva-sabari-ganesan-a-b3288a28b',
+      icon: Linkedin,
+    },
+    {
+      label: 'GitHub',
+      value: 'github.com/SivaSabariGanesan',
+      href: 'https://github.com/SivaSabariGanesan',
+      icon: Github,
+    },
+    {
+      label: 'Discord / Phone',
+      value: 'Let\'s connect! • +91-9360832153',
+      href: 'tel:+919360832153',
+      icon: MessageCircle,
+    },
+  ];
+
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-      {/* Left side info text */}
-      <div className="lg:col-span-7">
-        <p className="text-gray text-sm sm:text-base leading-relaxed max-w-lg font-sans">
-          I'm actively open to full-time engineering roles, high-impact projects, and freelance opportunities. Feel free to reach out directly via email or LinkedIn.
-        </p>
-      </div>
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      {contactLinks.map((item) => {
+        const Icon = item.icon;
+        return (
+          <a
+            key={item.label}
+            href={item.href}
+            target={item.href.startsWith('http') ? '_blank' : undefined}
+            rel="noreferrer"
+            className="border border-border bg-card rounded-xl p-4 sm:p-5 flex items-center gap-4 hover:border-gold/50 transition-all duration-200 group"
+          >
+            <div className="p-2.5 rounded-lg bg-[#151B27] border border-border/80 text-gold flex-shrink-0 group-hover:scale-110 transition-transform">
+              <Icon size={18} />
+            </div>
 
-      {/* Right side contact box */}
-      <div className="lg:col-span-5 flex justify-start lg:justify-end">
-        <div className="border border-border/80 bg-card rounded-lg p-5 w-full max-w-sm shadow-lg">
-          <div className="text-white font-bold text-sm mb-4 font-mono flex items-center justify-between">
-            <span>Direct Channels</span>
-            <span className="w-2 h-2 rounded-full bg-emerald-400 inline-block animate-pulse" />
-          </div>
-
-          <div className="flex flex-col gap-3 text-xs sm:text-sm text-gray">
-            <a
-              href="mailto:asivasabariganesan@gmail.com"
-              className="flex items-center gap-3 p-2 rounded hover:bg-primary/10 hover:text-white transition-colors"
-            >
-              <div className="p-1.5 rounded bg-primary/10 text-accent">
-                <Mail size={15} />
+            <div className="flex-1 min-w-0 font-mono">
+              <div className="text-white font-bold text-xs sm:text-sm mb-0.5 group-hover:text-gold transition-colors">
+                {item.label}
               </div>
-              <span className="truncate font-mono">asivasabariganesan@gmail.com</span>
-            </a>
-
-            <a
-              href="https://linkedin.com/in/siva-sabari-ganesan-a-b3288a28b"
-              target="_blank"
-              rel="noreferrer"
-              className="flex items-center gap-3 p-2 rounded hover:bg-primary/10 hover:text-white transition-colors"
-            >
-              <div className="p-1.5 rounded bg-primary/10 text-accent">
-                <Linkedin size={15} />
+              <div className="text-muted text-xs truncate">
+                {item.value}
               </div>
-              <span className="truncate font-mono">siva-sabari-ganesan</span>
-            </a>
-
-            <a
-              href="tel:+919360832153"
-              className="flex items-center gap-3 p-2 rounded hover:bg-primary/10 hover:text-white transition-colors"
-            >
-              <div className="p-1.5 rounded bg-primary/10 text-accent">
-                <Phone size={15} />
-              </div>
-              <span className="font-mono">+91-9360832153</span>
-            </a>
-          </div>
-        </div>
-      </div>
+            </div>
+          </a>
+        );
+      })}
     </div>
   );
 }

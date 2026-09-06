@@ -2,7 +2,7 @@
 import React from 'react';
 
 // Geometric Logo Mark
-export function LogoMark({ className = 'w-4 h-4', color = '#6366F1' }) {
+export function LogoMark({ className = 'w-4 h-4', color = '#E5A93C' }) {
   return (
     <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
       <path d="M2 2H14V14H2V2Z" stroke={color} strokeWidth="1.5" />

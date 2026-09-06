@@ -1,30 +1,38 @@
 // src/components/ProjectGrid.jsx
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
 import ProjectCard from './ProjectCard';
 import { featuredProjects } from '../data/projects';
-import { SectionHeader } from './GeometricDecorations';
 
 export default function ProjectGrid() {
   return (
-    <section id="projects" className="py-8 md:py-12">
+    <section id="projects" className="py-10 md:py-14">
       <div className="max-w-6xl mx-auto px-4 md:px-8">
-        {/* Section Header with View all ~~> */}
+        {/* Section Header */}
         <div className="flex items-center justify-between gap-4 mb-8">
-          <SectionHeader title="projects" />
+          <div className="flex items-center gap-3">
+            <h2 className="text-white text-xl sm:text-2xl font-bold font-mono">
+              <span className="text-gold mr-1">#</span>projects
+            </h2>
+            <span className="text-muted text-xs sm:text-sm font-mono">
+              Some things I've built.
+            </span>
+          </div>
+
           <Link
             to="/projects"
-            className="text-muted hover:text-accent transition-colors text-xs sm:text-sm font-mono whitespace-nowrap flex items-center gap-1 group"
+            className="text-muted hover:text-gold transition-colors text-xs sm:text-sm font-mono flex items-center gap-1.5 group"
           >
             <span>View all</span>
-            <span className="group-hover:translate-x-0.5 transition-transform">~~&gt;</span>
+            <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
           </Link>
         </div>
 
-        {/* 3 Projects Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {featuredProjects.slice(0, 3).map((project) => (
-            <ProjectCard key={project.id} project={project} />
+        {/* 3 Projects Cards Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {featuredProjects.slice(0, 3).map((project, idx) => (
+            <ProjectCard key={project.id} project={project} index={idx} />
           ))}
         </div>
       </div>
