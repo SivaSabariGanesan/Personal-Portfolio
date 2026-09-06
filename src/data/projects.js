@@ -1,0 +1,118 @@
+// src/data/projects.js
+
+export const featuredProjects = [
+  {
+    id: 'titanium-fest',
+    title: 'Titanium Fest',
+    subtitle: 'Event Management Platform',
+    description:
+      'A full-stack event management platform built for Rajalakshmi Engineering College, handling 13,000+ user signups and 4,700+ registrations with real-time QR gate-pass validation and PayU payment integration.',
+    stats: [
+      { label: 'User Signups', value: '13,000+' },
+      { label: 'Registrations', value: '4,700+' },
+      { label: 'Payments', value: '1,900+' },
+      { label: 'QR Scans', value: '3,400+' },
+    ],
+    tags: ['Next.js', 'PostgreSQL', 'PayU', 'QR Systems', 'JWT'],
+    live: 'https://titaniumfest.com',
+    github: 'https://github.com/SivaSabariGanesan',
+    figma: null,
+    color: '#A786EA',
+    icon: '🎪',
+  },
+  {
+    id: 'kiosk-app',
+    title: 'Kiosk Web Application',
+    subtitle: 'Browser-Based Digital Kiosk',
+    description:
+      'A browser-based digital kiosk for student purchases and service access, featuring a real-time WebSocket + Redis transaction pipeline, Razorpay payment integration, and concurrent multi-user support.',
+    stats: [
+      { label: 'Payment Gateway', value: 'Razorpay' },
+      { label: 'Real-time', value: 'WebSocket' },
+      { label: 'Cache Layer', value: 'Redis' },
+      { label: 'Concurrent', value: 'Users' },
+    ],
+    tags: ['React.js', 'Django', 'PostgreSQL', 'Redis', 'WebSockets', 'Razorpay'],
+    live: null,
+    github: 'https://github.com/SivaSabariGanesan',
+    figma: null,
+    color: '#8B5CF6',
+    icon: '🖥️',
+  },
+  {
+    id: 'pms-devs',
+    title: 'PMS Devs',
+    subtitle: 'Project Management System',
+    description:
+      'A modular project management platform for structured task tracking, team collaboration, and workflow visibility, featuring role-based access control across Mentor, President, VP, and Lead roles.',
+    stats: [
+      { label: 'RBAC Roles', value: '4+' },
+      { label: 'Architecture', value: 'Modular' },
+      { label: 'Collaboration', value: 'Teams' },
+      { label: 'Stack', value: 'Full-Stack' },
+    ],
+    tags: ['React.js', 'Django', 'PostgreSQL', 'JWT', 'REST API'],
+    live: null,
+    github: 'https://github.com/SivaSabariGanesan',
+    figma: null,
+    color: '#6D69E8',
+    icon: '📋',
+  },
+];
+
+export const smallProjects = [
+  {
+    id: 'weather-app',
+    title: 'Weather App',
+    description: 'Real-time weather dashboard using OpenWeather API with location search.',
+    tags: ['React', 'API', 'CSS'],
+    icon: '🌤️',
+    live: '#',
+    github: 'https://github.com/SivaSabariGanesan',
+  },
+  {
+    id: 'qr-generator',
+    title: 'QR Generator',
+    description: 'Dynamic QR code generator with custom styling and download support.',
+    tags: ['React', 'Node.js', 'Canvas API'],
+    icon: '📱',
+    live: '#',
+    github: 'https://github.com/SivaSabariGanesan',
+  },
+  {
+    id: 'portfolio-v1',
+    title: 'Portfolio v1',
+    description: 'First iteration of my personal portfolio — HTML, CSS, vanilla JS.',
+    tags: ['HTML', 'CSS', 'JavaScript'],
+    icon: '🎨',
+    live: '#',
+    github: 'https://github.com/SivaSabariGanesan',
+  },
+  {
+    id: 'notes-app',
+    title: 'Notes App',
+    description: 'Markdown-based notes app with local storage persistence and tagging.',
+    tags: ['React', 'LocalStorage', 'Markdown'],
+    icon: '📝',
+    live: '#',
+    github: 'https://github.com/SivaSabariGanesan',
+  },
+  {
+    id: 'markdown-previewer',
+    title: 'Markdown Previewer',
+    description: 'Live markdown editor and previewer with syntax highlighting.',
+    tags: ['React', 'Marked.js', 'CSS'],
+    icon: '📄',
+    live: '#',
+    github: 'https://github.com/SivaSabariGanesan',
+  },
+  {
+    id: 'color-palette',
+    title: 'Color Palette Tool',
+    description: 'Generate, explore and export harmonious color palettes for projects.',
+    tags: ['JavaScript', 'CSS', 'Canvas'],
+    icon: '🎨',
+    live: '#',
+    github: 'https://github.com/SivaSabariGanesan',
+  },
+];
