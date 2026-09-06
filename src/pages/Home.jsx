@@ -3,55 +3,44 @@ import React from 'react';
 import Hero from '../components/Hero';
 import ProjectGrid from '../components/ProjectGrid';
 import SkillTable from '../components/SkillTable';
+import ExperienceTimeline from '../components/ExperienceTimeline';
 import AboutSection from '../components/AboutSection';
-import ContributionHeatmap from '../components/ContributionHeatmap';
 import ContactCard from '../components/ContactCard';
 
 export default function Home() {
   return (
     <main className="relative">
-      {/* Left Vertical Watermark Rail (visible on 2xl screens matching screenshot) */}
-      <aside className="hidden 2xl:flex fixed left-6 top-1/3 z-30 flex-col items-center gap-6 select-none pointer-events-none opacity-40">
-        <span className="text-[11px] font-mono text-muted">01</span>
-        <div className="h-16 w-px bg-border" />
-        <span
-          className="text-[10px] font-mono tracking-[0.25em] text-muted uppercase whitespace-nowrap"
-          style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}
-        >
-          BUILD • LEARN • IMPROVE
-        </span>
-      </aside>
-
-      {/* #home */}
+      {/* 01: Hero */}
       <Hero />
 
-      {/* #projects */}
+      {/* 02: Selected Work */}
       <ProjectGrid />
 
-      {/* #skills */}
+      {/* 03: Stack */}
       <SkillTable />
 
-      {/* #about */}
+      {/* 04: Experience Timeline */}
+      <ExperienceTimeline />
+
+      {/* 05: About */}
       <AboutSection />
 
-      {/* #activity */}
-      <section id="activity" className="py-10 md:py-14">
+      {/* 06: Contact */}
+      <section id="contact" className="py-20 md:py-28">
         <div className="max-w-6xl mx-auto px-4 md:px-8">
-          <ContributionHeatmap />
-        </div>
-      </section>
+          <div className="code-label text-[#6F737D] mb-3">006 — INQUIRIES</div>
+          
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#E8E8EA] font-sans leading-tight mb-4">
+            Have a project in mind?
+            <br />
+            <span className="text-[#9B8AFB]">Let's talk.</span>
+          </h2>
 
-      {/* #contact */}
-      <section id="contact" className="py-10 md:py-14">
-        <div className="max-w-6xl mx-auto px-4 md:px-8">
-          <div className="flex items-center gap-3 mb-8">
-            <h2 className="text-white text-xl sm:text-2xl font-bold font-mono">
-              <span className="text-gold mr-1">#</span>contact
-            </h2>
-            <span className="text-muted text-xs sm:text-sm font-mono">
-              Let's build something together.
-            </span>
-          </div>
+          <p className="text-sm sm:text-base text-[#A1A4AD] max-w-lg mb-8 font-sans">
+            I'm currently available for engineering roles, technical contract work,
+            and software collaboration. Drop me a note and I'll respond within 24 hours.
+          </p>
+
           <ContactCard />
         </div>
       </section>

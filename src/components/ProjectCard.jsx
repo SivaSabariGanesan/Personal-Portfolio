@@ -88,29 +88,29 @@ export function SmallProjectCard({ project }) {
   const { title, description, tags, live, github } = project;
 
   return (
-    <div className="border border-border bg-card rounded-xl p-5 flex flex-col justify-between h-full hover:border-gold/40 transition-colors">
+    <div className="border border-[#292C33] bg-[#14161A] rounded-lg p-5 flex flex-col justify-between h-full hover:border-[#383C45] transition-colors">
       <div>
-        <h4 className="text-white font-bold text-base font-mono mb-2">{title}</h4>
-        <p className="text-gray text-xs leading-relaxed mb-4">{description}</p>
+        <h4 className="text-[#E8E8EA] font-bold text-base font-sans mb-2">{title}</h4>
+        <p className="text-[#A1A4AD] text-xs leading-relaxed mb-4 font-sans">{description}</p>
       </div>
 
       <div>
         <div className="flex flex-wrap gap-1 mb-4">
           {tags.map((t) => (
-            <span key={t} className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-bg text-muted border border-border">
+            <span key={t} className="tag-tech text-[10px]">
               {t}
             </span>
           ))}
         </div>
-        <div className="flex items-center gap-2 pt-2 border-t border-border/60">
+        <div className="flex items-center gap-2 pt-2.5 border-t border-[#292C33]">
           {live && live !== '#' && (
-            <a href={live} target="_blank" rel="noreferrer" className="text-gold text-xs hover:underline flex items-center gap-1 font-mono">
+            <a href={live} target="_blank" rel="noreferrer" className="text-[#9B8AFB] hover:text-[#B4A7FF] text-xs flex items-center gap-1 font-mono">
               <span>Live</span>
               <ArrowUpRight size={12} />
             </a>
           )}
           {github && (
-            <a href={github} target="_blank" rel="noreferrer" className="text-slate-400 text-xs hover:text-white flex items-center gap-1 font-mono ml-auto">
+            <a href={github} target="_blank" rel="noreferrer" className="text-[#6F737D] text-xs hover:text-[#E8E8EA] flex items-center gap-1 font-mono ml-auto">
               <Github size={12} />
               <span>Code</span>
             </a>

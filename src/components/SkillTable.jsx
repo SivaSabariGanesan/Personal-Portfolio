@@ -1,84 +1,72 @@
 // src/components/SkillTable.jsx
 import React from 'react';
-import { Code2, Layout, Server, Database, Wrench, Shield } from 'lucide-react';
 
 export default function SkillTable() {
-  const skillCategories = [
+  const stackGroups = [
     {
-      label: 'Languages',
-      icon: Code2,
-      skills: ['Java', 'Python', 'SQL', 'JavaScript', 'TypeScript'],
+      category: 'Frontend',
+      items: ['React', 'Next.js', 'Tailwind CSS', 'TypeScript', 'JavaScript', 'HTML5', 'CSS3'],
     },
     {
-      label: 'Frontend',
-      icon: Layout,
-      skills: ['React.js', 'Next.js', 'Tailwind CSS', 'HTML5', 'CSS3'],
+      category: 'Backend',
+      items: ['Node.js', 'Express', 'Django', 'FastAPI', 'REST APIs', 'WebSockets'],
     },
     {
-      label: 'Backend',
-      icon: Server,
-      skills: ['Node.js', 'Express.js', 'Django', 'FastAPI'],
+      category: 'Database',
+      items: ['PostgreSQL', 'Redis', 'MongoDB', 'SQLite', 'Database Indexing'],
     },
     {
-      label: 'Databases',
-      icon: Database,
-      skills: ['PostgreSQL', 'Redis', 'MongoDB'],
-    },
-    {
-      label: 'Tools',
-      icon: Wrench,
-      skills: ['Git', 'GitHub', 'Docker', 'VS Code', 'Postman'],
-    },
-    {
-      label: 'Other',
-      icon: Shield,
-      skills: ['REST APIs', 'WebSockets', 'Authentication', 'System Design'],
+      category: 'Tools & DevOps',
+      items: ['Git', 'GitHub', 'Docker', 'VS Code', 'Postman', 'Linux', 'Coolify PaaS'],
     },
   ];
 
   return (
-    <section id="skills" className="py-10 md:py-14">
+    <section id="stack" className="py-16 md:py-20 border-b border-[#292C33]">
       <div className="max-w-6xl mx-auto px-4 md:px-8">
-        {/* Section Header */}
-        <div className="flex items-center gap-3 mb-8">
-          <h2 className="text-white text-xl sm:text-2xl font-bold font-mono">
-            <span className="text-gold mr-1">#</span>skills
+        
+        {/* Header */}
+        <div className="mb-10">
+          <div className="code-label text-[#6F737D] mb-1.5">003 — CAPABILITIES</div>
+          <h2 className="text-2xl sm:text-3xl font-bold text-[#E8E8EA] font-sans">
+            <span className="text-[#9B8AFB] font-mono mr-1.5">#</span>stack
           </h2>
-          <span className="text-muted text-xs sm:text-sm font-mono">
-            Technologies I work with.
-          </span>
+          <p className="text-xs sm:text-sm text-[#A1A4AD] mt-1 font-sans">
+            Technologies and tooling I use to architect and ship software.
+          </p>
         </div>
 
-        {/* 6 Bento Skill Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {skillCategories.map((category) => {
-            const Icon = category.icon;
-            return (
-              <div
-                key={category.label}
-                className="border border-border bg-card rounded-xl p-5 hover:border-gold/40 transition-colors"
-              >
-                {/* Category Header */}
-                <div className="flex items-center gap-2.5 text-white font-mono font-bold text-sm mb-4">
-                  <Icon size={16} className="text-gold" />
-                  <span>{category.label}</span>
-                </div>
+        {/* Clean Editorial Stack Layout */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {stackGroups.map((group) => (
+            <div
+              key={group.category}
+              className="border border-[#292C33] bg-[#14161A] rounded-lg p-5 flex flex-col justify-between"
+            >
+              <div>
+                <h3 className="font-mono text-xs font-bold text-[#E8E8EA] uppercase tracking-wider mb-4 pb-2 border-b border-[#292C33]">
+                  {group.category}
+                </h3>
 
-                {/* Skill Pills */}
-                <div className="flex flex-wrap gap-2 font-mono">
-                  {category.skills.map((skill) => (
+                <div className="flex flex-wrap gap-1.5">
+                  {group.items.map((tech) => (
                     <span
-                      key={skill}
-                      className="text-xs px-2.5 py-1 rounded bg-[#151B27] text-slate-300 border border-border/80 hover:border-gold/40 hover:text-white transition-colors"
+                      key={tech}
+                      className="tag-tech text-xs"
                     >
-                      {skill}
+                      {tech}
                     </span>
                   ))}
                 </div>
               </div>
-            );
-          })}
+
+              <div className="pt-4 mt-4 border-t border-[#292C33]/60 text-[10px] font-mono text-[#6F737D]">
+                <span>{group.items.length} TECHNOLOGIES</span>
+              </div>
+            </div>
+          ))}
         </div>
+
       </div>
     </section>
   );

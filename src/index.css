@@ -5,21 +5,21 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #0A0D14;
+    background-color: #0D0E11;
   }
 
   body {
-    background-color: #0A0D14;
-    color: #94A3B8;
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #0D0E11;
+    color: #A1A4AD;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
     -webkit-font-smoothing: antialiased;
     margin: 0;
     overflow-x: hidden;
   }
 
   ::selection {
-    background-color: rgba(229, 169, 60, 0.25);
-    color: #F3C76F;
+    background-color: rgba(155, 138, 251, 0.25);
+    color: #E8E8EA;
   }
 
   ::-webkit-scrollbar {
@@ -27,99 +27,103 @@
   }
 
   ::-webkit-scrollbar-track {
-    background-color: #0A0D14;
+    background-color: #0D0E11;
   }
 
   ::-webkit-scrollbar-thumb {
-    background-color: rgba(148, 163, 184, 0.2);
+    background-color: #292C33;
     border-radius: 9999px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background-color: rgba(229, 169, 60, 0.5);
+    background-color: #383C45;
   }
 }
 
-/* Gold & Dark Developer Buttons */
-.btn-gold {
+/* Minimal Developer UI Buttons & Components */
+.btn-action {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  padding: 0.65rem 1.25rem;
-  background-color: #E5A93C;
-  color: #0A0D14;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.85rem;
-  font-weight: 600;
-  border-radius: 0.375rem;
-  text-decoration: none;
-  cursor: pointer;
-  box-shadow: 0 2px 10px rgba(229, 169, 60, 0.2);
-  transition: all 150ms ease-in-out;
-}
-
-.btn-gold:hover {
-  background-color: #F3C76F;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 16px rgba(229, 169, 60, 0.35);
-}
-
-.btn-dark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 0.65rem 1.25rem;
-  background-color: #10141D;
-  border: 1px solid #1E2638;
-  color: #F8FAFC;
-  font-family: 'JetBrains Mono', monospace;
+  padding: 0.6rem 1.15rem;
+  background-color: #14161A;
+  border: 1px solid #292C33;
+  color: #E8E8EA;
+  font-family: 'Inter', sans-serif;
   font-size: 0.85rem;
   font-weight: 500;
   border-radius: 0.375rem;
   text-decoration: none;
   cursor: pointer;
-  transition: all 150ms ease-in-out;
-}
-
-.btn-dark:hover {
-  border-color: #E5A93C;
-  color: #E5A93C;
-  background-color: rgba(229, 169, 60, 0.05);
-  transform: translateY(-1px);
-}
-
-.btn-tag {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.25rem 0.6rem;
-  background-color: #151B27;
-  border: 1px solid #1E2638;
-  color: #94A3B8;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-  border-radius: 0.25rem;
   transition: all 120ms ease;
 }
 
-.btn-tag:hover {
-  border-color: rgba(229, 169, 60, 0.4);
-  color: #F8FAFC;
+.btn-action:hover {
+  background-color: #191B20;
+  border-color: #383C45;
+  color: #FFFFFF;
 }
 
-/* Terminal Cursor Blink */
-@keyframes terminalBlink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
+.btn-accent {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.25rem;
+  background-color: #9B8AFB;
+  color: #0D0E11;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border-radius: 0.375rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 120ms ease;
 }
 
-.cursor-blink {
-  display: inline-block;
-  width: 8px;
-  height: 15px;
-  background-color: #E5A93C;
-  animation: terminalBlink 1s infinite;
-  vertical-align: middle;
-  margin-left: 2px;
+.btn-accent:hover {
+  background-color: #B4A7FF;
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.6rem 1rem;
+  background-color: transparent;
+  color: #A1A4AD;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  border-radius: 0.375rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 120ms ease;
+}
+
+.btn-ghost:hover {
+  color: #E8E8EA;
+}
+
+.tag-tech {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.55rem;
+  background-color: #14161A;
+  border: 1px solid #292C33;
+  color: #A1A4AD;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  border-radius: 0.25rem;
+}
+
+/* Monospace technical label */
+.code-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: #6F737D;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
