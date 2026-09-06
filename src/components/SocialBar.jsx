@@ -4,9 +4,9 @@ import { Github, Linkedin, Figma } from './BrandIcons';
 
 export default function SocialBar() {
   return (
-    <div className="hidden lg:flex fixed left-4 xl:left-8 top-0 z-40 flex-col items-center gap-3">
+    <div className="hidden 2xl:flex fixed left-8 top-0 z-40 flex-col items-center gap-4">
       {/* Vertical line coming down from the top */}
-      <div className="w-px h-36 bg-gray/60" />
+      <div className="w-px h-32 bg-gradient-to-b from-transparent via-border-light to-primary/40" />
 
       {/* Social Icons */}
       <a

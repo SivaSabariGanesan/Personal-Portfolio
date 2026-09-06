@@ -23,30 +23,28 @@ export default function Contacts() {
   };
 
   return (
-    <main className="py-10 md:py-14">
+    <main className="py-8 md:py-12">
       <div className="max-w-6xl mx-auto px-4 md:px-8">
 
         {/* Page Header: /contacts */}
-        <PageHeader title="contacts" subtitle="Who am I? / Get in touch" />
+        <PageHeader title="contacts" subtitle="Direct channels, collaboration & opportunities" />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 mb-20 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 mb-16 items-start">
           
-          {/* Left Column: Freelance message + Form matching Figma Input components */}
+          {/* Left Column: Form */}
           <div className="lg:col-span-7">
-            <p className="text-gray text-sm md:text-base leading-relaxed mb-8">
-              I'm interested in freelance opportunities, full-time engineering roles,
-              and collaborative projects. However, if you have other requests or questions,
-              don't hesitate to contact me.
+            <p className="text-gray text-sm md:text-base leading-relaxed mb-6 font-sans">
+              I'm actively interested in full-time engineering roles, high-impact projects, and freelance opportunities. Whether you want to discuss system architecture, hire me, or just connect, send a note below!
             </p>
 
             {/* Contact Form */}
-            <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+            <form onSubmit={handleSubmit} className="flex flex-col gap-4 bg-card border border-border/80 rounded-lg p-6 shadow-xl">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <input
                     type="text"
                     required
-                    placeholder="Name"
+                    placeholder="Your Name"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     className="input-elias"
@@ -56,7 +54,7 @@ export default function Contacts() {
                   <input
                     type="email"
                     required
-                    placeholder="Email"
+                    placeholder="Email Address"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     className="input-elias"
@@ -68,7 +66,7 @@ export default function Contacts() {
                 <input
                   type="text"
                   required
-                  placeholder="Title"
+                  placeholder="Subject / Project Title"
                   value={formData.title}
                   onChange={(e) => setFormData({ ...formData, title: e.target.value })}
                   className="input-elias"
@@ -78,20 +76,20 @@ export default function Contacts() {
               <div>
                 <textarea
                   required
-                  rows={5}
-                  placeholder="Message"
+                  rows={4}
+                  placeholder="How can I help you?"
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                   className="input-elias resize-none"
                 />
               </div>
 
-              <div className="flex items-center gap-4">
+              <div className="flex items-center gap-4 pt-1">
                 <button type="submit" className="btn-primary">
-                  Send
+                  Send Message
                 </button>
                 {submitted && (
-                  <span className="text-primary text-xs font-mono">
+                  <span className="text-emerald-400 text-xs font-mono flex items-center gap-1">
                     ✓ Message received! I'll reply soon.
                   </span>
                 )}
@@ -99,55 +97,56 @@ export default function Contacts() {
             </form>
           </div>
 
-          {/* Right Column: Support me here & Message me here boxes */}
-          <div className="lg:col-span-5 flex flex-col gap-6 lg:items-end">
+          {/* Right Column: Support & Message boxes */}
+          <div className="lg:col-span-5 flex flex-col gap-4">
             
-            {/* Support me here box */}
-            <div className="border border-gray bg-bg p-4 w-full max-w-sm">
-              <div className="text-white font-bold text-sm mb-3">
-                Support me here
-              </div>
-              <p className="text-gray text-xs sm:text-sm leading-relaxed mb-2">
-                UPI / GPay: <span className="text-white font-mono">9360832153@okaxis</span>
-              </p>
-              <p className="text-gray text-xs">
-                Open source enthusiast & developer
-              </p>
-            </div>
-
             {/* Message me here box */}
-            <div className="border border-gray bg-bg p-4 w-full max-w-sm">
-              <div className="text-white font-bold text-sm mb-3">
-                Message me here
+            <div className="border border-border/80 bg-card rounded-lg p-5 shadow-lg">
+              <div className="text-white font-bold text-sm mb-3 font-mono flex items-center justify-between">
+                <span>Reach Out Directly</span>
+                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
               </div>
 
               <div className="flex flex-col gap-2.5 text-xs sm:text-sm text-gray">
                 <a
                   href="mailto:asivasabariganesan@gmail.com"
-                  className="flex items-center gap-2 hover:text-white transition-colors"
+                  className="flex items-center gap-2.5 p-2 rounded hover:bg-primary/10 hover:text-white transition-colors"
                 >
-                  <Mail size={16} className="text-primary flex-shrink-0" />
-                  <span className="truncate">asivasabariganesan@gmail.com</span>
+                  <Mail size={16} className="text-accent flex-shrink-0" />
+                  <span className="truncate font-mono">asivasabariganesan@gmail.com</span>
                 </a>
 
                 <a
                   href="https://linkedin.com/in/siva-sabari-ganesan-a-b3288a28b"
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center gap-2 hover:text-white transition-colors"
+                  className="flex items-center gap-2.5 p-2 rounded hover:bg-primary/10 hover:text-white transition-colors"
                 >
-                  <Linkedin size={16} className="text-primary flex-shrink-0" />
-                  <span className="truncate">siva-sabari-ganesan</span>
+                  <Linkedin size={16} className="text-accent flex-shrink-0" />
+                  <span className="truncate font-mono">siva-sabari-ganesan</span>
                 </a>
 
                 <a
                   href="tel:+919360832153"
-                  className="flex items-center gap-2 hover:text-white transition-colors"
+                  className="flex items-center gap-2.5 p-2 rounded hover:bg-primary/10 hover:text-white transition-colors"
                 >
-                  <Phone size={16} className="text-primary flex-shrink-0" />
-                  <span>+91-9360832153</span>
+                  <Phone size={16} className="text-accent flex-shrink-0" />
+                  <span className="font-mono">+91-9360832153</span>
                 </a>
               </div>
+            </div>
+
+            {/* Support me here box */}
+            <div className="border border-border/80 bg-card rounded-lg p-5 shadow-lg">
+              <div className="text-white font-bold text-sm mb-2 font-mono">
+                Support Open Source
+              </div>
+              <p className="text-gray text-xs sm:text-sm leading-relaxed mb-2 font-sans">
+                UPI / GPay: <span className="text-white font-mono bg-bg px-2 py-0.5 rounded border border-border/60">9360832153@okaxis</span>
+              </p>
+              <p className="text-muted text-xs font-sans">
+                Open source enthusiast & full-stack developer based in Chennai, India.
+              </p>
             </div>
 
           </div>

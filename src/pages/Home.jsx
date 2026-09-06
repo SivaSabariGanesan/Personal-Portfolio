@@ -18,25 +18,25 @@ export default function Home() {
       <ProjectGrid />
 
       {/* #skills */}
-      <section id="skills" className="py-12 md:py-16">
+      <section id="skills" className="py-8 md:py-12">
         <div className="max-w-6xl mx-auto px-4 md:px-8">
-          <SectionHeader title="skills" className="mb-10" />
+          <SectionHeader title="skills" className="mb-8" />
           <SkillTable showDecorations={true} />
         </div>
       </section>
 
       {/* #about-me */}
-      <section id="about-me" className="py-12 md:py-16">
+      <section id="about-me" className="py-8 md:py-12">
         <div className="max-w-6xl mx-auto px-4 md:px-8">
-          <SectionHeader title="about-me" className="mb-10" />
+          <SectionHeader title="about-me" className="mb-8" />
           <AboutSection />
         </div>
       </section>
 
       {/* #contacts */}
-      <section id="contacts" className="py-12 md:py-16">
+      <section id="contacts" className="py-8 md:py-12">
         <div className="max-w-6xl mx-auto px-4 md:px-8">
-          <SectionHeader title="contacts" className="mb-10" />
+          <SectionHeader title="contacts" className="mb-8" />
           <ContactCard />
         </div>
       </section>

@@ -1,53 +1,65 @@
 // src/components/AboutSection.jsx
 import React from 'react';
 import { Link } from 'react-router-dom';
-import developerIllustration from '../assets/developer_illustration.jpg';
+import heroPortrait from '../assets/hero_portrait.jpg';
 import { DotGrid } from './GeometricDecorations';
+import { ArrowRight, Terminal, Award, MapPin } from 'lucide-react';
 
 export default function AboutSection() {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-center">
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
       {/* Left side: Bio text */}
-      <div className="md:col-span-7 flex flex-col items-start">
-        <h3 className="text-gray text-base md:text-lg mb-6">
-          Hello, i'm Siva!
+      <div className="lg:col-span-7 flex flex-col items-start">
+        <div className="inline-flex items-center gap-1.5 text-xs text-accent font-mono mb-3">
+          <Terminal size={14} />
+          <span>who-am-i.md</span>
+        </div>
+
+        <h3 className="text-white text-xl sm:text-2xl font-bold mb-4 font-mono">
+          Hello, I'm <span className="text-primary">Siva</span>!
         </h3>
 
-        <p className="text-gray text-sm md:text-base leading-relaxed mb-4">
-          I'm a self-taught full-stack and front-end developer based in Chennai, India.
-          I can develop responsive websites from scratch and raise them into modern
-          user-friendly web experiences.
+        <p className="text-gray text-sm sm:text-base leading-relaxed mb-4 font-sans">
+          I'm a final-year Computer Science Engineering student and full-stack developer based in Chennai, India. I specialize in building end-to-end web platforms with React, Next.js, Django, and modern cloud deployment architectures.
         </p>
 
-        <p className="text-gray text-sm md:text-base leading-relaxed mb-8">
-          Transforming my creativity and knowledge into websites has been my passion
-          for years. I have been helping various projects and clients establish their
-          presence online. I always strive to learn about the newest technologies and frameworks.
+        <p className="text-gray text-sm sm:text-base leading-relaxed mb-6 font-sans">
+          From heading the website engineering for REC's flagship symposium (serving 13,000+ registered attendees) to winning collegiate hackathons, I enjoy architecting systems that solve real problems with high reliability.
         </p>
 
-        <Link to="/about-me" className="btn-primary">
-          Read more -&gt;
-        </Link>
+        <div className="flex flex-wrap items-center gap-4 mb-8">
+          <Link to="/about-me" className="btn-primary">
+            <span>Read more about me</span>
+            <ArrowRight size={14} />
+          </Link>
+          <div className="flex items-center gap-2 text-xs text-muted font-mono">
+            <MapPin size={13} className="text-accent" />
+            <span>Chennai, India</span>
+          </div>
+        </div>
       </div>
 
-      {/* Right side: Developer Illustration with geometric art */}
-      <div className="md:col-span-5 flex justify-center md:justify-end relative">
+      {/* Right side: Developer Photo with sleek frame */}
+      <div className="lg:col-span-5 flex justify-center lg:justify-end">
         <div className="relative w-full max-w-[280px] sm:max-w-[320px]">
-          {/* Dot matrix on top left */}
-          <div className="absolute -top-4 -left-4 z-20 pointer-events-none">
-            <DotGrid rows={5} cols={5} />
+          {/* Dot matrix on top right */}
+          <div className="absolute -top-3 -right-3 z-0 pointer-events-none opacity-40">
+            <DotGrid rows={4} cols={4} />
           </div>
 
-          {/* Overlapping purple square frame */}
-          <div className="absolute -bottom-4 -right-4 w-28 h-28 border border-primary pointer-events-none z-0" />
-
-          {/* Illustration Container */}
-          <div className="relative z-10 border border-gray overflow-hidden bg-bg">
-            <img
-              src={developerIllustration}
-              alt="Siva Sabari Ganesan"
-              className="w-full h-auto object-cover object-center aspect-square"
-            />
+          {/* Photo Container */}
+          <div className="relative z-10 rounded-lg overflow-hidden border border-border/80 bg-card shadow-xl group">
+            <div className="aspect-[4/5] overflow-hidden">
+              <img
+                src={heroPortrait}
+                alt="Siva Sabari Ganesan"
+                className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+            <div className="p-3 border-t border-border/70 bg-card-dark flex items-center justify-between text-xs text-gray font-mono">
+              <span>Siva Sabari Ganesan</span>
+              <span className="text-accent">REC '27</span>
+            </div>
           </div>
         </div>
       </div>

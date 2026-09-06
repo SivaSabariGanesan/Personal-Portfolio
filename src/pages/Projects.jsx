@@ -6,11 +6,11 @@ import { PageHeader, SectionHeader } from '../components/GeometricDecorations';
 
 export default function Projects() {
   return (
-    <main className="py-10 md:py-14">
+    <main className="py-8 md:py-12">
       <div className="max-w-6xl mx-auto px-4 md:px-8">
 
         {/* Page Header: /projects List of my projects */}
-        <PageHeader title="projects" subtitle="List of my projects" />
+        <PageHeader title="projects" subtitle="Production web platforms, client apps & open source tooling" />
 
         {/* #complete-apps */}
         <section className="mb-16">

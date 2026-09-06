@@ -20,43 +20,67 @@ export default function Navbar() {
   const languages = ['EN', 'RU', 'TA'];
 
   return (
-    <header className="sticky top-0 z-50 bg-bg/95 backdrop-blur-sm border-b border-transparent">
-      <div className="max-w-6xl mx-auto px-4 md:px-8 py-6 flex items-center justify-between">
+    <header className="sticky top-0 z-50 bg-bg/80 backdrop-blur-md border-b border-border/70 transition-all">
+      <div className="max-w-6xl mx-auto px-4 md:px-8 py-4 flex items-center justify-between">
         {/* Brand Logo */}
-        <Link to="/" className="flex items-center gap-2 text-white font-bold text-base hover:text-primary transition-colors">
+        <Link to="/" className="flex items-center gap-2.5 text-white font-bold text-base hover:text-accent transition-colors">
           <LogoMark className="w-4 h-4" />
-          <span>Siva</span>
+          <span className="font-mono tracking-tight">Siva</span>
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-8 text-sm">
-          {navLinks.map((item) => (
-            <NavLink
-              key={item.name}
-              to={item.path}
-              className={({ isActive }) =>
-                `transition-colors duration-150 ${
-                  isActive ? 'text-white font-medium' : 'text-gray hover:text-white'
-                }`
-              }
+        <div className="hidden md:flex items-center gap-8">
+          <nav className="flex items-center gap-6 text-sm font-mono">
+            {navLinks.map((item) => (
+              <NavLink
+                key={item.name}
+                to={item.path}
+                className={({ isActive }) =>
+                  `transition-colors duration-150 py-1 ${
+                    isActive ? 'text-white font-semibold' : 'text-gray hover:text-white'
+                  }`
+                }
+              >
+                <span className="text-accent mr-0.5">#</span>
+                <span>{item.name}</span>
+              </NavLink>
+            ))}
+          </nav>
+
+          {/* Social Icons for Laptop & Desktop */}
+          <div className="flex items-center gap-3 pl-4 border-l border-border/80">
+            <a
+              href="https://github.com/SivaSabariGanesan"
+              target="_blank"
+              rel="noreferrer"
+              className="text-gray hover:text-white transition-colors p-1"
+              aria-label="GitHub"
             >
-              <span className="text-primary font-bold">#</span>
-              <span>{item.name}</span>
-            </NavLink>
-          ))}
+              <Github size={17} />
+            </a>
+            <a
+              href="https://linkedin.com/in/siva-sabari-ganesan-a-b3288a28b"
+              target="_blank"
+              rel="noreferrer"
+              className="text-gray hover:text-white transition-colors p-1"
+              aria-label="LinkedIn"
+            >
+              <Linkedin size={17} />
+            </a>
+          </div>
 
           {/* Language Selector */}
           <div className="relative">
             <button
               onClick={() => setLangOpen(!langOpen)}
-              className="flex items-center gap-1 text-gray hover:text-white transition-colors text-sm font-semibold uppercase"
+              className="flex items-center gap-1 text-gray hover:text-white transition-colors text-xs font-mono uppercase px-2 py-1 rounded border border-border/60 hover:border-border-light"
             >
               <span>{currentLang}</span>
-              <ChevronDown size={14} className={`transition-transform duration-200 ${langOpen ? 'rotate-180' : ''}`} />
+              <ChevronDown size={13} className={`transition-transform duration-200 ${langOpen ? 'rotate-180' : ''}`} />
             </button>
 
             {langOpen && (
-              <div className="absolute right-0 mt-2 bg-bg border border-gray p-1 min-w-[70px] shadow-lg z-50">
+              <div className="absolute right-0 mt-2 bg-card border border-border-light p-1 min-w-[70px] shadow-xl rounded z-50">
                 {languages.map((lang) => (
                   <button
                     key={lang}
@@ -64,8 +88,8 @@ export default function Navbar() {
                       setCurrentLang(lang);
                       setLangOpen(false);
                     }}
-                    className={`w-full text-left px-2 py-1 text-xs uppercase hover:bg-gray/10 ${
-                      currentLang === lang ? 'text-white font-bold' : 'text-gray'
+                    className={`w-full text-left px-2 py-1 text-xs uppercase rounded font-mono hover:bg-primary/20 ${
+                      currentLang === lang ? 'text-white font-bold bg-primary/10' : 'text-gray'
                     }`}
                   >
                     {lang}
@@ -74,7 +98,7 @@ export default function Navbar() {
               </div>
             )}
           </div>
-        </nav>
+        </div>
 
         {/* Mobile Hamburger Button */}
         <button
