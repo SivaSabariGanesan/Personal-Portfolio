@@ -1,9 +1,8 @@
 // src/components/Navbar.jsx
-// Minimal editorial navigation — name/logo left, nav links right
-// Subtle scroll behavior via Lenis scroll position
+// Minimal architectural navigation — graphite brand, slate links
+// Scroll-aware: slight height reduction + cool-gray border + bg transition
 
-import React, { useState, useEffect, useRef } from 'react';
-import { gsap } from '../lib/scroll';
+import React, { useState, useEffect } from 'react';
 
 const NAV_LINKS = [
   { label: 'Work',       href: '#work' },
@@ -13,31 +12,21 @@ const NAV_LINKS = [
 ];
 
 export default function Navbar() {
-  const [scrolled, setScrolled]   = useState(false);
-  const [active, setActive]       = useState('');
-  const [menuOpen, setMenuOpen]   = useState(false);
-  const navRef = useRef(null);
+  const [scrolled, setScrolled] = useState(false);
+  const [active, setActive]     = useState('');
+  const [menuOpen, setMenuOpen] = useState(false);
 
-  // Expose ref so hero entrance can animate it
   useEffect(() => {
-    if (window.__navRef) window.__navRef(navRef.current);
-  }, []);
-
-  // Scroll state
-  useEffect(() => {
-    const handler = () => setScrolled(window.scrollY > 60);
+    const handler = () => setScrolled(window.scrollY > 55);
     window.addEventListener('scroll', handler, { passive: true });
     return () => window.removeEventListener('scroll', handler);
   }, []);
 
-  // Active section via IntersectionObserver
   useEffect(() => {
     const ids = ['work', 'about', 'experience', 'contact'];
     const observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach(e => {
-          if (e.isIntersecting) setActive(e.target.id);
-        });
+        entries.forEach(e => { if (e.isIntersecting) setActive(e.target.id); });
       },
       { rootMargin: '-40% 0px -55% 0px' }
     );
@@ -54,37 +43,46 @@ export default function Navbar() {
     const id = href.replace('#', '');
     const el = document.getElementById(id);
     if (el) {
-      // Use Lenis scrollTo if available
       const lenis = window.__lenis;
-      if (lenis) lenis.scrollTo(el, { offset: -100, duration: 1.2 });
+      if (lenis) lenis.scrollTo(el, { offset: -88, duration: 1.1 });
       else el.scrollIntoView({ behavior: 'smooth' });
     }
   };
 
   return (
     <header
-      ref={navRef}
-      className="fixed top-0 left-0 right-0 z-50 transition-all duration-500"
+      className="fixed top-0 left-0 right-0 z-50 transition-all duration-400"
       style={{
-        background: scrolled ? 'rgba(244,241,234,0.96)' : 'transparent',
-        borderBottom: scrolled ? '1px solid var(--color-taupe)' : '1px solid transparent',
-        backdropFilter: scrolled ? 'blur(12px)' : 'none',
+        background: scrolled ? 'rgba(233,238,242,0.97)' : 'transparent',
+        borderBottom: scrolled
+          ? '1px solid var(--color-cool-gray)'
+          : '1px solid transparent',
+        backdropFilter: scrolled ? 'blur(10px)' : 'none',
       }}
     >
       <div
         className="page-container flex items-center justify-between"
-        style={{ height: scrolled ? '56px' : '68px', transition: 'height 0.4s ease' }}
+        style={{
+          height: scrolled ? '54px' : '66px',
+          transition: 'height 0.35s ease',
+        }}
       >
-        {/* Brand */}
+        {/* Brand — graphite serif */}
         <a
           href="/"
-          className="font-serif text-ink text-base tracking-tight select-none"
-          style={{ fontFamily: 'var(--font-serif)', color: 'var(--color-ink)', textDecoration: 'none', letterSpacing: '-0.01em' }}
+          style={{
+            fontFamily: 'var(--font-serif)',
+            color: 'var(--color-graphite)',
+            textDecoration: 'none',
+            fontSize: '1rem',
+            letterSpacing: '-0.01em',
+            fontWeight: 400,
+          }}
         >
           Siva Sabari
         </a>
 
-        {/* Desktop nav */}
+        {/* Desktop links */}
         <nav className="hidden md:flex items-center gap-7">
           {NAV_LINKS.map(link => (
             <a
@@ -98,44 +96,58 @@ export default function Navbar() {
           ))}
         </nav>
 
+        {/* Right: contact CTA */}
+        <div className="hidden md:flex items-center">
+          <a
+            href="mailto:asivasabariganesan@gmail.com"
+            style={{
+              fontFamily: 'var(--font-mono)',
+              fontSize: '0.65rem',
+              letterSpacing: '0.1em',
+              textTransform: 'uppercase',
+              color: 'var(--color-steel)',
+              textDecoration: 'none',
+              transition: 'color 0.2s ease',
+            }}
+            onMouseEnter={e => e.currentTarget.style.color = 'var(--color-graphite)'}
+            onMouseLeave={e => e.currentTarget.style.color = 'var(--color-steel)'}
+          >
+            Get in touch ↗
+          </a>
+        </div>
+
         {/* Mobile hamburger */}
         <button
-          className="md:hidden flex flex-col gap-1.5 p-1"
+          className="md:hidden flex flex-col gap-[5px] p-1"
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label="Toggle menu"
           style={{ background: 'none', border: 'none', cursor: 'pointer' }}
         >
-          <span
-            className="block w-5 h-px bg-ink transition-all duration-300"
-            style={{
-              background: 'var(--color-ink)',
-              transform: menuOpen ? 'translateY(4px) rotate(45deg)' : 'none',
-            }}
-          />
-          <span
-            className="block w-5 h-px transition-all duration-300"
-            style={{
-              background: 'var(--color-ink)',
-              opacity: menuOpen ? 0 : 1,
-            }}
-          />
-          <span
-            className="block w-5 h-px transition-all duration-300"
-            style={{
-              background: 'var(--color-ink)',
-              transform: menuOpen ? 'translateY(-4px) rotate(-45deg)' : 'none',
-            }}
-          />
+          {[0, 1, 2].map(i => (
+            <span
+              key={i}
+              className="block w-5 h-px"
+              style={{
+                background: 'var(--color-graphite)',
+                transition: 'transform 0.28s ease, opacity 0.28s ease',
+                transform: i === 0 && menuOpen ? 'translateY(6px) rotate(45deg)'
+                  : i === 2 && menuOpen ? 'translateY(-6px) rotate(-45deg)'
+                  : 'none',
+                opacity: i === 1 && menuOpen ? 0 : 1,
+              }}
+            />
+          ))}
         </button>
       </div>
 
-      {/* Mobile menu */}
+      {/* Mobile drawer */}
       <div
-        className="md:hidden overflow-hidden transition-all duration-400"
+        className="md:hidden overflow-hidden"
         style={{
-          maxHeight: menuOpen ? '300px' : '0',
-          borderBottom: menuOpen ? '1px solid var(--color-taupe)' : 'none',
-          background: 'var(--color-ivory)',
+          maxHeight: menuOpen ? '240px' : '0',
+          transition: 'max-height 0.35s ease',
+          borderBottom: menuOpen ? '1px solid var(--color-cool-gray)' : 'none',
+          background: 'var(--color-bg)',
         }}
       >
         <nav className="page-container py-5 flex flex-col gap-4">
@@ -144,8 +156,15 @@ export default function Navbar() {
               key={link.href}
               href={link.href}
               onClick={(e) => handleNavClick(e, link.href)}
-              className="font-sans text-sm text-warm-gray"
-              style={{ color: 'var(--color-warm-gray)', textDecoration: 'none', fontFamily: 'var(--font-sans)' }}
+              style={{
+                fontFamily: 'var(--font-sans)',
+                fontSize: '0.9375rem',
+                color: active === link.href.replace('#', '')
+                  ? 'var(--color-graphite)'
+                  : 'var(--color-slate)',
+                textDecoration: 'none',
+                transition: 'color 0.2s ease',
+              }}
             >
               {link.label}
             </a>

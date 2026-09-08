@@ -17,7 +17,7 @@ function ContactSection() {
       fadeSlide(
         ref.current?.children ? Array.from(ref.current.children) : [],
         ref.current,
-        { y: 20, stagger: 0.12, start: 'top 85%' }
+        { y: 18, stagger: 0.1, start: 'top 85%' }
       );
     }, ref);
     return () => ctx.revert();
@@ -27,12 +27,15 @@ function ContactSection() {
     <section
       id="contact"
       className="py-24 md:py-36"
-      style={{ borderTop: '1px solid var(--color-taupe)', background: 'var(--color-ivory)' }}
+      style={{
+        borderTop: '1px solid var(--color-cool-gray)',
+        background: 'var(--color-bg)',
+      }}
     >
       <div className="page-container">
         <div ref={ref} className="grid grid-cols-1 lg:grid-cols-12 gap-12">
 
-          {/* Heading */}
+          {/* Heading column */}
           <div className="lg:col-span-7">
             <div className="section-rule mb-4">
               <span className="label-mono">Contact</span>
@@ -41,10 +44,10 @@ function ContactSection() {
               style={{
                 fontFamily: 'var(--font-serif)',
                 fontWeight: 400,
-                fontSize: 'clamp(2.4rem, 5vw, 4.5rem)',
-                lineHeight: 1.05,
+                fontSize: 'clamp(2.2rem, 5vw, 4.2rem)',
+                lineHeight: 1.06,
                 letterSpacing: '-0.02em',
-                color: 'var(--color-ink)',
+                color: 'var(--color-graphite)',
                 maxWidth: '20ch',
                 marginBottom: '1.25rem',
               }}
@@ -55,16 +58,12 @@ function ContactSection() {
               I'm currently available for engineering roles, contract work, and technical
               collaboration. Reach out — I respond within a day.
             </p>
-            <a
-              href="mailto:asivasabariganesan@gmail.com"
-              className="btn-primary"
-              style={{ alignSelf: 'flex-start' }}
-            >
+            <a href="mailto:asivasabariganesan@gmail.com" className="btn-primary">
               Send a message
             </a>
           </div>
 
-          {/* Links */}
+          {/* Links column */}
           <div className="lg:col-span-5 flex flex-col justify-center">
             <ContactCard />
           </div>
@@ -76,7 +75,7 @@ function ContactSection() {
 
 export default function Home() {
   return (
-    <main style={{ background: 'var(--color-ivory)' }}>
+    <main style={{ background: 'var(--color-bg)' }}>
       <Hero />
       <ProjectGrid />
       <AboutSection />

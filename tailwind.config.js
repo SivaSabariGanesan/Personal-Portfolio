@@ -7,38 +7,41 @@ export default {
   theme: {
     extend: {
       colors: {
-        ivory:    '#F4F1EA',
-        ink:      '#171717',
-        'warm-gray':  '#6B6862',
-        burgundy: '#6E1F2A',
-        taupe:    '#D8D2C8',
-        'taupe-light': '#EDE9E3',
-        'ink-light':   '#2E2E2E',
+        // New palette — Pale Blue Gray system
+        bg:           '#E9EEF2',     // pale blue gray
+        graphite:     '#17212B',     // major headings / navigation
+        charcoal:     '#20262D',     // primary text
+        slate:        '#68737D',     // secondary text
+        steel:        '#315A72',     // accent / interactive
+        'cool-gray':  '#C7D0D7',    // borders / dividers
+        'bg-surface': '#DDE4E9',    // slightly darker surface
+        'bg-deep':    '#D0D8DF',    // deepest background variant
+
+        // Legacy names for backward compatibility in any missed references
+        ivory:        '#E9EEF2',
+        ink:          '#17212B',
+        'ink-light':  '#20262D',
+        'warm-gray':  '#68737D',
+        burgundy:     '#315A72',
+        taupe:        '#C7D0D7',
+        'taupe-light':'#DDE4E9',
       },
       fontFamily: {
-        serif:   ['"DM Serif Display"', 'Georgia', 'serif'],
-        sans:    ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
-        mono:    ['"JetBrains Mono"', 'Menlo', 'Monaco', 'monospace'],
+        serif:  ['"DM Serif Display"', 'Georgia', 'serif'],
+        sans:   ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
+        mono:   ['"JetBrains Mono"', 'Menlo', 'Monaco', 'monospace'],
       },
       fontSize: {
         '2xs': ['0.65rem', { lineHeight: '1rem', letterSpacing: '0.08em' }],
       },
       animation: {
-        'blink': 'blink 1.1s step-end infinite',
+        blink: 'blink 1.1s step-end infinite',
       },
       keyframes: {
         blink: {
           '0%, 100%': { opacity: '1' },
-          '50%': { opacity: '0' },
+          '50%':       { opacity: '0' },
         },
-      },
-      letterSpacing: {
-        'editorial': '0.12em',
-        'wide-mono': '0.08em',
-      },
-      lineHeight: {
-        'editorial': '1.05',
-        'tight-serif': '1.1',
       },
     },
   },

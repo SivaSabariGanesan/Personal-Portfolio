@@ -3,31 +3,46 @@
 @tailwind utilities;
 
 /* ================================================
-   EDITORIAL DESIGN SYSTEM
-   Siva Sabari Ganesan — Personal Portfolio
-   Warm Ivory × Ink Black × Deep Burgundy
+   ARCHITECTURAL EDITORIAL DESIGN SYSTEM
+   Siva Sabari Ganesan — Portfolio
+   Pale Blue Gray × Graphite × Steel Blue
+   Architectural Editorial × Engineering Precision
    ================================================ */
 
 /* --- CSS Design Tokens --- */
 :root {
-  --color-ivory:       #F4F1EA;
-  --color-ink:         #171717;
-  --color-ink-light:   #2E2E2E;
-  --color-warm-gray:   #6B6862;
-  --color-burgundy:    #6E1F2A;
-  --color-taupe:       #D8D2C8;
-  --color-taupe-light: #EDE9E3;
+  /* Primary palette */
+  --color-bg:           #E9EEF2;   /* pale blue gray — primary background   */
+  --color-graphite:     #17212B;   /* major headings / navigation            */
+  --color-charcoal:     #20262D;   /* primary body text                      */
+  --color-slate:        #68737D;   /* secondary / muted text                 */
+  --color-steel:        #315A72;   /* accent / interactive / links           */
+  --color-cool-gray:    #C7D0D7;   /* borders / dividers                     */
+  --color-surface:      #DDE4E9;   /* slightly deeper surface                */
+  --color-surface-deep: #D0D8DF;   /* deepest bg variant                     */
 
+  /* Legacy aliases — used throughout existing components */
+  --color-ivory:        #E9EEF2;
+  --color-ink:          #17212B;
+  --color-ink-light:    #20262D;
+  --color-warm-gray:    #68737D;
+  --color-burgundy:     #315A72;   /* steel blue replaces burgundy everywhere */
+  --color-taupe:        #C7D0D7;
+  --color-taupe-light:  #DDE4E9;
+
+  /* Typography */
   --font-serif: 'DM Serif Display', Georgia, serif;
   --font-sans:  'Inter', system-ui, sans-serif;
   --font-mono:  'JetBrains Mono', Menlo, monospace;
 
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in-out:   cubic-bezier(0.4, 0, 0.2, 1);
+  /* Easing */
+  --ease-out-expo:  cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out:    cubic-bezier(0.4, 0, 0.2, 1);
   --ease-editorial: cubic-bezier(0.25, 0.46, 0.45, 0.94);
 
-  --max-w: 1200px;
-  --page-px: clamp(1.25rem, 4vw, 3.5rem);
+  /* Layout */
+  --max-w:    1200px;
+  --page-px:  clamp(1.25rem, 4vw, 3.5rem);
 }
 
 /* ================================================
@@ -37,14 +52,14 @@
   *, *::before, *::after { box-sizing: border-box; }
 
   html {
-    background-color: var(--color-ivory);
-    scroll-behavior: auto; /* Lenis handles this */
+    background-color: var(--color-bg);
+    scroll-behavior: auto;
     -webkit-text-size-adjust: 100%;
   }
 
   body {
-    background-color: var(--color-ivory);
-    color: var(--color-ink);
+    background-color: var(--color-bg);
+    color: var(--color-charcoal);
     font-family: var(--font-sans);
     font-size: 1rem;
     line-height: 1.65;
@@ -55,16 +70,14 @@
   }
 
   ::selection {
-    background-color: rgba(110, 31, 42, 0.15);
-    color: var(--color-ink);
+    background-color: rgba(49, 90, 114, 0.18);
+    color: var(--color-graphite);
   }
 
-  ::-webkit-scrollbar { width: 5px; }
-  ::-webkit-scrollbar-track { background: var(--color-ivory); }
-  ::-webkit-scrollbar-thumb {
-    background: var(--color-taupe);
-    border-radius: 2px;
-  }
+  ::-webkit-scrollbar        { width: 4px; }
+  ::-webkit-scrollbar-track  { background: var(--color-bg); }
+  ::-webkit-scrollbar-thumb  { background: var(--color-cool-gray); border-radius: 2px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--color-slate); }
 
   /* Reduced motion */
   @media (prefers-reduced-motion: reduce) {
@@ -77,77 +90,99 @@
 }
 
 /* ================================================
-   TYPOGRAPHY
+   TYPOGRAPHY SYSTEM
    ================================================ */
 @layer components {
 
-  /* --- Serif display headings --- */
-  .h-editorial {
-    font-family: var(--font-serif);
-    font-weight: 400;
-    line-height: 1.05;
-    color: var(--color-ink);
-    letter-spacing: -0.01em;
-  }
+  /* ── Headings ─────────────────────────────── */
 
   .h-hero {
     font-family: var(--font-serif);
     font-weight: 400;
-    font-size: clamp(3.2rem, 7.5vw, 7rem);
+    font-size: clamp(3rem, 7vw, 6.5rem);
     line-height: 1.02;
     letter-spacing: -0.025em;
-    color: var(--color-ink);
+    color: var(--color-graphite);
   }
 
   .h-section {
     font-family: var(--font-serif);
     font-weight: 400;
-    font-size: clamp(2.4rem, 5vw, 4.5rem);
+    font-size: clamp(2rem, 4.5vw, 4rem);
     line-height: 1.05;
     letter-spacing: -0.02em;
-    color: var(--color-ink);
+    color: var(--color-graphite);
   }
 
   .h-project {
     font-family: var(--font-serif);
     font-weight: 400;
-    font-size: clamp(1.6rem, 3.5vw, 2.75rem);
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
     line-height: 1.1;
     letter-spacing: -0.015em;
-    color: var(--color-ink);
+    color: var(--color-graphite);
   }
 
-  /* --- Body text --- */
+  /* ── Body copy ────────────────────────────── */
+
   .body-lead {
     font-family: var(--font-sans);
-    font-size: clamp(1rem, 1.5vw, 1.15rem);
-    line-height: 1.7;
-    color: var(--color-warm-gray);
+    font-size: clamp(1rem, 1.4vw, 1.125rem);
+    line-height: 1.72;
+    color: var(--color-slate);
     font-weight: 400;
   }
 
   .body-base {
     font-family: var(--font-sans);
     font-size: 0.9375rem;
-    line-height: 1.65;
-    color: var(--color-warm-gray);
+    line-height: 1.68;
+    color: var(--color-slate);
   }
 
-  /* --- Mono/technical labels --- */
+  /* ── Technical labels (mono only where meaningful) ── */
+
   .label-mono {
     font-family: var(--font-mono);
-    font-size: 0.68rem;
+    font-size: 0.67rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--color-warm-gray);
+    color: var(--color-slate);
     font-weight: 400;
   }
 
   .label-index {
     font-family: var(--font-mono);
-    font-size: 0.7rem;
-    color: var(--color-taupe);
+    font-size: 0.68rem;
+    color: var(--color-cool-gray);
     letter-spacing: 0.06em;
+  }
+
+  /* ── Section rule prefix ─────────────────── */
+
+  .section-rule {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+  }
+
+  .section-rule::before {
+    content: '';
+    display: block;
+    width: 1.75rem;
+    height: 1px;
+    background: var(--color-steel);
+    flex-shrink: 0;
+  }
+
+  /* ── Stat number ─────────────────────────── */
+
+  .stat-number {
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    line-height: 1;
+    color: var(--color-graphite);
+    font-weight: 400;
   }
 
   /* ================================================
@@ -162,26 +197,20 @@
     padding-right: var(--page-px);
   }
 
-  /* --- Dividers --- */
-  .divider {
-    border: none;
-    border-top: 1px solid var(--color-taupe);
-    margin: 0;
-  }
-
   /* ================================================
-     LINKS & BUTTONS
+     LINKS
      ================================================ */
 
-  /* Underline link — editorial style */
+  /* Editorial underline link */
   .link-editorial {
-    color: var(--color-ink);
+    color: var(--color-charcoal);
     text-decoration: none;
     display: inline-flex;
     align-items: center;
     gap: 0.3rem;
     position: relative;
   }
+
   .link-editorial::after {
     content: '';
     position: absolute;
@@ -189,81 +218,163 @@
     left: 0;
     width: 100%;
     height: 1px;
-    background: var(--color-ink);
+    background: var(--color-charcoal);
     transform: scaleX(0);
     transform-origin: left;
-    transition: transform 0.35s var(--ease-out-expo);
+    transition: transform 0.32s var(--ease-out-expo);
   }
+
   .link-editorial:hover::after { transform: scaleX(1); }
 
-  /* Burgundy link */
-  .link-burgundy {
-    color: var(--color-burgundy);
+  /* Steel accent link */
+  .link-burgundy,
+  .link-steel {
+    color: var(--color-steel);
     text-decoration: none;
     position: relative;
     display: inline-flex;
     align-items: center;
     gap: 0.3rem;
   }
-  .link-burgundy::after {
+
+  .link-burgundy::after,
+  .link-steel::after {
     content: '';
     position: absolute;
     bottom: -1px;
     left: 0;
     width: 100%;
     height: 1px;
-    background: var(--color-burgundy);
+    background: var(--color-steel);
     transform: scaleX(1);
     transform-origin: right;
-    transition: transform 0.35s var(--ease-out-expo);
+    transition: transform 0.32s var(--ease-out-expo);
   }
-  .link-burgundy:hover::after {
+
+  .link-burgundy:hover::after,
+  .link-steel:hover::after {
     transform: scaleX(0);
   }
 
-  /* Primary button */
+  /* ================================================
+     BUTTONS
+     ================================================ */
+
   .btn-primary {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    padding: 0.75rem 1.75rem;
-    background: var(--color-ink);
-    color: var(--color-ivory);
+    padding: 0.7rem 1.6rem;
+    background: var(--color-graphite);
+    color: var(--color-bg);
     font-family: var(--font-sans);
     font-size: 0.875rem;
     font-weight: 500;
     letter-spacing: 0.01em;
     text-decoration: none;
-    border: 1px solid var(--color-ink);
-    transition: background 0.25s ease, color 0.25s ease;
-  }
-  .btn-primary:hover {
-    background: var(--color-burgundy);
-    border-color: var(--color-burgundy);
+    border: 1px solid var(--color-graphite);
+    transition: background 0.22s ease, border-color 0.22s ease;
   }
 
-  /* Ghost button */
+  .btn-primary:hover {
+    background: var(--color-steel);
+    border-color: var(--color-steel);
+  }
+
   .btn-ghost {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    padding: 0.75rem 1.75rem;
+    padding: 0.7rem 1.6rem;
     background: transparent;
-    color: var(--color-ink);
+    color: var(--color-charcoal);
     font-family: var(--font-sans);
     font-size: 0.875rem;
     font-weight: 500;
     letter-spacing: 0.01em;
     text-decoration: none;
-    border: 1px solid var(--color-taupe);
-    transition: border-color 0.25s ease, color 0.25s ease;
+    border: 1px solid var(--color-cool-gray);
+    transition: border-color 0.22s ease, color 0.22s ease;
   }
+
   .btn-ghost:hover {
-    border-color: var(--color-ink);
+    border-color: var(--color-graphite);
+    color: var(--color-graphite);
   }
 
   /* ================================================
-     PROJECT CARDS
+     TECH TAGS
+     ================================================ */
+
+  .tech-tag {
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--color-slate);
+    background: var(--color-surface);
+    border: 1px solid var(--color-cool-gray);
+    padding: 0.2rem 0.5rem;
+    display: inline-block;
+    transition: border-color 0.2s ease, color 0.2s ease;
+  }
+
+  .tech-tag:hover {
+    border-color: var(--color-steel);
+    color: var(--color-steel);
+  }
+
+  /* ================================================
+     NAVIGATION
+     ================================================ */
+
+  .nav-link {
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 400;
+    color: var(--color-slate);
+    text-decoration: none;
+    letter-spacing: 0.01em;
+    position: relative;
+    transition: color 0.2s ease;
+    padding-bottom: 2px;
+  }
+
+  .nav-link:hover { color: var(--color-graphite); }
+  .nav-link.active { color: var(--color-graphite); }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: var(--color-steel);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.28s var(--ease-out-expo);
+  }
+
+  .nav-link.active::after,
+  .nav-link:hover::after { transform: scaleX(1); }
+
+  /* ================================================
+     ACCENT INDICATOR DOT
+     ================================================ */
+
+  .burgundy-dot,
+  .steel-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--color-steel);
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  /* ================================================
+     PROJECT VISUALS
      ================================================ */
 
   .project-image-wrap {
@@ -277,160 +388,99 @@
     height: 100%;
     object-fit: cover;
     transform: scale(1.04);
-    transition: transform 0.7s var(--ease-out-expo);
+    transition: transform 0.65s var(--ease-out-expo);
   }
 
-  .project-image-wrap:hover img {
-    transform: scale(1);
-  }
+  .project-image-wrap:hover img { transform: scale(1.01); }
 
   /* ================================================
-     SCROLL REVEAL (initial states, GSAP handles reveal)
+     GSAP INITIAL STATES (scroll-triggered)
      ================================================ */
 
   .reveal-up {
     opacity: 0;
-    transform: translateY(28px);
+    transform: translateY(26px);
   }
 
   .reveal-left {
     opacity: 0;
-    transform: translateX(-20px);
+    transform: translateX(-18px);
   }
 
-  .reveal-fade {
-    opacity: 0;
-  }
+  .reveal-fade { opacity: 0; }
 
-  /* Line by line reveal */
   .line-reveal {
     overflow: hidden;
     display: block;
   }
+
   .line-reveal-inner {
     display: block;
     transform: translateY(100%);
   }
 
-  /* Image clip reveal */
-  .clip-reveal {
-    clip-path: inset(0 100% 0 0);
-  }
+  .clip-reveal { clip-path: inset(0 100% 0 0); }
 
   /* ================================================
-     NAVIGATION
+     ARCHITECTURAL GRID / DECORATIVE LINES
      ================================================ */
 
-  .nav-link {
-    font-family: var(--font-sans);
-    font-size: 0.875rem;
-    font-weight: 400;
-    color: var(--color-warm-gray);
-    text-decoration: none;
-    letter-spacing: 0.01em;
-    position: relative;
-    transition: color 0.2s ease;
+  /* Fine horizontal rule */
+  .rule-fine {
+    border: none;
+    border-top: 1px solid var(--color-cool-gray);
+    margin: 0;
   }
 
-  .nav-link:hover { color: var(--color-ink); }
-
-  .nav-link.active { color: var(--color-ink); }
-
-  .nav-link::after {
-    content: '';
-    position: absolute;
-    bottom: -2px;
-    left: 0;
-    width: 100%;
-    height: 1px;
-    background: var(--color-burgundy);
-    transform: scaleX(0);
-    transition: transform 0.3s var(--ease-out-expo);
+  /* Thick accent rule (steel) */
+  .rule-accent {
+    border: none;
+    border-top: 2px solid var(--color-steel);
+    margin: 0;
+    width: 2rem;
   }
 
-  .nav-link.active::after,
-  .nav-link:hover::after {
-    transform: scaleX(1);
-  }
-
-  /* ================================================
-     TAG CHIPS
-     ================================================ */
-
-  .tech-tag {
-    font-family: var(--font-mono);
-    font-size: 0.65rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--color-warm-gray);
-    background: var(--color-taupe-light);
-    border: 1px solid var(--color-taupe);
-    padding: 0.2rem 0.55rem;
-    display: inline-block;
-  }
-
-  /* ================================================
-     EXPERIENCE TIMELINE
-     ================================================ */
-
+  /* Vertical timeline line */
   .timeline-line {
     width: 1px;
-    background: var(--color-taupe);
+    background: var(--color-cool-gray);
     flex-shrink: 0;
   }
 
   .timeline-dot {
-    width: 7px;
-    height: 7px;
+    width: 6px;
+    height: 6px;
     border-radius: 50%;
-    background: var(--color-burgundy);
+    background: var(--color-steel);
     flex-shrink: 0;
     margin-top: 0.45rem;
   }
 
   /* ================================================
-     MISC
+     ARROW ICON MICRO-INTERACTION
      ================================================ */
 
-  .burgundy-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--color-burgundy);
-    display: inline-block;
-    flex-shrink: 0;
-  }
-
-  .stat-number {
-    font-family: var(--font-serif);
-    font-size: 2.8rem;
-    line-height: 1;
-    color: var(--color-ink);
-    font-weight: 400;
-  }
-
-  /* Horizontal rule with label */
-  .section-rule {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-  }
-  .section-rule::before {
-    content: '';
-    display: block;
-    width: 2rem;
-    height: 1px;
-    background: var(--color-burgundy);
-    flex-shrink: 0;
-  }
-
-  /* Arrow icon inline */
   .arrow-icon {
     display: inline-block;
-    transition: transform 0.25s var(--ease-out-expo);
+    transition: transform 0.22s var(--ease-out-expo);
   }
-  *:hover > .arrow-icon,
-  a:hover .arrow-icon {
-    transform: translate(3px, -3px);
+
+  a:hover .arrow-icon,
+  button:hover .arrow-icon { transform: translate(2px, -2px); }
+
+  /* ================================================
+     SURFACE CARDS (engineering precision variant)
+     ================================================ */
+
+  .surface-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-cool-gray);
+    padding: 1.5rem;
+  }
+
+  .surface-card-deep {
+    background: var(--color-surface-deep);
+    border: 1px solid var(--color-cool-gray);
+    padding: 1.5rem;
   }
 }
