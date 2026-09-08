@@ -1,54 +1,80 @@
 // src/components/Footer.jsx
+// Minimal editorial footer
+
 import React from 'react';
+import { ArrowUpRight } from 'lucide-react';
 
 export default function Footer() {
+  const scrollTop = () => {
+    const lenis = window.__lenis;
+    if (lenis) lenis.scrollTo(0, { duration: 1.4 });
+    else window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
-    <footer className="border-t border-[#292C33] py-12 bg-[#0D0E11] font-mono text-xs text-[#6F737D]">
-      <div className="max-w-6xl mx-auto px-4 md:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-        
-        {/* Left: Brand Identity & Tech */}
+    <footer
+      className="py-10"
+      style={{
+        borderTop: '1px solid var(--color-taupe)',
+        background: 'var(--color-ivory)',
+      }}
+    >
+      <div className="page-container flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+
+        {/* Left */}
         <div className="flex flex-col gap-1">
-          <div className="flex items-center gap-2 text-[#E8E8EA] font-semibold">
-            <span className="text-[#9B8AFB]">&lt;/&gt;</span>
-            <span>Siva Sabari</span>
-          </div>
-          <div>Built with React + Tailwind CSS</div>
+          <span
+            className="font-serif text-ink"
+            style={{ fontFamily: 'var(--font-serif)', color: 'var(--color-ink)', fontSize: '1rem', letterSpacing: '-0.01em' }}
+          >
+            Siva Sabari Ganesan
+          </span>
+          <span className="label-mono">
+            Full Stack Developer · Chennai, India · 2026
+          </span>
         </div>
 
-        {/* Center: Philosophy */}
-        <div className="text-slate-400 italic font-sans text-xs">
-          &ldquo;Keep building.&rdquo;
-        </div>
-
-        {/* Right: Quick Links & Year */}
-        <div className="flex flex-col sm:items-end gap-1">
-          <div className="flex items-center gap-4 text-[#A1A4AD]">
+        {/* Right */}
+        <div className="flex items-center gap-6">
+          {[
+            { label: 'GitHub',   href: 'https://github.com/SivaSabariGanesan' },
+            { label: 'LinkedIn', href: 'https://linkedin.com/in/siva-sabari-ganesan-a-b3288a28b' },
+            { label: 'Email',    href: 'mailto:asivasabariganesan@gmail.com' },
+          ].map(link => (
             <a
-              href="https://github.com/SivaSabariGanesan"
-              target="_blank"
+              key={link.label}
+              href={link.href}
+              target={link.href.startsWith('http') ? '_blank' : undefined}
               rel="noreferrer"
-              className="hover:text-[#E8E8EA] transition-colors"
+              className="link-editorial flex items-center gap-1 text-xs"
+              style={{
+                fontFamily: 'var(--font-sans)',
+                color: 'var(--color-warm-gray)',
+                fontSize: '0.8rem',
+                textDecoration: 'none',
+              }}
             >
-              GitHub
+              <span>{link.label}</span>
+              <ArrowUpRight size={11} className="arrow-icon" />
             </a>
-            <a
-              href="https://linkedin.com/in/siva-sabari-ganesan-a-b3288a28b"
-              target="_blank"
-              rel="noreferrer"
-              className="hover:text-[#E8E8EA] transition-colors"
-            >
-              LinkedIn
-            </a>
-            <a
-              href="mailto:asivasabariganesan@gmail.com"
-              className="hover:text-[#E8E8EA] transition-colors"
-            >
-              Email
-            </a>
-          </div>
-          <div>© 2026</div>
+          ))}
+          <button
+            onClick={scrollTop}
+            className="label-mono hover:text-ink transition-colors duration-200"
+            style={{
+              background: 'none',
+              border: 'none',
+              cursor: 'pointer',
+              color: 'var(--color-taupe)',
+              transition: 'color 0.2s ease',
+              padding: 0,
+            }}
+            onMouseEnter={e => e.currentTarget.style.color = 'var(--color-ink)'}
+            onMouseLeave={e => e.currentTarget.style.color = 'var(--color-taupe)'}
+          >
+            ↑ Top
+          </button>
         </div>
-
       </div>
     </footer>
   );

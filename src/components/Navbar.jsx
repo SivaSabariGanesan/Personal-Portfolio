@@ -1,138 +1,157 @@
 // src/components/Navbar.jsx
-import React, { useState } from 'react';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
+// Minimal editorial navigation — name/logo left, nav links right
+// Subtle scroll behavior via Lenis scroll position
+
+import React, { useState, useEffect, useRef } from 'react';
+import { gsap } from '../lib/scroll';
+
+const NAV_LINKS = [
+  { label: 'Work',       href: '#work' },
+  { label: 'About',      href: '#about' },
+  { label: 'Experience', href: '#experience' },
+  { label: 'Contact',    href: '#contact' },
+];
 
 export default function Navbar() {
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled]   = useState(false);
+  const [active, setActive]       = useState('');
+  const [menuOpen, setMenuOpen]   = useState(false);
+  const navRef = useRef(null);
 
-  const scrollTo = (id) => {
-    setMobileOpen(false);
+  // Expose ref so hero entrance can animate it
+  useEffect(() => {
+    if (window.__navRef) window.__navRef(navRef.current);
+  }, []);
+
+  // Scroll state
+  useEffect(() => {
+    const handler = () => setScrolled(window.scrollY > 60);
+    window.addEventListener('scroll', handler, { passive: true });
+    return () => window.removeEventListener('scroll', handler);
+  }, []);
+
+  // Active section via IntersectionObserver
+  useEffect(() => {
+    const ids = ['work', 'about', 'experience', 'contact'];
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) setActive(e.target.id);
+        });
+      },
+      { rootMargin: '-40% 0px -55% 0px' }
+    );
+    ids.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+    return () => observer.disconnect();
+  }, []);
+
+  const handleNavClick = (e, href) => {
+    e.preventDefault();
+    setMenuOpen(false);
+    const id = href.replace('#', '');
     const el = document.getElementById(id);
     if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
+      // Use Lenis scrollTo if available
+      const lenis = window.__lenis;
+      if (lenis) lenis.scrollTo(el, { offset: -100, duration: 1.2 });
+      else el.scrollIntoView({ behavior: 'smooth' });
     }
   };
 
   return (
-    <header className="sticky top-0 z-50 bg-[#0D0E11] border-b border-[#292C33]">
-      <div className="max-w-6xl mx-auto px-4 md:px-8 h-16 flex items-center justify-between">
-        
-        {/* Left: Brand Identity */}
-        <button
-          onClick={() => scrollTo('home')}
-          className="flex items-center gap-2 font-mono text-sm font-semibold text-[#E8E8EA] hover:text-[#9B8AFB] transition-colors"
+    <header
+      ref={navRef}
+      className="fixed top-0 left-0 right-0 z-50 transition-all duration-500"
+      style={{
+        background: scrolled ? 'rgba(244,241,234,0.96)' : 'transparent',
+        borderBottom: scrolled ? '1px solid var(--color-taupe)' : '1px solid transparent',
+        backdropFilter: scrolled ? 'blur(12px)' : 'none',
+      }}
+    >
+      <div
+        className="page-container flex items-center justify-between"
+        style={{ height: scrolled ? '56px' : '68px', transition: 'height 0.4s ease' }}
+      >
+        {/* Brand */}
+        <a
+          href="/"
+          className="font-serif text-ink text-base tracking-tight select-none"
+          style={{ fontFamily: 'var(--font-serif)', color: 'var(--color-ink)', textDecoration: 'none', letterSpacing: '-0.01em' }}
         >
-          <span className="text-[#9B8AFB]">&lt;/&gt;</span>
-          <span>Siva Sabari</span>
-        </button>
+          Siva Sabari
+        </a>
 
-        {/* Center / Right Links */}
-        <div className="hidden md:flex items-center gap-8">
-          <nav className="flex items-center gap-7 text-sm font-medium text-[#A1A4AD]">
-            <button
-              onClick={() => scrollTo('work')}
-              className="hover:text-[#E8E8EA] transition-colors py-1"
-            >
-              Work
-            </button>
-            <button
-              onClick={() => scrollTo('about')}
-              className="hover:text-[#E8E8EA] transition-colors py-1"
-            >
-              About
-            </button>
-            <button
-              onClick={() => scrollTo('experience')}
-              className="hover:text-[#E8E8EA] transition-colors py-1"
-            >
-              Experience
-            </button>
-            <button
-              onClick={() => scrollTo('contact')}
-              className="hover:text-[#E8E8EA] transition-colors py-1"
-            >
-              Contact
-            </button>
-          </nav>
-
-          {/* Far Right: GitHub & Let's Talk */}
-          <div className="flex items-center gap-4 pl-6 border-l border-[#292C33]">
+        {/* Desktop nav */}
+        <nav className="hidden md:flex items-center gap-7">
+          {NAV_LINKS.map(link => (
             <a
-              href="https://github.com/SivaSabariGanesan"
-              target="_blank"
-              rel="noreferrer"
-              className="flex items-center gap-1 text-xs font-mono text-[#A1A4AD] hover:text-[#E8E8EA] transition-colors"
+              key={link.href}
+              href={link.href}
+              onClick={(e) => handleNavClick(e, link.href)}
+              className={`nav-link ${active === link.href.replace('#', '') ? 'active' : ''}`}
             >
-              <span>GitHub</span>
-              <ArrowUpRight size={13} />
+              {link.label}
             </a>
+          ))}
+        </nav>
 
-            <button
-              onClick={() => scrollTo('contact')}
-              className="px-3 py-1.5 rounded text-xs font-mono font-medium bg-[#14161A] border border-[#292C33] text-[#E8E8EA] hover:border-[#383C45] hover:text-[#9B8AFB] transition-colors"
-            >
-              Let's talk
-            </button>
-          </div>
-        </div>
-
-        {/* Mobile Hamburger (360px+) */}
+        {/* Mobile hamburger */}
         <button
-          onClick={() => setMobileOpen(!mobileOpen)}
-          className="md:hidden text-[#A1A4AD] hover:text-[#E8E8EA] p-1"
-          aria-label="Toggle navigation menu"
+          className="md:hidden flex flex-col gap-1.5 p-1"
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label="Toggle menu"
+          style={{ background: 'none', border: 'none', cursor: 'pointer' }}
         >
-          {mobileOpen ? <X size={20} /> : <Menu size={20} />}
+          <span
+            className="block w-5 h-px bg-ink transition-all duration-300"
+            style={{
+              background: 'var(--color-ink)',
+              transform: menuOpen ? 'translateY(4px) rotate(45deg)' : 'none',
+            }}
+          />
+          <span
+            className="block w-5 h-px transition-all duration-300"
+            style={{
+              background: 'var(--color-ink)',
+              opacity: menuOpen ? 0 : 1,
+            }}
+          />
+          <span
+            className="block w-5 h-px transition-all duration-300"
+            style={{
+              background: 'var(--color-ink)',
+              transform: menuOpen ? 'translateY(-4px) rotate(-45deg)' : 'none',
+            }}
+          />
         </button>
       </div>
 
-      {/* Mobile Panel */}
-      {mobileOpen && (
-        <div className="md:hidden border-b border-[#292C33] bg-[#14161A] px-6 py-5 flex flex-col gap-4 text-sm font-mono">
-          <button
-            onClick={() => scrollTo('work')}
-            className="text-left text-[#A1A4AD] hover:text-[#E8E8EA] py-1"
-          >
-            #work
-          </button>
-          <button
-            onClick={() => scrollTo('about')}
-            className="text-left text-[#A1A4AD] hover:text-[#E8E8EA] py-1"
-          >
-            #about
-          </button>
-          <button
-            onClick={() => scrollTo('experience')}
-            className="text-left text-[#A1A4AD] hover:text-[#E8E8EA] py-1"
-          >
-            #experience
-          </button>
-          <button
-            onClick={() => scrollTo('contact')}
-            className="text-left text-[#A1A4AD] hover:text-[#E8E8EA] py-1"
-          >
-            #contact
-          </button>
-
-          <div className="pt-3 border-t border-[#292C33] flex items-center justify-between">
+      {/* Mobile menu */}
+      <div
+        className="md:hidden overflow-hidden transition-all duration-400"
+        style={{
+          maxHeight: menuOpen ? '300px' : '0',
+          borderBottom: menuOpen ? '1px solid var(--color-taupe)' : 'none',
+          background: 'var(--color-ivory)',
+        }}
+      >
+        <nav className="page-container py-5 flex flex-col gap-4">
+          {NAV_LINKS.map(link => (
             <a
-              href="https://github.com/SivaSabariGanesan"
-              target="_blank"
-              rel="noreferrer"
-              className="text-xs text-[#9B8AFB] flex items-center gap-1"
+              key={link.href}
+              href={link.href}
+              onClick={(e) => handleNavClick(e, link.href)}
+              className="font-sans text-sm text-warm-gray"
+              style={{ color: 'var(--color-warm-gray)', textDecoration: 'none', fontFamily: 'var(--font-sans)' }}
             >
-              <span>GitHub</span>
-              <ArrowUpRight size={13} />
+              {link.label}
             </a>
-            <button
-              onClick={() => scrollTo('contact')}
-              className="text-xs px-3 py-1 bg-[#191B20] border border-[#292C33] text-[#E8E8EA] rounded"
-            >
-              Let's talk
-            </button>
-          </div>
-        </div>
-      )}
+          ))}
+        </nav>
+      </div>
     </header>
   );
 }

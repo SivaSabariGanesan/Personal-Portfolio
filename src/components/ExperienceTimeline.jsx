@@ -1,87 +1,199 @@
 // src/components/ExperienceTimeline.jsx
-import React from 'react';
+// Clean editorial timeline — year / role / org / deliverables
 
-export default function ExperienceTimeline() {
-  const experiences = [
-    {
-      period: '2025 — 2026',
-      role: 'Full Stack Developer Intern',
-      company: 'WeDigi Studio',
-      location: 'Chennai, India',
-      description: 'Worked directly on production client applications, responsive frontends, and API performance.',
-      deliverables: [
-        'Built responsive, high-performance React.js web interfaces matching Figma specs down to the pixel.',
-        'Engineered fast FastAPI REST endpoints with optimized database schema queries and indexing.',
-        'Automated production container builds and deployment pipelines utilizing Coolify PaaS.',
-      ],
-    },
-    {
-      period: '2023 — 2027',
-      role: 'B.E. Computer Science and Engineering',
-      company: 'Rajalakshmi Engineering College',
-      location: 'Chennai, India',
-      description: 'Focusing on distributed systems, modern web architecture, and full-stack engineering.',
-      deliverables: [
-        'Website Lead for REC Titanium Fest — engineered platform serving 13,000+ registered attendees.',
-        '1st Place Winner at Saveetha Engineering College 24-Hour Hackathon.',
-        'Competed in 14+ national collegiate hackathons, prototyping production-grade MVPs under time pressure.',
-      ],
-    },
-  ];
+import React, { useEffect, useRef } from 'react';
+import { gsap } from '../lib/scroll';
+import { fadeSlide } from '../lib/animations';
+
+const EXPERIENCES = [
+  {
+    period: '2025 — 2026',
+    role: 'Full Stack Developer Intern',
+    company: 'WeDigi Studio',
+    location: 'Chennai, India',
+    type: 'Industry',
+    description:
+      'Delivered production client applications across the full stack. Worked directly in a professional agency environment with real deadlines and real clients.',
+    highlights: [
+      'Built responsive React.js interfaces from Figma specs with pixel precision.',
+      'Engineered FastAPI REST endpoints with optimised PostgreSQL schema and indexing.',
+      'Automated container builds and deployments using Coolify PaaS.',
+    ],
+    tags: ['React.js', 'FastAPI', 'PostgreSQL', 'Docker', 'Coolify'],
+  },
+  {
+    period: '2024',
+    role: 'Website Lead, Titanium Fest',
+    company: 'Rajalakshmi Engineering College',
+    location: 'Chennai, India',
+    type: 'Leadership',
+    description:
+      'Architected and led the engineering team for the official college fest platform, which handled one of the largest student event deployments in the region.',
+    highlights: [
+      'Platform served 13,000+ registered users and processed 1,900+ payments via PayU.',
+      'Built QR gate-pass validation system that processed 3,400+ scans at event entry.',
+      'Designed system to handle concurrent spike traffic across registration windows.',
+    ],
+    tags: ['Next.js', 'PostgreSQL', 'PayU', 'QR Systems', 'JWT'],
+  },
+  {
+    period: '2023 — 2027',
+    role: 'B.E. Computer Science & Engineering',
+    company: 'Rajalakshmi Engineering College',
+    location: 'Chennai, India',
+    type: 'Education',
+    description:
+      'Undergraduate engineering with a focus on distributed systems, web architecture, and applied software development.',
+    highlights: [
+      '1st Place — Saveetha Engineering College 24-Hour Hackathon.',
+      'Competed in 14+ national collegiate hackathons across domains.',
+      'Self-directed study in system design, API patterns, and DevOps practices.',
+    ],
+    tags: ['Computer Science', 'Distributed Systems', 'Web Architecture'],
+  },
+];
+
+function TimelineEntry({ exp, index }) {
+  const ref = useRef(null);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      fadeSlide(
+        ref.current?.children ? Array.from(ref.current.children) : [],
+        ref.current,
+        { y: 18, stagger: 0.07, duration: 0.65, start: 'top 85%' }
+      );
+    }, ref);
+    return () => ctx.revert();
+  }, []);
 
   return (
-    <section id="experience" className="py-16 md:py-20 border-b border-[#292C33]">
-      <div className="max-w-6xl mx-auto px-4 md:px-8">
-        
-        {/* Header */}
-        <div className="mb-12">
-          <div className="code-label text-[#6F737D] mb-1.5">004 — TIMELINE</div>
-          <h2 className="text-2xl sm:text-3xl font-bold text-[#E8E8EA] font-sans">
-            <span className="text-[#9B8AFB] font-mono mr-1.5">#</span>experience &amp; education
-          </h2>
-          <p className="text-xs sm:text-sm text-[#A1A4AD] mt-1 font-sans">
-            Roles, engineering responsibilities, and milestones.
-          </p>
+    <div
+      ref={ref}
+      className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10 py-10"
+      style={{ borderBottom: '1px solid var(--color-taupe)' }}
+    >
+      {/* Left: date + type */}
+      <div className="md:col-span-3">
+        <div
+          className="font-mono text-sm mb-2"
+          style={{
+            fontFamily: 'var(--font-mono)',
+            fontSize: '0.8rem',
+            color: 'var(--color-warm-gray)',
+            letterSpacing: '0.03em',
+          }}
+        >
+          {exp.period}
+        </div>
+        <span
+          className="label-mono px-2 py-0.5 inline-block"
+          style={{
+            background: 'var(--color-taupe-light)',
+            border: '1px solid var(--color-taupe)',
+            color: 'var(--color-warm-gray)',
+          }}
+        >
+          {exp.type}
+        </span>
+      </div>
+
+      {/* Right: content */}
+      <div className="md:col-span-9 flex flex-col gap-4">
+        <div>
+          <h3
+            style={{
+              fontFamily: 'var(--font-serif)',
+              fontWeight: 400,
+              fontSize: '1.35rem',
+              lineHeight: 1.15,
+              letterSpacing: '-0.01em',
+              color: 'var(--color-ink)',
+              marginBottom: '0.25rem',
+            }}
+          >
+            {exp.role}
+          </h3>
+          <div className="flex items-center gap-2">
+            <span className="font-sans text-sm font-medium" style={{ fontFamily: 'var(--font-sans)', color: 'var(--color-ink)', fontSize: '0.875rem' }}>
+              {exp.company}
+            </span>
+            <span style={{ color: 'var(--color-taupe)' }}>·</span>
+            <span className="font-sans text-sm" style={{ fontFamily: 'var(--font-sans)', color: 'var(--color-warm-gray)', fontSize: '0.875rem' }}>
+              {exp.location}
+            </span>
+          </div>
         </div>
 
-        {/* Minimal Timeline */}
-        <div className="space-y-12 max-w-3xl">
-          {experiences.map((exp, idx) => (
-            <div key={idx} className="relative pl-6 border-l border-[#292C33]">
-              {/* Timeline Marker Dot */}
-              <div className="absolute -left-[5px] top-1.5 w-2 h-2 rounded-full bg-[#383C45] border border-[#0D0E11]" />
+        <p className="body-base" style={{ maxWidth: '50ch' }}>{exp.description}</p>
 
-              {/* Year Period Label */}
-              <div className="text-xs font-mono text-[#9B8AFB] tracking-wider mb-1">
-                {exp.period}
-              </div>
+        <ul className="flex flex-col gap-2">
+          {exp.highlights.map((h, i) => (
+            <li key={i} className="flex items-start gap-3">
+              <span className="burgundy-dot mt-2" style={{ width: 5, height: 5, marginTop: '0.45rem', flexShrink: 0 }} />
+              <span className="body-base" style={{ fontSize: '0.875rem' }}>{h}</span>
+            </li>
+          ))}
+        </ul>
 
-              {/* Role & Company */}
-              <h3 className="text-lg font-bold text-[#E8E8EA] font-sans">
-                {exp.role} <span className="text-[#6F737D] font-normal">at</span> {exp.company}
-              </h3>
-              <div className="text-xs font-mono text-[#6F737D] mb-3">
-                {exp.location}
-              </div>
+        <div className="flex flex-wrap gap-2 mt-1">
+          {exp.tags.map(tag => (
+            <span key={tag} className="tech-tag">{tag}</span>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
 
-              <p className="text-xs sm:text-sm text-[#A1A4AD] leading-relaxed mb-4 font-sans">
-                {exp.description}
-              </p>
+export default function ExperienceTimeline() {
+  const sectionRef = useRef(null);
+  const headerRef  = useRef(null);
 
-              {/* Numbered Deliverables: 01, 02, 03 */}
-              <div className="space-y-2 font-mono text-xs">
-                {exp.deliverables.map((item, dIdx) => (
-                  <div key={dIdx} className="flex items-start gap-3 text-[#A1A4AD]">
-                    <span className="text-[#6F737D] text-[11px] select-none">
-                      0{dIdx + 1}
-                    </span>
-                    <span className="leading-relaxed font-sans text-xs sm:text-sm text-[#A1A4AD]">
-                      {item}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      fadeSlide(
+        headerRef.current?.children ? Array.from(headerRef.current.children) : [],
+        sectionRef.current,
+        { y: 20, stagger: 0.1, start: 'top 85%' }
+      );
+    }, sectionRef);
+    return () => ctx.revert();
+  }, []);
+
+  return (
+    <section
+      id="experience"
+      ref={sectionRef}
+      className="py-24 md:py-36"
+      style={{ borderTop: '1px solid var(--color-taupe)', background: 'var(--color-taupe-light)' }}
+    >
+      <div className="page-container">
+
+        <div ref={headerRef} className="mb-0">
+          <div className="section-rule mb-4">
+            <span className="label-mono">Experience</span>
+          </div>
+          <h2
+            style={{
+              fontFamily: 'var(--font-serif)',
+              fontWeight: 400,
+              fontSize: 'clamp(2rem, 4.5vw, 4rem)',
+              lineHeight: 1.05,
+              letterSpacing: '-0.02em',
+              color: 'var(--color-ink)',
+            }}
+          >
+            Where I've worked<br />and what I've built.
+          </h2>
+        </div>
+
+        <div
+          className="mt-12"
+          style={{ borderTop: '1px solid var(--color-taupe)' }}
+        >
+          {EXPERIENCES.map((exp, i) => (
+            <TimelineEntry key={i} exp={exp} index={i} />
           ))}
         </div>
 

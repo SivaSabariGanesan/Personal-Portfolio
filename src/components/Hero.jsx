@@ -1,61 +1,162 @@
 // src/components/Hero.jsx
-import React from 'react';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+// Strong editorial hero — DM Serif Display headline, GSAP entrance sequence
+// No particles, no gradients. Typography and whitespace do the work.
+
+import React, { useEffect, useRef } from 'react';
+import { gsap } from '../lib/scroll';
+import { ArrowUpRight } from 'lucide-react';
 
 export default function Hero() {
-  const scrollTo = (id) => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
+  const sectionRef   = useRef(null);
+  const labelRef     = useRef(null);
+  const line1Ref     = useRef(null);
+  const line2Ref     = useRef(null);
+  const line3Ref     = useRef(null);
+  const bodyRef      = useRef(null);
+  const ctaRef       = useRef(null);
+  const metaRef      = useRef(null);
+  const dividerRef   = useRef(null);
+  const statsRef     = useRef(null);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({ defaults: { ease: 'power3.out' }, delay: 0.15 });
+
+      // Label
+      tl.fromTo(labelRef.current,
+        { y: 10, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.55 }
+      );
+
+      // Heading lines — slide up from clip
+      [line1Ref, line2Ref, line3Ref].forEach((ref, i) => {
+        tl.fromTo(
+          ref.current,
+          { y: '105%' },
+          { y: '0%', duration: 0.85, ease: 'power3.out' },
+          i === 0 ? '-=0.3' : '-=0.62'
+        );
+      });
+
+      // Body
+      tl.fromTo(bodyRef.current,
+        { y: 14, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.6 },
+        '-=0.4'
+      );
+
+      // CTAs
+      tl.fromTo(ctaRef.current,
+        { y: 10, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.5 },
+        '-=0.35'
+      );
+
+      // Divider + Stats
+      tl.fromTo(dividerRef.current,
+        { scaleX: 0, opacity: 0 },
+        { scaleX: 1, opacity: 1, duration: 0.7, transformOrigin: 'left', ease: 'power2.inOut' },
+        '-=0.2'
+      );
+
+      tl.fromTo(statsRef.current?.children ? Array.from(statsRef.current.children) : [],
+        { y: 10, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.5, stagger: 0.1 },
+        '-=0.4'
+      );
+
+      // Meta
+      tl.fromTo(metaRef.current,
+        { opacity: 0 },
+        { opacity: 1, duration: 0.5 },
+        '-=0.3'
+      );
+
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
+  const scrollToWork = (e) => {
+    e.preventDefault();
+    const el = document.getElementById('work');
+    const lenis = window.__lenis;
+    if (lenis && el) lenis.scrollTo(el, { offset: -80, duration: 1.2 });
+    else if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
-    <section id="home" className="pt-12 pb-16 md:pt-20 md:pb-24 border-b border-[#292C33]">
-      <div className="max-w-6xl mx-auto px-4 md:px-8">
-        
-        {/* Main 2-Column Hero */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          
-          {/* Left Column: Typography First */}
-          <div className="lg:col-span-7 flex flex-col items-start">
-            
-            {/* Top Index & Availability Pill */}
-            <div className="flex items-center gap-4 mb-6">
-              <span className="code-label text-[11px] text-[#6F737D]">
-                001 — INTRO
-              </span>
-              <span className="text-[#292C33]">|</span>
-              <div className="inline-flex items-center gap-2 text-xs font-mono text-[#E8E8EA]">
-                <span className="w-2 h-2 rounded-full bg-[#55D68A] inline-block" />
-                <span>AVAILABLE FOR WORK</span>
+    <section
+      ref={sectionRef}
+      id="home"
+      className="relative pt-36 pb-20 md:pt-44 md:pb-28"
+      style={{ background: 'var(--color-ivory)' }}
+    >
+      <div className="page-container">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-y-14 lg:gap-x-12">
+
+          {/* ── Left column: main editorial content ── */}
+          <div className="lg:col-span-8">
+
+            {/* Role label */}
+            <div ref={labelRef} className="flex items-center gap-3 mb-8" style={{ opacity: 0 }}>
+              <div className="section-rule">
+                <span className="label-mono">Full Stack Developer</span>
+              </div>
+              <div className="flex items-center gap-1.5 ml-2">
+                <span className="burgundy-dot" style={{ width: 6, height: 6 }} />
+                <span className="label-mono" style={{ color: 'var(--color-burgundy)' }}>
+                  Available
+                </span>
               </div>
             </div>
 
-            {/* Editorial Confident Heading */}
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[3.25rem] font-bold text-[#E8E8EA] leading-[1.15] tracking-tight mb-6 font-sans">
-              I build software
-              <br />
-              <span className="text-[#A1A4AD]">that actually ships.</span>
+            {/* Editorial headline — 3 lines with clip reveals */}
+            <h1
+              className="mb-8"
+              style={{
+                fontFamily: 'var(--font-serif)',
+                fontWeight: 400,
+                fontSize: 'clamp(3rem, 7vw, 6.5rem)',
+                lineHeight: 1.03,
+                letterSpacing: '-0.025em',
+                color: 'var(--color-ink)',
+              }}
+              aria-label="I build systems that scale, with code that lasts."
+            >
+              <span className="line-reveal block">
+                <span ref={line1Ref} className="line-reveal-inner">
+                  I build systems
+                </span>
+              </span>
+              <span className="line-reveal block">
+                <span ref={line2Ref} className="line-reveal-inner">
+                  that scale, with
+                </span>
+              </span>
+              <span className="line-reveal block">
+                <span ref={line3Ref} className="line-reveal-inner" style={{ color: 'var(--color-warm-gray)' }}>
+                  code that lasts.
+                </span>
+              </span>
             </h1>
 
-            {/* Conversational Real Developer Copy */}
-            <p className="text-base sm:text-lg text-[#A1A4AD] leading-relaxed mb-8 max-w-xl font-sans">
-              I'm a developer focused on building useful web applications, products, and systems.
-              Most of my time goes into frontend architecture, performant APIs, and figuring out
-              how to make distributed systems work properly under load.
+            {/* Body */}
+            <p
+              ref={bodyRef}
+              className="body-lead mb-10 max-w-xl"
+              style={{ opacity: 0 }}
+            >
+              Final-year CS student from Chennai building production-grade web platforms and APIs.
+              I work across the full stack — from data modelling and backend services to the last
+              pixel of the interface.
             </p>
 
             {/* CTAs */}
-            <div className="flex flex-wrap items-center gap-4 mb-12">
-              <button
-                onClick={() => scrollTo('work')}
-                className="btn-action flex items-center gap-2"
-              >
-                <span>View my work</span>
-                <ArrowRight size={14} className="text-[#9B8AFB]" />
-              </button>
-
+            <div ref={ctaRef} className="flex flex-wrap items-center gap-4" style={{ opacity: 0 }}>
+              <a href="#work" onClick={scrollToWork} className="btn-primary">
+                View my work
+              </a>
               <a
                 href="https://github.com/SivaSabariGanesan"
                 target="_blank"
@@ -63,91 +164,94 @@ export default function Hero() {
                 className="btn-ghost flex items-center gap-1.5"
               >
                 <span>GitHub</span>
-                <ArrowUpRight size={14} />
+                <ArrowUpRight size={14} className="arrow-icon" />
               </a>
             </div>
-
           </div>
 
-          {/* Right Column: Compact, Subtle Terminal Panel */}
-          <div className="lg:col-span-5 w-full">
-            <div className="w-full rounded-lg border border-[#292C33] bg-[#14161A] font-mono text-xs overflow-hidden shadow-sm">
-              
-              {/* Terminal Title Bar */}
-              <div className="bg-[#191B20] px-3.5 py-2 border-b border-[#292C33] flex items-center justify-between text-[#6F737D]">
-                <div className="flex items-center gap-2 text-[#A1A4AD]">
-                  <span>~/developer</span>
-                </div>
-                <div className="flex items-center gap-2 text-[11px] select-none text-[#6F737D]">
-                  <span>×</span>
-                  <span>□</span>
-                  <span>─</span>
-                </div>
+          {/* ── Right column: availability + contact ── */}
+          <div
+            ref={metaRef}
+            className="lg:col-span-4 flex flex-col justify-end lg:pb-3"
+            style={{ opacity: 0 }}
+          >
+            <div
+              className="p-6 border"
+              style={{ borderColor: 'var(--color-taupe)', background: 'var(--color-taupe-light)' }}
+            >
+              <div className="label-mono mb-5">Current status</div>
+              <div className="flex flex-col gap-3">
+                {[
+                  { label: 'Location',  value: 'Chennai, India' },
+                  { label: 'Status',    value: 'Open to opportunities', highlight: true },
+                  { label: 'Focus',     value: 'Full stack development' },
+                  { label: 'Education', value: 'B.E. CSE, REC — 2027' },
+                ].map(item => (
+                  <div key={item.label} className="flex flex-col gap-0.5">
+                    <span
+                      className="label-mono"
+                      style={{ color: 'var(--color-taupe)', fontSize: '0.6rem' }}
+                    >
+                      {item.label}
+                    </span>
+                    <span
+                      className="font-sans text-sm font-medium"
+                      style={{
+                        fontFamily: 'var(--font-sans)',
+                        color: item.highlight ? 'var(--color-burgundy)' : 'var(--color-ink)',
+                        fontSize: '0.875rem',
+                      }}
+                    >
+                      {item.value}
+                    </span>
+                  </div>
+                ))}
               </div>
 
-              {/* Terminal Content */}
-              <div className="p-4 sm:p-5 flex flex-col gap-3.5 text-[#A1A4AD] leading-relaxed">
-                <div>
-                  <div className="text-[#6F737D]">$ whoami</div>
-                  <div className="text-[#E8E8EA] pl-2">siva-sabari</div>
-                </div>
-
-                <div>
-                  <div className="text-[#6F737D]">$ stack</div>
-                  <div className="text-[#E8E8EA] pl-2 flex flex-col gap-0.5">
-                    <span>React</span>
-                    <span>Next.js</span>
-                    <span>Node.js</span>
-                    <span>PostgreSQL</span>
-                  </div>
-                </div>
-
-                <div>
-                  <div className="text-[#6F737D]">$ status</div>
-                  <div className="pl-2 flex items-center gap-2 text-[#55D68A]">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#55D68A]" />
-                    <span>available for hire</span>
-                  </div>
-                </div>
-
-                <div className="flex items-center text-[#6F737D] pt-1">
-                  <span>$</span>
-                  <span className="w-2 h-4 bg-[#E8E8EA] ml-2 inline-block animate-blink" />
-                </div>
+              <div className="mt-6 pt-5" style={{ borderTop: '1px solid var(--color-taupe)' }}>
+                <a
+                  href="mailto:asivasabariganesan@gmail.com"
+                  className="link-burgundy text-sm font-sans"
+                  style={{ fontFamily: 'var(--font-sans)', fontSize: '0.875rem' }}
+                >
+                  asivasabariganesan@gmail.com
+                  <ArrowUpRight size={13} className="arrow-icon ml-1" />
+                </a>
               </div>
-
-            </div>
-
-            {/* Coordinate metadata under terminal */}
-            <div className="mt-3 flex items-center justify-between text-[11px] font-mono text-[#6F737D] px-1">
-              <span>LOC: CHENNAI, IN</span>
-              <span>DEV // 2026</span>
             </div>
           </div>
-
         </div>
 
-        {/* Stats: Simple typography columns separated by subtle vertical lines */}
-        <div className="pt-10 mt-6 border-t border-[#292C33] grid grid-cols-2 md:grid-cols-4 gap-6">
-          <div className="flex flex-col">
-            <span className="text-2xl sm:text-3xl font-bold font-mono text-[#E8E8EA]">10+</span>
-            <span className="text-xs text-[#6F737D] font-mono uppercase tracking-wider mt-1">Projects Shipped</span>
-          </div>
-
-          <div className="flex flex-col md:border-l md:border-[#292C33] md:pl-6">
-            <span className="text-2xl sm:text-3xl font-bold font-mono text-[#E8E8EA]">14+</span>
-            <span className="text-xs text-[#6F737D] font-mono uppercase tracking-wider mt-1">Hackathons Competed</span>
-          </div>
-
-          <div className="flex flex-col md:border-l md:border-[#292C33] md:pl-6">
-            <span className="text-2xl sm:text-3xl font-bold font-mono text-[#E8E8EA]">1+</span>
-            <span className="text-xs text-[#6F737D] font-mono uppercase tracking-wider mt-1">Industry Internship</span>
-          </div>
-
-          <div className="flex flex-col md:border-l md:border-[#292C33] md:pl-6">
-            <span className="text-2xl sm:text-3xl font-bold font-mono text-[#9B8AFB]">∞</span>
-            <span className="text-xs text-[#6F737D] font-mono uppercase tracking-wider mt-1">Still Learning</span>
-          </div>
+        {/* ── Stats row ── */}
+        <div
+          ref={dividerRef}
+          className="mt-16 mb-0"
+          style={{ borderTop: '1px solid var(--color-taupe)', opacity: 0 }}
+        />
+        <div
+          ref={statsRef}
+          className="grid grid-cols-2 md:grid-cols-4 pt-10"
+          style={{ marginTop: '0' }}
+        >
+          {[
+            { num: '10+',  label: 'Projects shipped' },
+            { num: '14+',  label: 'Hackathons competed' },
+            { num: '13k+', label: 'Users served' },
+            { num: '1',    label: 'Industry internship' },
+          ].map((stat, i) => (
+            <div
+              key={i}
+              className="py-5 flex flex-col gap-1"
+              style={{
+                borderRight: i < 3 ? '1px solid var(--color-taupe)' : 'none',
+                paddingRight: i < 3 ? 'clamp(1rem, 3vw, 2.5rem)' : 0,
+                paddingLeft: i > 0 ? 'clamp(1rem, 3vw, 2.5rem)' : 0,
+              }}
+            >
+              <span className="stat-number">{stat.num}</span>
+              <span className="label-mono">{stat.label}</span>
+            </div>
+          ))}
         </div>
 
       </div>

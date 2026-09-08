@@ -1,36 +1,69 @@
 // src/components/ContactCard.jsx
-import React from 'react';
+// Extremely simple editorial contact section — large heading, email, links
+
+import React, { useEffect, useRef } from 'react';
 import { ArrowUpRight } from 'lucide-react';
+import { gsap } from '../lib/scroll';
+import { fadeSlide } from '../lib/animations';
+
+const LINKS = [
+  { label: 'Email',    value: 'asivasabariganesan@gmail.com', href: 'mailto:asivasabariganesan@gmail.com' },
+  { label: 'GitHub',   value: 'github.com/SivaSabariGanesan',  href: 'https://github.com/SivaSabariGanesan' },
+  { label: 'LinkedIn', value: 'linkedin.com/in/siva-sabari-ganesan', href: 'https://linkedin.com/in/siva-sabari-ganesan-a-b3288a28b' },
+  { label: 'Phone',    value: '+91 93608 32153',              href: 'tel:+919360832153' },
+];
 
 export default function ContactCard() {
-  const contacts = [
-    { label: 'Email', value: 'asivasabariganesan@gmail.com', href: 'mailto:asivasabariganesan@gmail.com' },
-    { label: 'GitHub', value: 'github.com/SivaSabariGanesan', href: 'https://github.com/SivaSabariGanesan' },
-    { label: 'LinkedIn', value: 'linkedin.com/in/siva-sabari-ganesan', href: 'https://linkedin.com/in/siva-sabari-ganesan-a-b3288a28b' },
-    { label: 'Phone', value: '+91-9360832153', href: 'tel:+919360832153' },
-  ];
+  const ref = useRef(null);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      fadeSlide(
+        ref.current?.children ? Array.from(ref.current.children) : [],
+        ref.current,
+        { y: 16, stagger: 0.08, start: 'top 88%' }
+      );
+    }, ref);
+    return () => ctx.revert();
+  }, []);
 
   return (
-    <div className="pt-4 max-w-xl">
-      <div className="divide-y divide-[#292C33] border-y border-[#292C33]">
-        {contacts.map((item) => (
-          <a
-            key={item.label}
-            href={item.href}
-            target={item.href.startsWith('http') ? '_blank' : undefined}
-            rel="noreferrer"
-            className="py-4 flex items-center justify-between text-sm font-mono group hover:text-[#E8E8EA] transition-colors"
-          >
-            <span className="text-[#6F737D] group-hover:text-[#9B8AFB] transition-colors">
-              {item.label}
+    <div ref={ref} className="max-w-lg">
+      {LINKS.map((link, i) => (
+        <a
+          key={link.label}
+          href={link.href}
+          target={link.href.startsWith('http') ? '_blank' : undefined}
+          rel="noreferrer"
+          className="group flex items-center justify-between py-5"
+          style={{
+            borderBottom: i < LINKS.length - 1 ? '1px solid var(--color-taupe)' : 'none',
+            textDecoration: 'none',
+          }}
+        >
+          <div className="flex flex-col gap-0.5">
+            <span
+              className="label-mono"
+              style={{ color: 'var(--color-taupe)', fontSize: '0.6rem' }}
+            >
+              {link.label}
             </span>
-            <span className="flex items-center gap-1.5 text-[#A1A4AD] group-hover:text-[#E8E8EA] transition-colors">
-              <span>{item.value}</span>
-              <ArrowUpRight size={13} className="text-[#6F737D] group-hover:text-[#9B8AFB] transition-colors" />
+            <span
+              className="font-sans text-sm font-medium transition-colors duration-200"
+              style={{ fontFamily: 'var(--font-sans)', color: 'var(--color-ink)', fontSize: '0.9375rem' }}
+              onMouseEnter={e => e.currentTarget.style.color = 'var(--color-burgundy)'}
+              onMouseLeave={e => e.currentTarget.style.color = 'var(--color-ink)'}
+            >
+              {link.value}
             </span>
-          </a>
-        ))}
-      </div>
+          </div>
+          <ArrowUpRight
+            size={16}
+            className="arrow-icon opacity-40 group-hover:opacity-100 transition-opacity duration-200"
+            style={{ color: 'var(--color-warm-gray)', flexShrink: 0 }}
+          />
+        </a>
+      ))}
     </div>
   );
 }
