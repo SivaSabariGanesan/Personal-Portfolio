@@ -1,64 +1,81 @@
 // src/App.jsx
-// Root app — initializes Lenis smooth scroll, sets window.__lenis for components
-// Custom liquid magnetic cursor mounted globally
+// Main Application root: Orchestrates Lenis motion engine, World context,
+// Boot lifecycle, Recruiter quick-access, Custom cursor, and Easter eggs.
 
-import { useEffect } from 'react';
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
 import { initLenis, destroyLenis } from './lib/scroll';
-import Navbar from './components/Navbar';
-import Footer from './components/Footer';
+import { WorldProvider } from './lib/world';
+import { AchievementProvider, useAchievements } from './lib/achievements';
+import { useKonami } from './lib/konami';
+
 import CustomCursor from './components/CustomCursor';
-import Home from './pages/Home';
-import Projects from './pages/Projects';
-import AboutMe from './pages/AboutMe';
-import Contacts from './pages/Contacts';
+import BootScreen from './components/world/BootScreen';
+import WorldNav from './components/world/WorldNav';
+import RecruiterPanel from './components/world/RecruiterPanel';
+import AchievementToast from './components/world/AchievementToast';
+import World from './pages/World';
 
-function ScrollToTop() {
-  const { pathname } = useLocation();
-  useEffect(() => {
-    const lenis = window.__lenis;
-    if (lenis) lenis.scrollTo(0, { immediate: true });
-    else window.scrollTo(0, 0);
-  }, [pathname]);
-  return null;
-}
+function AppContent() {
+  const [booted, setBooted] = useState(false);
+  const [recruiterOpen, setRecruiterOpen] = useState(false);
+  const { unlock } = useAchievements();
 
-function LenisProvider({ children }) {
+  // Initialize Lenis smooth scroll
   useEffect(() => {
     const lenis = initLenis();
     window.__lenis = lenis;
 
     return () => {
       destroyLenis();
-      delete window.__lenis;
+      window.__lenis = null;
     };
   }, []);
 
-  return children;
+  // Easter Egg: Konami Code triggers Night Builder achievement
+  useKonami(() => {
+    unlock('NIGHT_BUILDER');
+    // Flash background grid momentarily
+    const body = document.body;
+    body.style.backgroundColor = '#FF5A1F';
+    setTimeout(() => {
+      body.style.backgroundColor = '';
+    }, 180);
+  });
+
+  return (
+    <div className="min-h-screen bg-obsidian text-bone selection:bg-orange/30 selection:text-bone font-body relative">
+      {/* 00: Custom Magnetic Cursor */}
+      <CustomCursor />
+
+      {/* 01: Boot Screen Gateway */}
+      {!booted && (
+        <BootScreen onEnter={() => setBooted(true)} />
+      )}
+
+      {/* 02: Persistent Minimal Navigation */}
+      <WorldNav onOpenRecruiter={() => setRecruiterOpen(true)} />
+
+      {/* 03: Recruiter Quick-View Panel */}
+      <RecruiterPanel 
+        isOpen={recruiterOpen} 
+        onClose={() => setRecruiterOpen(false)} 
+      />
+
+      {/* 04: Achievement Unlock Toasts */}
+      <AchievementToast />
+
+      {/* 05: Master Continuous World */}
+      <World />
+    </div>
+  );
 }
 
 export default function App() {
   return (
-    <BrowserRouter>
-      <LenisProvider>
-        <ScrollToTop />
-        <CustomCursor />
-        <div
-          className="min-h-screen flex flex-col relative overflow-x-hidden selection:bg-steel/20 selection:text-graphite"
-          style={{ background: 'var(--color-bg)', color: 'var(--color-charcoal)' }}
-        >
-          <Navbar />
-          <div className="flex-1">
-            <Routes>
-              <Route path="/"          element={<Home />} />
-              <Route path="/projects"  element={<Projects />} />
-              <Route path="/about-me"  element={<AboutMe />} />
-              <Route path="/contacts"  element={<Contacts />} />
-            </Routes>
-          </div>
-          <Footer />
-        </div>
-      </LenisProvider>
-    </BrowserRouter>
+    <WorldProvider>
+      <AchievementProvider>
+        <AppContent />
+      </AchievementProvider>
+    </WorldProvider>
   );
 }

@@ -1,107 +1,61 @@
 // src/components/CustomCursor.jsx
-// Signature magnetic liquid cursor with spring physics and contextual action morphing
-// Palette: Steel Blue (#315A72) & Graphite (#17212B)
+// Custom magnetic cursor — bone dot + grid ring, morphs on interaction
+// Signal orange on hover over interactive elements
 
 import React, { useEffect, useRef } from 'react';
 
 export default function CustomCursor() {
-  const dotRef   = useRef(null);
-  const ringRef  = useRef(null);
-  const labelRef = useRef(null);
+  const dotRef  = useRef(null);
+  const ringRef = useRef(null);
 
   useEffect(() => {
-    // Only enable on fine pointer (desktop / mouse)
     if (window.matchMedia('(pointer: coarse)').matches) return;
 
     const dot  = dotRef.current;
     const ring = ringRef.current;
-    const lbl  = labelRef.current;
     if (!dot || !ring) return;
 
-    let mouseX = -100, mouseY = -100;
-    let dotX = -100, dotY = -100;
-    let ringX = -100, ringY = -100;
-    let isHovering = false;
-    let isPointer = false;
-    let currentLabel = '';
+    let mx = -100, my = -100;
+    let rx = -100, ry = -100;
+    let vx = 0, vy = 0;
+    let isHover = false;
+    let isActive = false;
     let frame;
 
-    let ringVX = 0, ringVY = 0;
-    const spring = 0.14;
-    const damping = 0.76;
+    const spring = 0.12;
+    const damp   = 0.76;
+    const lerp = (a, b, t) => a + (b - a) * t;
 
-    function lerp(a, b, t) { return a + (b - a) * t; }
+    const tick = () => {
+      // Dot follows instantly
+      dot.style.transform = `translate(${mx - 3}px, ${my - 3}px)`;
 
-    function animate() {
-      // Main center dot follows fast
-      dotX = lerp(dotX, mouseX, 0.85);
-      dotY = lerp(dotY, mouseY, 0.85);
-      dot.style.transform = `translate(${dotX - 3.5}px, ${dotY - 3.5}px)`;
+      // Ring with spring physics
+      vx += (mx - rx) * spring;
+      vy += (my - ry) * spring;
+      vx *= damp;
+      vy *= damp;
+      rx += vx;
+      ry += vy;
 
-      // Ring with spring inertia
-      ringVX += (mouseX - ringX) * spring;
-      ringVY += (mouseY - ringY) * spring;
-      ringVX *= damping;
-      ringVY *= damping;
-      ringX += ringVX;
-      ringY += ringVY;
+      const size = isActive ? 48 : isHover ? 32 : 20;
+      ring.style.transform  = `translate(${rx - size / 2}px, ${ry - size / 2}px)`;
+      ring.style.width      = `${size}px`;
+      ring.style.height     = `${size}px`;
+      ring.style.borderColor = isHover ? 'var(--color-orange)' : 'var(--color-muted)';
+      dot.style.background   = isHover ? 'var(--color-orange)' : 'var(--color-bone)';
 
-      const ringSize = isHovering ? 54 : isPointer ? 38 : 26;
-      const ringOpacity = isHovering ? 0.75 : isPointer ? 0.5 : 0.28;
-
-      ring.style.transform = `translate(${ringX - ringSize / 2}px, ${ringY - ringSize / 2}px)`;
-      ring.style.width  = `${ringSize}px`;
-      ring.style.height = `${ringSize}px`;
-      ring.style.opacity = ringOpacity;
-
-      // Contextual action label
-      if (lbl) {
-        lbl.style.transform = `translate(${mouseX + 16}px, ${mouseY - 10}px)`;
-        lbl.style.opacity = currentLabel ? '1' : '0';
-        lbl.textContent = currentLabel;
-      }
-
-      frame = requestAnimationFrame(animate);
-    }
-
-    animate();
-
-    const onMove = (e) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
+      frame = requestAnimationFrame(tick);
     };
+    tick();
 
+    const onMove = (e) => { mx = e.clientX; my = e.clientY; };
     const onEnter = (e) => {
-      const el = e.target.closest('a, button, .tilt-card, [role="button"], input, textarea');
-      if (!el) {
-        isPointer = false;
-        isHovering = false;
-        currentLabel = '';
-        return;
-      }
-
-      const tag = el.tagName.toLowerCase();
-      isPointer = true;
-      isHovering = el.classList.contains('tilt-card') || el.classList.contains('project-card');
-
-      if (el.dataset?.cursor) {
-        currentLabel = el.dataset.cursor;
-      } else if (tag === 'a' && el.href?.startsWith('http')) {
-        currentLabel = 'VISIT';
-      } else if (el.classList.contains('tilt-card')) {
-        currentLabel = 'EXPLORE';
-      } else if (tag === 'button') {
-        currentLabel = 'CLICK';
-      } else {
-        currentLabel = '';
-      }
+      const el = e.target.closest('a, button, [data-cursor]');
+      isHover  = !!el;
+      isActive = el?.dataset?.cursor === 'active';
     };
-
-    const onLeave = () => {
-      isPointer = false;
-      isHovering = false;
-      currentLabel = '';
-    };
+    const onLeave = () => { isHover = false; isActive = false; };
 
     window.addEventListener('mousemove', onMove);
     document.addEventListener('mouseover', onEnter);
@@ -117,68 +71,28 @@ export default function CustomCursor() {
 
   return (
     <>
-      {/* Center Dot */}
+      {/* Center dot */}
       <div
         ref={dotRef}
-        className="hidden md:block"
+        className="hidden md:block fixed top-0 left-0 pointer-events-none z-[99999]"
         style={{
-          position: 'fixed',
-          top: 0,
-          left: 0,
-          width: 7,
-          height: 7,
+          width: 6,
+          height: 6,
           borderRadius: '50%',
-          backgroundColor: '#315A72',
-          pointerEvents: 'none',
-          zIndex: 99999,
-          boxShadow: '0 0 8px rgba(49, 90, 114, 0.7)',
-          transition: 'background-color 0.2s',
+          background: 'var(--color-bone)',
+          transition: 'background 0.2s ease',
         }}
       />
-
-      {/* Spring Ring */}
+      {/* Spring ring */}
       <div
         ref={ringRef}
-        className="hidden md:block"
+        className="hidden md:block fixed top-0 left-0 pointer-events-none z-[99998]"
         style={{
-          position: 'fixed',
-          top: 0,
-          left: 0,
-          width: 26,
-          height: 26,
+          width: 20,
+          height: 20,
           borderRadius: '50%',
-          border: '1.5px solid #315A72',
-          pointerEvents: 'none',
-          zIndex: 99998,
-          background: 'rgba(49, 90, 114, 0.06)',
-          backdropFilter: 'blur(1px)',
-          transition: 'width 0.28s cubic-bezier(0.16, 1, 0.3, 1), height 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s',
-        }}
-      />
-
-      {/* Contextual Action Label */}
-      <div
-        ref={labelRef}
-        className="hidden md:block"
-        style={{
-          position: 'fixed',
-          top: 0,
-          left: 0,
-          fontFamily: 'var(--font-mono)',
-          fontSize: '9px',
-          fontWeight: 600,
-          color: '#17212B',
-          background: 'rgba(233, 238, 242, 0.92)',
-          padding: '2px 6px',
-          borderRadius: '3px',
-          border: '1px solid #C7D0D7',
-          letterSpacing: '0.12em',
-          pointerEvents: 'none',
-          zIndex: 99999,
-          opacity: 0,
-          boxShadow: '0 2px 6px rgba(23, 33, 43, 0.08)',
-          transition: 'opacity 0.2s',
-          whiteSpace: 'nowrap',
+          border: '1px solid var(--color-muted)',
+          transition: 'width 0.25s var(--ease-world), height 0.25s var(--ease-world), border-color 0.2s ease',
         }}
       />
     </>

@@ -2,564 +2,454 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ================================================
-   ARCHITECTURAL EDITORIAL DESIGN SYSTEM
-   Siva Sabari Ganesan — Portfolio
-   Pale Blue Gray × Graphite × Steel Blue
-   Architectural Editorial × Engineering Precision
-   ================================================ */
+/* ================================================================
+   THE DEVELOPER WORLD — Design System
+   Siva Sabari Ganesan — SSG
+   Obsidian × Bone × Signal Orange
+   A world, not a website.
+   ================================================================ */
 
-/* --- CSS Design Tokens --- */
 :root {
-  /* Primary palette */
-  --color-bg:           #E9EEF2;   /* pale blue gray — primary background   */
-  --color-graphite:     #17212B;   /* major headings / navigation            */
-  --color-charcoal:     #20262D;   /* primary body text                      */
-  --color-slate:        #68737D;   /* secondary / muted text                 */
-  --color-steel:        #315A72;   /* accent / interactive / links           */
-  --color-cool-gray:    #C7D0D7;   /* borders / dividers                     */
-  --color-surface:      #DDE4E9;   /* slightly deeper surface                */
-  --color-surface-deep: #D0D8DF;   /* deepest bg variant                     */
+  --color-obsidian:  #0D0E0C;
+  --color-surface:   #151713;
+  --color-surface-2: #1C1F19;
+  --color-bone:      #E8E5D8;
+  --color-muted:     #7D8076;
+  --color-orange:    #FF5A1F;
+  --color-grid:      #292C27;
 
-  /* Legacy aliases — used throughout existing components */
-  --color-ivory:        #E9EEF2;
-  --color-ink:          #17212B;
-  --color-ink-light:    #20262D;
-  --color-warm-gray:    #68737D;
-  --color-burgundy:     #315A72;   /* steel blue replaces burgundy everywhere */
-  --color-taupe:        #C7D0D7;
-  --color-taupe-light:  #DDE4E9;
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body:    'Inter', system-ui, sans-serif;
+  --font-mono:    'JetBrains Mono', Menlo, monospace;
 
-  /* Typography */
-  --font-serif: 'DM Serif Display', Georgia, serif;
-  --font-sans:  'Inter', system-ui, sans-serif;
-  --font-mono:  'JetBrains Mono', Menlo, monospace;
+  --ease-world:   cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-enter:   cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-smooth:  cubic-bezier(0.25, 0.46, 0.45, 0.94);
 
-  /* Easing */
-  --ease-out-expo:  cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in-out:    cubic-bezier(0.4, 0, 0.2, 1);
-  --ease-editorial: cubic-bezier(0.25, 0.46, 0.45, 0.94);
-
-  /* Layout */
-  --max-w:    1200px;
-  --page-px:  clamp(1.25rem, 4vw, 3.5rem);
+  --max-w: 1280px;
+  --page-px: clamp(1.25rem, 5vw, 4rem);
 }
 
-/* ================================================
+/* ================================================================
    BASE RESET
-   ================================================ */
+   ================================================================ */
 @layer base {
   *, *::before, *::after { box-sizing: border-box; }
 
   html {
-    background-color: var(--color-bg);
+    background-color: var(--color-obsidian);
     scroll-behavior: auto;
     -webkit-text-size-adjust: 100%;
   }
 
   body {
-    background-color: var(--color-bg);
-    color: var(--color-charcoal);
-    font-family: var(--font-sans);
+    background-color: var(--color-obsidian);
+    color: var(--color-bone);
+    font-family: var(--font-body);
     font-size: 1rem;
-    line-height: 1.65;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     margin: 0;
     overflow-x: hidden;
+    cursor: none;
   }
+
+  /* Hide default cursor — custom cursor takes over */
+  * { cursor: none !important; }
 
   ::selection {
-    background-color: rgba(49, 90, 114, 0.18);
-    color: var(--color-graphite);
+    background-color: rgba(255, 90, 31, 0.25);
+    color: var(--color-bone);
   }
 
-  ::-webkit-scrollbar        { width: 4px; }
-  ::-webkit-scrollbar-track  { background: var(--color-bg); }
-  ::-webkit-scrollbar-thumb  { background: var(--color-cool-gray); border-radius: 2px; }
-  ::-webkit-scrollbar-thumb:hover { background: var(--color-slate); }
+  ::-webkit-scrollbar        { width: 3px; }
+  ::-webkit-scrollbar-track  { background: var(--color-obsidian); }
+  ::-webkit-scrollbar-thumb  { background: var(--color-grid); border-radius: 1px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--color-muted); }
 
-  /* Reduced motion */
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
       animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
     }
+    .float-dot, .flow-particle { animation: none !important; }
   }
 }
 
-/* ================================================
+/* ================================================================
    TYPOGRAPHY SYSTEM
-   ================================================ */
+   ================================================================ */
 @layer components {
 
-  /* ── Headings ─────────────────────────────── */
+  /* Display — large world titles */
+  .text-display {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(3rem, 8vw, 7rem);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    color: var(--color-bone);
+  }
 
-  .h-hero {
-    font-family: var(--font-serif);
-    font-weight: 400;
-    font-size: clamp(3rem, 7vw, 6.5rem);
-    line-height: 1.02;
+  /* Hero headline */
+  .text-hero {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(2.4rem, 5.5vw, 5rem);
+    line-height: 0.96;
     letter-spacing: -0.025em;
-    color: var(--color-graphite);
+    color: var(--color-bone);
   }
 
-  .h-section {
-    font-family: var(--font-serif);
-    font-weight: 400;
-    font-size: clamp(2rem, 4.5vw, 4rem);
-    line-height: 1.05;
+  /* World section title */
+  .text-world-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(2rem, 4vw, 3.8rem);
+    line-height: 1.0;
     letter-spacing: -0.02em;
-    color: var(--color-graphite);
   }
 
-  .h-project {
-    font-family: var(--font-serif);
-    font-weight: 400;
-    font-size: clamp(1.5rem, 3vw, 2.5rem);
-    line-height: 1.1;
-    letter-spacing: -0.015em;
-    color: var(--color-graphite);
-  }
-
-  /* ── Body copy ────────────────────────────── */
-
-  .body-lead {
-    font-family: var(--font-sans);
-    font-size: clamp(1rem, 1.4vw, 1.125rem);
-    line-height: 1.72;
-    color: var(--color-slate);
-    font-weight: 400;
-  }
-
-  .body-base {
-    font-family: var(--font-sans);
+  /* Body text */
+  .text-body {
+    font-family: var(--font-body);
     font-size: 0.9375rem;
-    line-height: 1.68;
-    color: var(--color-slate);
+    line-height: 1.65;
+    color: var(--color-muted);
   }
 
-  /* ── Technical labels (mono only where meaningful) ── */
-
-  .label-mono {
+  /* System label — monospace, uppercase, tracked */
+  .text-sys {
     font-family: var(--font-mono);
-    font-size: 0.67rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--color-slate);
-    font-weight: 400;
-  }
-
-  .label-index {
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
-    color: var(--color-cool-gray);
-    letter-spacing: 0.06em;
-  }
-
-  /* ── Section rule prefix ─────────────────── */
-
-  .section-rule {
-    display: flex;
-    align-items: center;
-    gap: 0.85rem;
-  }
-
-  .section-rule::before {
-    content: '';
-    display: block;
-    width: 1.75rem;
-    height: 1px;
-    background: var(--color-steel);
-    flex-shrink: 0;
-  }
-
-  /* ── Stat number ─────────────────────────── */
-
-  .stat-number {
-    font-family: var(--font-serif);
-    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    font-size: 0.65rem;
     line-height: 1;
-    color: var(--color-graphite);
-    font-weight: 400;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--color-muted);
   }
 
-  /* ================================================
-     LAYOUT
-     ================================================ */
+  /* Coordinate/index labels */
+  .text-coord {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    color: var(--color-grid);
+  }
 
-  .page-container {
+  /* Section world number */
+  .world-number {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-orange);
+  }
+
+  /* ================================================================
+     LAYOUT
+     ================================================================ */
+  .world-container {
     max-width: var(--max-w);
-    margin-left: auto;
-    margin-right: auto;
+    margin: 0 auto;
     padding-left: var(--page-px);
     padding-right: var(--page-px);
   }
 
-  /* ================================================
-     LINKS
-     ================================================ */
-
-  /* Editorial underline link */
-  .link-editorial {
-    color: var(--color-charcoal);
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
+  .world-section {
+    min-height: 100vh;
     position: relative;
+    overflow: hidden;
   }
 
-  .link-editorial::after {
-    content: '';
-    position: absolute;
-    bottom: -1px;
-    left: 0;
-    width: 100%;
-    height: 1px;
-    background: var(--color-charcoal);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.32s var(--ease-out-expo);
-  }
-
-  .link-editorial:hover::after { transform: scaleX(1); }
-
-  /* Steel accent link */
-  .link-burgundy,
-  .link-steel {
-    color: var(--color-steel);
-    text-decoration: none;
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
-  }
-
-  .link-burgundy::after,
-  .link-steel::after {
-    content: '';
-    position: absolute;
-    bottom: -1px;
-    left: 0;
-    width: 100%;
-    height: 1px;
-    background: var(--color-steel);
-    transform: scaleX(1);
-    transform-origin: right;
-    transition: transform 0.32s var(--ease-out-expo);
-  }
-
-  .link-burgundy:hover::after,
-  .link-steel:hover::after {
-    transform: scaleX(0);
-  }
-
-  /* ================================================
+  /* ================================================================
      BUTTONS
-     ================================================ */
+     ================================================================ */
 
-  .btn-primary {
+  /* Primary — Signal Orange bordered */
+  .btn-world {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    padding: 0.7rem 1.6rem;
-    background: var(--color-graphite);
-    color: var(--color-bg);
-    font-family: var(--font-sans);
-    font-size: 0.875rem;
-    font-weight: 500;
-    letter-spacing: 0.01em;
-    text-decoration: none;
-    border: 1px solid var(--color-graphite);
-    transition: background 0.22s ease, border-color 0.22s ease;
+    padding: 0.65rem 1.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-bone);
+    background: transparent;
+    border: 1px solid var(--color-orange);
+    transition: background 0.2s ease, color 0.2s ease;
+    position: relative;
+    overflow: hidden;
   }
-
-  .btn-primary:hover {
-    background: var(--color-steel);
-    border-color: var(--color-steel);
+  .btn-world::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--color-orange);
+    transform: translateX(-100%);
+    transition: transform 0.3s var(--ease-world);
+    z-index: -1;
   }
+  .btn-world:hover::after { transform: translateX(0); }
+  .btn-world:hover { color: var(--color-obsidian); }
 
+  /* Ghost — bone bordered */
   .btn-ghost {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    padding: 0.7rem 1.6rem;
-    background: transparent;
-    color: var(--color-charcoal);
-    font-family: var(--font-sans);
-    font-size: 0.875rem;
-    font-weight: 500;
-    letter-spacing: 0.01em;
-    text-decoration: none;
-    border: 1px solid var(--color-cool-gray);
-    transition: border-color 0.22s ease, color 0.22s ease;
-  }
-
-  .btn-ghost:hover {
-    border-color: var(--color-graphite);
-    color: var(--color-graphite);
-  }
-
-  /* ================================================
-     TECH TAGS
-     ================================================ */
-
-  .tech-tag {
+    padding: 0.65rem 1.5rem;
     font-family: var(--font-mono);
-    font-size: 0.64rem;
-    letter-spacing: 0.05em;
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--color-slate);
-    background: var(--color-surface);
-    border: 1px solid var(--color-cool-gray);
-    padding: 0.2rem 0.5rem;
-    display: inline-block;
+    color: var(--color-muted);
+    background: transparent;
+    border: 1px solid var(--color-grid);
     transition: border-color 0.2s ease, color 0.2s ease;
   }
-
-  .tech-tag:hover {
-    border-color: var(--color-steel);
-    color: var(--color-steel);
+  .btn-ghost:hover {
+    border-color: var(--color-bone);
+    color: var(--color-bone);
   }
 
-  /* ================================================
-     NAVIGATION
-     ================================================ */
+  /* ================================================================
+     FINE RULE
+     ================================================================ */
+  .world-rule {
+    height: 1px;
+    background: var(--color-grid);
+  }
 
+  .world-rule-orange {
+    height: 1px;
+    background: var(--color-orange);
+  }
+
+  /* ================================================================
+     GRID BACKGROUND ENVIRONMENT
+     ================================================================ */
+
+  .env-grid {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(var(--color-grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
+    background-size: 60px 60px;
+    opacity: 0.4;
+  }
+
+  /* ================================================================
+     SKILL NETWORK
+     ================================================================ */
+  .skill-node {
+    transition: fill 0.25s ease;
+  }
+  .skill-node:hover { fill: var(--color-orange); }
+  .skill-connection {
+    stroke: var(--color-grid);
+    stroke-width: 1;
+    fill: none;
+    transition: stroke 0.25s ease;
+  }
+  .skill-connection.active { stroke: var(--color-orange); }
+
+  /* ================================================================
+     WORLD CARD / PROJECT WORLD
+     ================================================================ */
+  .world-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-grid);
+    transition: border-color 0.3s ease;
+  }
+  .world-card:hover { border-color: var(--color-orange); }
+
+  /* ================================================================
+     ACHIEVEMENT TOAST
+     ================================================================ */
+  .achievement-toast {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    z-index: 99990;
+    background: var(--color-surface);
+    border: 1px solid var(--color-grid);
+    border-left: 2px solid var(--color-orange);
+    padding: 1rem 1.25rem;
+    max-width: 280px;
+    transform: translateX(120%);
+    opacity: 0;
+  }
+
+  /* ================================================================
+     FLOW ANIMATIONS
+     ================================================================ */
+  @keyframes flow-dot {
+    0%   { offset-distance: 0%; opacity: 0; }
+    5%   { opacity: 1; }
+    90%  { opacity: 1; }
+    100% { offset-distance: 100%; opacity: 0; }
+  }
+
+  @keyframes pulse-ring {
+    0%   { transform: scale(0.8); opacity: 0.8; }
+    100% { transform: scale(2); opacity: 0; }
+  }
+
+  @keyframes radar-blink {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.35; }
+  }
+
+  @keyframes draw-path {
+    from { stroke-dashoffset: 1000; }
+    to   { stroke-dashoffset: 0; }
+  }
+
+  @keyframes float-y {
+    0%, 100% { transform: translateY(0px); }
+    50%       { transform: translateY(-8px); }
+  }
+
+  @keyframes world-scan {
+    0%   { transform: translateY(-100%); }
+    100% { transform: translateY(100vh); }
+  }
+
+  .float-dot { animation: float-y 4s ease-in-out infinite; }
+
+  /* ================================================================
+     EXPLORATION INDICATOR
+     ================================================================ */
+  .explore-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--color-grid);
+    transition: background 0.3s ease;
+  }
+  .explore-dot.visited {
+    background: var(--color-orange);
+  }
+
+  /* ================================================================
+     NAV
+     ================================================================ */
+  .world-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 9000;
+    transition: background 0.4s ease, border-color 0.4s ease;
+  }
+  .world-nav.scrolled {
+    background: rgba(13, 14, 12, 0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--color-grid);
+  }
   .nav-link {
-    font-family: var(--font-sans);
-    font-size: 0.875rem;
-    font-weight: 400;
-    color: var(--color-slate);
-    text-decoration: none;
-    letter-spacing: 0.01em;
-    position: relative;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--color-muted);
     transition: color 0.2s ease;
-    padding-bottom: 2px;
+    padding: 0.25rem 0;
+    position: relative;
   }
-
-  .nav-link:hover { color: var(--color-graphite); }
-  .nav-link.active { color: var(--color-graphite); }
-
   .nav-link::after {
     content: '';
     position: absolute;
     bottom: -2px;
     left: 0;
-    width: 100%;
+    right: 0;
     height: 1px;
-    background: var(--color-steel);
+    background: var(--color-orange);
     transform: scaleX(0);
     transform-origin: left;
-    transition: transform 0.28s var(--ease-out-expo);
+    transition: transform 0.25s var(--ease-world);
   }
+  .nav-link:hover { color: var(--color-bone); }
+  .nav-link:hover::after,
+  .nav-link.active::after { transform: scaleX(1); }
+  .nav-link.active { color: var(--color-bone); }
 
-  .nav-link.active::after,
-  .nav-link:hover::after { transform: scaleX(1); }
-
-  /* ================================================
-     ACCENT INDICATOR DOT
-     ================================================ */
-
-  .burgundy-dot,
-  .steel-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--color-steel);
-    display: inline-block;
-    flex-shrink: 0;
-  }
-
-  /* ================================================
-     PROJECT VISUALS
-     ================================================ */
-
-  .project-image-wrap {
-    overflow: hidden;
-    position: relative;
-  }
-
-  .project-image-wrap img {
+  /* ================================================================
+     LINES AND MISC
+     ================================================================ */
+  .line-reveal { overflow: hidden; display: block; }
+  .line-reveal-inner {
     display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transform: scale(1.04);
-    transition: transform 0.65s var(--ease-out-expo);
+    transform: translateY(105%);
   }
-
-  .project-image-wrap:hover img { transform: scale(1.01); }
-
-  /* ================================================
-     GSAP INITIAL STATES (scroll-triggered)
-     ================================================ */
 
   .reveal-up {
     opacity: 0;
-    transform: translateY(26px);
+    transform: translateY(28px);
   }
 
-  .reveal-left {
-    opacity: 0;
-    transform: translateX(-18px);
-  }
-
-  .reveal-fade { opacity: 0; }
-
-  .line-reveal {
-    overflow: hidden;
-    display: block;
-  }
-
-  .line-reveal-inner {
-    display: block;
-    transform: translateY(100%);
-  }
-
-  .clip-reveal { clip-path: inset(0 100% 0 0); }
-
-  /* ================================================
-     ARCHITECTURAL GRID / DECORATIVE LINES
-     ================================================ */
-
-  /* Fine horizontal rule */
-  .rule-fine {
-    border: none;
-    border-top: 1px solid var(--color-cool-gray);
-    margin: 0;
-  }
-
-  /* Thick accent rule (steel) */
-  .rule-accent {
-    border: none;
-    border-top: 2px solid var(--color-steel);
-    margin: 0;
-    width: 2rem;
-  }
-
-  /* Vertical timeline line */
-  .timeline-line {
-    width: 1px;
-    background: var(--color-cool-gray);
-    flex-shrink: 0;
-  }
-
-  .timeline-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--color-steel);
-    flex-shrink: 0;
-    margin-top: 0.45rem;
-  }
-
-  /* ================================================
-     ARROW ICON MICRO-INTERACTION
-     ================================================ */
-
-  .arrow-icon {
+  /* ================================================================
+     TECH TAG — system style
+     ================================================================ */
+  .world-tag {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    border: 1px solid var(--color-grid);
+    padding: 0.25rem 0.6rem;
     display: inline-block;
-    transition: transform 0.22s var(--ease-out-expo);
+    transition: border-color 0.2s ease, color 0.2s ease;
+  }
+  .world-tag:hover {
+    border-color: var(--color-bone);
+    color: var(--color-bone);
   }
 
-  a:hover .arrow-icon,
-  button:hover .arrow-icon { transform: translate(2px, -2px); }
-
-  /* ================================================
-     SURFACE CARDS (engineering precision variant)
-     ================================================ */
-
-  .surface-card {
-    background: var(--color-surface);
-    border: 1px solid var(--color-cool-gray);
-    padding: 1.5rem;
+  /* ================================================================
+     RECRUITER PANEL
+     ================================================================ */
+  .recruiter-panel {
+    position: fixed;
+    inset: 0;
+    z-index: 99000;
+    background: var(--color-obsidian);
+    border-right: 1px solid var(--color-grid);
+    transform: translateX(-100%);
+    overflow-y: auto;
+    max-width: 520px;
+    width: 100%;
+  }
+  .recruiter-panel.open {
+    transform: translateX(0);
   }
 
-  .surface-card-deep {
-    background: var(--color-surface-deep);
-    border: 1px solid var(--color-cool-gray);
-    padding: 1.5rem;
+  /* ================================================================
+     CAREER MAP DOT
+     ================================================================ */
+  .career-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--color-surface-2);
+    border: 1.5px solid var(--color-muted);
+    transition: border-color 0.3s ease, background 0.3s ease;
+    flex-shrink: 0;
   }
-
-  /* ================================================
-     3D MOTION & GLASS SYSTEM
-     ================================================ */
-  .preserve-3d {
-    transform-style: preserve-3d;
+  .career-dot.active {
+    background: var(--color-orange);
+    border-color: var(--color-orange);
   }
-
-  .perspective-1000 {
-    perspective: 1000px;
-  }
-
-  .perspective-1200 {
-    perspective: 1200px;
-  }
-
-  .glass-card {
-    background: rgba(233, 238, 242, 0.72);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border: 1px solid rgba(199, 208, 215, 0.85);
-    box-shadow: 0 10px 30px -10px rgba(23, 33, 43, 0.07);
-  }
-
-  .glass-card-deep {
-    background: rgba(221, 228, 233, 0.82);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(199, 208, 215, 0.9);
-    box-shadow: 0 12px 35px -8px rgba(23, 33, 43, 0.09);
-  }
-
-  .laser-track {
-    position: relative;
-    background: var(--color-cool-gray);
-  }
-
-  .laser-glow {
-    box-shadow: 0 0 12px rgba(49, 90, 114, 0.65), 0 0 24px rgba(49, 90, 114, 0.35);
-  }
-
-  /* Radar pulse animation for live status */
-  @keyframes radar-pulse {
-    0% {
-      transform: scale(0.95);
-      box-shadow: 0 0 0 0 rgba(49, 90, 114, 0.6);
-    }
-    70% {
-      transform: scale(1);
-      box-shadow: 0 0 0 8px rgba(49, 90, 114, 0);
-    }
-    100% {
-      transform: scale(0.95);
-      box-shadow: 0 0 0 0 rgba(49, 90, 114, 0);
-    }
-  }
-
-  .radar-beacon {
-    animation: radar-pulse 2.2s infinite cubic-bezier(0.4, 0, 0.6, 1);
-  }
-
-  /* Floating animation */
-  @keyframes float-subtle {
-    0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-7px); }
-  }
-
-  .float-slow {
-    animation: float-subtle 4.5s ease-in-out infinite;
-  }
-
-  .float-delay-1 {
-    animation: float-subtle 5.2s ease-in-out 1s infinite;
-  }
-
-  .float-delay-2 {
-    animation: float-subtle 4.8s ease-in-out 2s infinite;
+  .career-dot.current {
+    background: var(--color-orange);
+    border-color: var(--color-orange);
+    box-shadow: 0 0 0 4px rgba(255, 90, 31, 0.2);
+    animation: radar-blink 2s ease infinite;
   }
 }
-

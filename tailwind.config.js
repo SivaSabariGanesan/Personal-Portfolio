@@ -7,43 +7,32 @@ export default {
   theme: {
     extend: {
       colors: {
-        // New palette — Pale Blue Gray system
-        bg:           '#E9EEF2',     // pale blue gray
-        graphite:     '#17212B',     // major headings / navigation
-        charcoal:     '#20262D',     // primary text
-        slate:        '#68737D',     // secondary text
-        steel:        '#315A72',     // accent / interactive
-        'cool-gray':  '#C7D0D7',    // borders / dividers
-        'bg-surface': '#DDE4E9',    // slightly darker surface
-        'bg-deep':    '#D0D8DF',    // deepest background variant
-
-        // Legacy names for backward compatibility in any missed references
-        ivory:        '#E9EEF2',
-        ink:          '#17212B',
-        'ink-light':  '#20262D',
-        'warm-gray':  '#68737D',
-        burgundy:     '#315A72',
-        taupe:        '#C7D0D7',
-        'taupe-light':'#DDE4E9',
+        // THE DEVELOPER WORLD — Color System
+        obsidian:  '#0D0E0C',   // primary background — the void
+        surface:   '#151713',   // elevated surface — cards, panels
+        bone:      '#E8E5D8',   // primary text — warm off-white
+        muted:     '#7D8076',   // secondary text — labels, descriptions
+        orange:    '#FF5A1F',   // signal orange — active / discovery / CTA
+        grid:      '#292C27',   // grid lines, fine dividers, skeleton
+        'surface-2': '#1C1F19', // mid-surface
       },
       fontFamily: {
-        serif:  ['"DM Serif Display"', 'Georgia', 'serif'],
-        sans:   ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
-        mono:   ['"JetBrains Mono"', 'Menlo', 'Monaco', 'monospace'],
+        display: ['Space Grotesk', 'system-ui', 'sans-serif'],
+        body:    ['Inter', 'system-ui', 'sans-serif'],
+        mono:    ['JetBrains Mono', 'Menlo', 'monospace'],
       },
       fontSize: {
-        '2xs': ['0.65rem', { lineHeight: '1rem', letterSpacing: '0.08em' }],
+        'world': ['clamp(3rem, 8vw, 7rem)', { lineHeight: '0.95', letterSpacing: '-0.03em' }],
+        'hero':  ['clamp(2.5rem, 6vw, 5.5rem)', { lineHeight: '0.96', letterSpacing: '-0.025em' }],
+        'title': ['clamp(1.5rem, 3vw, 2.5rem)', { lineHeight: '1.1', letterSpacing: '-0.015em' }],
+        'label': ['0.625rem', { lineHeight: '1', letterSpacing: '0.18em' }],
+        'sys':   ['0.7rem', { lineHeight: '1.4', letterSpacing: '0.06em' }],
       },
-      animation: {
-        blink: 'blink 1.1s step-end infinite',
-      },
-      keyframes: {
-        blink: {
-          '0%, 100%': { opacity: '1' },
-          '50%':       { opacity: '0' },
-        },
+      transitionTimingFunction: {
+        'world': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'enter': 'cubic-bezier(0.4, 0, 0.2, 1)',
       },
     },
   },
   plugins: [],
-}
+};
