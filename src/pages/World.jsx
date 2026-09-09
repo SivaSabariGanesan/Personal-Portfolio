@@ -1,35 +1,48 @@
 // src/pages/World.jsx
-// The Master World: Single scrollable continuous developer universe.
-// Assembles all world sectors with smooth Lenis-driven spatial progression.
+// "Sabari" Portfolio — Bold Cinematic Experience modeled after Filmbot.com
+// Assembles the full-bleed dark narrative, oversized display typography, tilted dashboard collage,
+// flagship deep-dive, numbered project engines, community initiatives, partner venture, and testimonials.
 
 import React from 'react';
-import WorldEnv from '../components/world/WorldEnv';
-import WorldsSection from '../components/projects/WorldsSection';
-import SkillNetwork from '../components/skills/SkillNetwork';
-import CareerMap from '../components/journey/CareerMap';
-import AboutWorld from '../components/about/AboutWorld';
-import EndScreen from '../components/contact/EndScreen';
+import CinematicHero from '../components/cinematic/CinematicHero';
+import CinematicStat from '../components/cinematic/CinematicStat';
+import CinematicStack from '../components/cinematic/CinematicStack';
+import CinematicFlagship from '../components/cinematic/CinematicFlagship';
+import CinematicProjects from '../components/cinematic/CinematicProjects';
+import CinematicInitiatives from '../components/cinematic/CinematicInitiatives';
+import CinematicPartner from '../components/cinematic/CinematicPartner';
+import CinematicTestimonials from '../components/cinematic/CinematicTestimonials';
+import CinematicFooter from '../components/cinematic/CinematicFooter';
 
 export default function World() {
   return (
     <main className="relative bg-obsidian text-bone w-full min-h-screen">
-      {/* 01: Hero / World Core */}
-      <WorldEnv />
+      {/* 01: Hero with Tilted Overlapping UI Dashboards */}
+      <CinematicHero />
 
-      {/* 02: Project Worlds */}
-      <WorldsSection />
+      {/* 02: Oversized Stat Callout ("13K+ users · 41K+ visitors · zero downtime") */}
+      <CinematicStat />
 
-      {/* 03: Skill Network Topology */}
-      <SkillNetwork />
+      {/* 03: Skills & Technology Stack Strip */}
+      <CinematicStack />
 
-      {/* 04: Career Progression Trajectory */}
-      <CareerMap />
+      {/* 04: Flagship Deep-Dive ("From idea to 41,000 visitors." — Titanium Fest) */}
+      <CinematicFlagship />
 
-      {/* 05: Operator Profile & Philosophy */}
-      <AboutWorld />
+      {/* 05: Numbered Project Engines (01 AI Travel, 02 Kiosk, 03 Face Attendance) */}
+      <CinematicProjects />
 
-      {/* 06: Final Terminal / Contact Horizon */}
-      <EndScreen />
+      {/* 06: Hackathons & Community Initiatives (IIT Kanpur, DEVS-REC) */}
+      <CinematicInitiatives />
+
+      {/* 07: onefolk.in Entrepreneurial Partner Section */}
+      <CinematicPartner />
+
+      {/* 08: Peer & Collaborator Testimonials */}
+      <CinematicTestimonials />
+
+      {/* 09: Closing CTA & Contact Horizon */}
+      <CinematicFooter />
     </main>
   );
 }

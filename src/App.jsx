@@ -10,7 +10,7 @@ import { useKonami } from './lib/konami';
 
 import CustomCursor from './components/CustomCursor';
 import BootScreen from './components/world/BootScreen';
-import WorldNav from './components/world/WorldNav';
+import CinematicNav from './components/cinematic/CinematicNav';
 import RecruiterPanel from './components/world/RecruiterPanel';
 import AchievementToast from './components/world/AchievementToast';
 import World from './pages/World';
@@ -52,8 +52,8 @@ function AppContent() {
         <BootScreen onEnter={() => setBooted(true)} />
       )}
 
-      {/* 02: Persistent Minimal Navigation */}
-      <WorldNav onOpenRecruiter={() => setRecruiterOpen(true)} />
+      {/* 02: Cinematic Navigation Header */}
+      <CinematicNav onOpenRecruiter={() => setRecruiterOpen(true)} />
 
       {/* 03: Recruiter Quick-View Panel */}
       <RecruiterPanel 

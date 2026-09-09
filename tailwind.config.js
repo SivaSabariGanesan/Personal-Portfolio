@@ -7,21 +7,20 @@ export default {
   theme: {
     extend: {
       colors: {
-        // THE DEVELOPER WORLD — Electric Cyan & Quantum Emerald Signature Palette
-        obsidian:    '#080B0E',   // deep interstellar obsidian void
-        surface:     '#0E1318',   // architectural command surface
-        'surface-2': '#151D24',   // elevated interactive layer
-        'surface-3': '#1E2832',   // interactive focus highlight
-        bone:        '#F0F6FC',   // radiant luminescent bone white
-        muted:       '#7E8E9F',   // technical steel muted specs
-        grid:        '#18222C',   // mathematical wireframe lines
+        // "Sabari" Bold Cinematic Palette
+        obsidian:    '#0B0B0C',   // Near-black dark canvas
+        surface:     '#131315',   // Elevated console layer
+        'surface-2': '#1B1B1E',   // Interactive card surface
+        'surface-3': '#25252A',   // Border highlight
+        bone:        '#F5F2ED',   // Off-white primary text
+        muted:       '#8A8A93',   // Editorial secondary text
+        grid:        '#222226',   // Asymmetric grid borders
         
-        // Zero Orange — Replaced with Electric Cyan & Quantum Emerald Spectrum
-        orange:      '#00E5FF',   // mapped to Electric Cyan for instant seamless theme transition
-        cyan:        '#00E5FF',   // electric cyan — primary discovery & active action
-        emerald:     '#00F5A0',   // quantum emerald — verified state, beacons & channels
-        violet:      '#8B5CF6',   // deep ultraviolet — refractive depth & neural connections
-        indigo:      '#6366F1',   // structural laser lines
+        // Single Electric Accent
+        cyan:        '#00E5FF',   // Electric Cyan
+        orange:      '#00E5FF',   // Mapped to cyan for backward compatibility
+        emerald:     '#00F5A0',   // Live badge
+        indigo:      '#6366F1',   // Accent secondary
       },
       fontFamily: {
         display: ['Space Grotesk', 'system-ui', 'sans-serif'],
@@ -29,15 +28,8 @@ export default {
         mono:    ['JetBrains Mono', 'Menlo', 'monospace'],
       },
       fontSize: {
-        'world': ['clamp(3rem, 8vw, 7rem)', { lineHeight: '0.95', letterSpacing: '-0.03em' }],
-        'hero':  ['clamp(2.5rem, 6vw, 5.5rem)', { lineHeight: '0.96', letterSpacing: '-0.025em' }],
-        'title': ['clamp(1.5rem, 3vw, 2.5rem)', { lineHeight: '1.1', letterSpacing: '-0.015em' }],
-        'label': ['0.625rem', { lineHeight: '1', letterSpacing: '0.18em' }],
-        'sys':   ['0.7rem', { lineHeight: '1.4', letterSpacing: '0.06em' }],
-      },
-      transitionTimingFunction: {
-        'world': 'cubic-bezier(0.16, 1, 0.3, 1)',
-        'enter': 'cubic-bezier(0.4, 0, 0.2, 1)',
+        'display-huge': ['clamp(2.8rem, 6.5vw, 6.2rem)', { lineHeight: '0.94', letterSpacing: '-0.035em' }],
+        'stat-huge':    ['clamp(3.2rem, 8vw, 7.5rem)', { lineHeight: '0.92', letterSpacing: '-0.04em' }],
       },
     },
   },
