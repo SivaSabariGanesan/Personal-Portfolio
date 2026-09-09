@@ -1,28 +1,84 @@
 // src/components/cinematic/CinematicStat.jsx
-// Filmbot's "7M tickets sold" moment: Oversized stat callout pause section
+// Section 02: IMPACT / STATEMENT — Enormous typography statement, generous whitespace, choreographed GSAP reveal.
 
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
+import { gsap, ScrollTrigger } from '../../lib/scroll';
 
 export default function CinematicStat() {
+  const sectionRef = useRef(null);
+  const headlineRef = useRef(null);
+  const metaRef = useRef(null);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    const headline = headlineRef.current;
+    const meta = metaRef.current;
+    if (!section || !headline || !meta) return;
+
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: section,
+          start: 'top 75%',
+          end: 'bottom 85%',
+          toggleActions: 'play none none reverse',
+        },
+      });
+
+      tl.from(headline.children, {
+        y: 40,
+        opacity: 0,
+        duration: 0.9,
+        stagger: 0.12,
+        ease: 'power3.out',
+      }).from(
+        meta,
+        {
+          y: 20,
+          opacity: 0,
+          duration: 0.6,
+          ease: 'power2.out',
+        },
+        '-=0.4'
+      );
+    }, section);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <section className="py-24 md:py-36 bg-[#0E0E10] border-y border-grid relative overflow-hidden">
-      <div className="world-container">
+    <section 
+      id="impact" 
+      ref={sectionRef}
+      className="py-32 md:py-48 bg-[#090909] border-y border-[#292824] relative overflow-hidden flex flex-col justify-center"
+    >
+      <div className="world-container relative z-10">
         
         {/* Eyebrow */}
-        <div className="text-[0.65rem] font-mono tracking-widest text-cyan uppercase mb-6 flex items-center gap-2">
-          <span className="w-1.5 h-1.5 rounded-full bg-cyan animate-ping" />
-          <span>PROVEN CONCURRENCY AT SCALE</span>
+        <div className="flex items-center gap-2 text-[0.65rem] font-mono tracking-widest text-[#FF5A1F] uppercase mb-8">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#FF5A1F]" />
+          <span>02 // VERIFIED PRODUCTION SCALE</span>
         </div>
 
-        {/* Oversized Stat Callout Headline */}
-        <div className="text-stat-huge font-display font-bold text-bone tracking-tight leading-[0.92] mb-8">
-          13K+ users · 41K+ visitors · <span className="text-cyan underline decoration-cyan/30 underline-offset-8">zero downtime.</span>
+        {/* Enormous Editorial Statement */}
+        <div ref={headlineRef} className="space-y-2">
+          <div className="text-stat-huge font-display font-bold text-[#F1EEE7] tracking-tight leading-[0.9]">
+            41,000+
+          </div>
+          <div className="text-stat-huge font-display font-bold text-[#85827A] tracking-tight leading-[0.9]">
+            VISITORS.
+          </div>
+          <div className="text-2xl sm:text-4xl md:text-5xl font-display font-bold text-[#F1EEE7] pt-4 tracking-tight">
+            One production system · <span className="text-[#FF5A1F]">zero downtime.</span>
+          </div>
         </div>
 
-        {/* Caption */}
-        <p className="text-muted text-base md:text-xl font-body max-w-2xl leading-relaxed">
-          The scale behind the official Titanium Fest engineering platform at Rajalakshmi Engineering College. High-traffic registration spikes, real-time QR gate validation, and seamless payment processing under continuous load.
-        </p>
+        {/* Minimal Supporting Editorial Copy */}
+        <div ref={metaRef} className="pt-12 max-w-2xl">
+          <p className="text-[#85827A] text-base md:text-lg font-body leading-relaxed">
+            The infrastructure behind the official Titanium Fest platform at Rajalakshmi Engineering College. High-traffic registration spikes, real-time cryptographic QR gate pass validations, and seamless payment processing under continuous concurrent load.
+          </p>
+        </div>
 
       </div>
     </section>

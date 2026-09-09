@@ -1,6 +1,6 @@
 // src/App.jsx
 // Main Application root: Orchestrates Lenis motion engine, World context,
-// Boot lifecycle, Recruiter quick-access, Custom cursor, and Easter eggs.
+// Quick Access drawer, subtle Custom tracking dot, and subtle Easter eggs.
 
 import React, { useState, useEffect } from 'react';
 import { initLenis, destroyLenis } from './lib/scroll';
@@ -9,15 +9,13 @@ import { AchievementProvider, useAchievements } from './lib/achievements';
 import { useKonami } from './lib/konami';
 
 import CustomCursor from './components/CustomCursor';
-import BootScreen from './components/world/BootScreen';
 import CinematicNav from './components/cinematic/CinematicNav';
 import RecruiterPanel from './components/world/RecruiterPanel';
 import AchievementToast from './components/world/AchievementToast';
 import World from './pages/World';
 
 function AppContent() {
-  const [booted, setBooted] = useState(false);
-  const [recruiterOpen, setRecruiterOpen] = useState(false);
+  const [quickAccessOpen, setQuickAccessOpen] = useState(false);
   const { unlock } = useAchievements();
 
   // Initialize Lenis smooth scroll
@@ -31,40 +29,38 @@ function AppContent() {
     };
   }, []);
 
-  // Easter Egg: Konami Code triggers Night Builder achievement
+  // Easter Egg: Konami Code triggers Night Builder achievement & subtle flash
   useKonami(() => {
     unlock('NIGHT_BUILDER');
-    // Flash background grid momentarily
     const body = document.body;
-    body.style.backgroundColor = '#FF5A1F';
+    body.style.transition = 'filter 0.3s ease';
+    body.style.filter = 'contrast(1.2) hue-rotate(10deg)';
     setTimeout(() => {
-      body.style.backgroundColor = '';
-    }, 180);
+      body.style.filter = '';
+    }, 2800);
   });
 
   return (
-    <div className="min-h-screen bg-obsidian text-bone selection:bg-orange/30 selection:text-bone font-body relative">
-      {/* 00: Custom Magnetic Cursor */}
+    <div className="min-h-screen bg-[#090909] text-[#F1EEE7] selection:bg-[#FF5A1F]/25 selection:text-[#F1EEE7] font-body relative">
+      {/* 00: Subtle Precision Tracking Focal Point (Native Cursor Preserved) */}
       <CustomCursor />
 
-      {/* 01: Boot Screen Gateway */}
-      {!booted && (
-        <BootScreen onEnter={() => setBooted(true)} />
-      )}
-
-      {/* 02: Cinematic Navigation Header */}
-      <CinematicNav onOpenRecruiter={() => setRecruiterOpen(true)} />
-
-      {/* 03: Recruiter Quick-View Panel */}
-      <RecruiterPanel 
-        isOpen={recruiterOpen} 
-        onClose={() => setRecruiterOpen(false)} 
+      {/* 01: Minimal Persistent Navigation Header with Story Progress Indicator */}
+      <CinematicNav 
+        onOpenQuickAccess={() => setQuickAccessOpen(true)}
+        onOpenRecruiter={() => setQuickAccessOpen(true)} 
       />
 
-      {/* 04: Achievement Unlock Toasts */}
+      {/* 02: Express Quick Access Panel (Resume, Projects, Experience, Contact) */}
+      <RecruiterPanel 
+        isOpen={quickAccessOpen} 
+        onClose={() => setQuickAccessOpen(false)} 
+      />
+
+      {/* 03: Exploration Achievement Discovery Toast */}
       <AchievementToast />
 
-      {/* 05: Master Continuous World */}
+      {/* 04: Continuous 11-Stage Cinematic Experience */}
       <World />
     </div>
   );

@@ -7,18 +7,20 @@ export default {
   theme: {
     extend: {
       colors: {
-        // "Sabari" Bold Cinematic Palette
-        obsidian:    '#0B0B0C',   // Near-black dark canvas
-        surface:     '#131315',   // Elevated console layer
-        'surface-2': '#1B1B1E',   // Interactive card surface
-        'surface-3': '#25252A',   // Border highlight
-        bone:        '#F5F2ED',   // Off-white primary text
-        muted:       '#8A8A93',   // Editorial secondary text
-        grid:        '#222226',   // Asymmetric grid borders
+        // "Sabari" Signature Developer System Palette
+        obsidian:    '#090909',   // Deep obsidian black canvas
+        surface:     '#121212',   // Elevated console layer
+        'surface-2': '#181818',   // Interactive card surface
+        'surface-3': '#222222',   // Border highlight
+        bone:        '#F1EEE7',   // Off-white primary text
+        muted:       '#85827A',   // Editorial secondary text
+        grid:        '#292824',   // Technical grid borders
+        line:        '#292824',   // Fine dividing lines
         
-        // Single Electric Accent
-        cyan:        '#00E5FF',   // Electric Cyan
-        orange:      '#00E5FF',   // Mapped to cyan for backward compatibility
+        // Single Signal Accent (Zero Cyan/Emerald Overkill)
+        signal:      '#FF5A1F',   // Warm Signal Orange
+        orange:      '#FF5A1F',   // Signal Orange
+        cyan:        '#00E5FF',   // Legacy cyan fallback
         emerald:     '#00F5A0',   // Live badge
         indigo:      '#6366F1',   // Accent secondary
       },

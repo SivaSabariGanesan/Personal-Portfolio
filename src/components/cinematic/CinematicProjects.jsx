@@ -1,140 +1,174 @@
 // src/components/cinematic/CinematicProjects.jsx
-// Numbered Project Pairs ("Engine 01 / 02 / 03") — Alternating image+text blocks with bold technical breakdowns
+// Section 05: EDITORIAL PROJECT SEQUENCE — Alternating visual compositions, dynamic hover focus, real engineering breakdowns.
 
-import React from 'react';
-import { ExternalLink, ArrowUpRight, Activity, Smartphone, Eye, Sparkles } from 'lucide-react';
+import React, { useState } from 'react';
+import { ArrowUpRight, Activity, Smartphone, Eye, Database, ExternalLink } from 'lucide-react';
 import { Github } from '../BrandIcons';
 
-const ENGINES = [
+const PROJECTS = [
   {
-    num: '01',
+    num: '02',
     title: 'AI Travel Planner',
-    tagline: 'Dynamic Day-by-Day Itineraries with BYOK Gemini Integration',
-    problem: 'Travelers struggle with fragmented route planning, rigid templates, and high API costs for personalized recommendations.',
-    solution: 'Built a cross-platform mobile architecture with Flutter and Node.js utilizing Gemini API in a Bring-Your-Own-Key (BYOK) paradigm. Generates real-time custom itineraries, dynamic interactive maps, and budget breakdowns.',
+    subtitle: 'Cross-Platform Dynamic Itinerary Engine',
+    overview: 'A cross-platform mobile architecture built with Flutter and Node.js utilizing Gemini API in a Bring-Your-Own-Key (BYOK) paradigm. Generates real-time custom itineraries, dynamic interactive maps, and budget breakdowns.',
     stack: ['Flutter', 'Node.js', 'Express', 'MongoDB', 'Gemini API', 'Google Maps'],
-    metrics: 'Real-time day-by-day map generation · Zero server AI token overhead',
+    metrics: 'Dynamic Day-by-Day Maps · Zero Server AI Token Overhead',
     icon: Smartphone,
     github: 'https://github.com/SivaSabariGanesan',
     live: null,
-  },
-  {
-    num: '02',
-    title: 'Campus Kiosk Web Application',
-    tagline: 'Real-Time WebSocket & Redis Transaction Streaming',
-    problem: 'Campus retail and cafeteria queues suffered from slow web reloads, transaction dropouts, and untracked order states.',
-    solution: 'Engineered a browser-native kiosk with React and Django featuring WebSocket bidirectional channels and Redis pub/sub queue caching. Dispatches instant live order state transitions and Razorpay payment verification under 100ms.',
-    stack: ['React.js', 'Django', 'PostgreSQL', 'Redis Pub/Sub', 'WebSockets', 'Razorpay'],
-    metrics: 'Sub-100ms live order sync · Zero dropped transactions under load',
-    icon: Activity,
-    github: 'https://github.com/SivaSabariGanesan',
-    live: null,
+    highlight: 'BYOK Architecture',
   },
   {
     num: '03',
-    title: 'Face Recognition Attendance System',
-    tagline: 'ML-Powered Real-Time Biometric Verification',
-    problem: 'Manual sign-in sheets and proxy attendance create severe classroom friction and administrative overhead.',
-    solution: 'Developed an automated biometric logging engine using Flask, OpenCV, and Scikit-learn algorithms. Features facial landmark detection, anti-spoofing liveness checks, and instant CSV/SQLite export.',
-    stack: ['Python', 'Flask', 'OpenCV', 'Scikit-learn', 'NumPy', 'SQLite'],
-    metrics: '<200ms facial verification latency · Anti-spoofing verification',
+    title: 'Campus Kiosk Web Application',
+    subtitle: 'Real-Time WebSocket & Redis Transaction Pipeline',
+    overview: 'A browser-native kiosk engineered with React and Django featuring WebSocket bidirectional channels and Redis pub/sub queue caching. Dispatches instant live order state transitions and Razorpay payment verification under 100ms.',
+    stack: ['React.js', 'Django', 'PostgreSQL', 'Redis Pub/Sub', 'WebSockets', 'Razorpay'],
+    metrics: '<100ms Live Order Sync · Zero Dropped Transactions Under Load',
+    icon: Activity,
+    github: 'https://github.com/SivaSabariGanesan',
+    live: null,
+    highlight: 'Pub/Sub Queue Buffering',
+  },
+  {
+    num: '04',
+    title: 'PMS Devs & Biometric Engine',
+    subtitle: 'Role-Based Workflow & Real-Time Computer Vision',
+    overview: 'A modular project management system with 4-level RBAC (Mentor, President, VP, Lead) combined with a real-time facial recognition attendance engine utilizing Flask, OpenCV, and anti-spoofing liveness algorithms.',
+    stack: ['Python', 'Flask', 'OpenCV', 'React.js', 'Django', 'PostgreSQL', 'JWT'],
+    metrics: '<200ms Facial Liveness Check · Multi-Role Authority Matrix',
     icon: Eye,
     github: 'https://github.com/SivaSabariGanesan',
     live: null,
+    highlight: '4-Level RBAC & Liveness',
   },
 ];
 
 export default function CinematicProjects() {
+  const [hoveredIdx, setHoveredIdx] = useState(null);
+
   return (
-    <section id="work" className="py-28 md:py-36 bg-obsidian border-b border-grid">
+    <section id="work" className="py-28 md:py-40 bg-[#090909] border-b border-[#292824] relative">
       <div className="world-container">
         
         {/* Section Header */}
-        <div className="mb-20">
-          <div className="text-[0.65rem] font-mono tracking-widest text-cyan uppercase mb-2">
-            ENGINEERING CATALOG
+        <div className="max-w-3xl mb-24">
+          <div className="flex items-center gap-2 text-[0.65rem] font-mono tracking-widest text-[#FF5A1F] uppercase mb-3">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF5A1F]" />
+            <span>05 // EDITORIAL PROJECT CATALOG</span>
           </div>
-          <h2 className="text-4xl md:text-6xl font-display font-bold text-bone tracking-tight">
-            Featured Systems &amp; Engines.
+          <h2 className="text-display-huge font-display font-bold text-[#F1EEE7] tracking-tight leading-[0.94]">
+            Featured Systems.
           </h2>
+          <p className="text-[#85827A] text-base md:text-lg font-body mt-4">
+            Production engines, real-time pipelines, and AI experiments built for scale.
+          </p>
         </div>
 
-        {/* Alternating Project Pairs */}
-        <div className="space-y-28">
-          {ENGINES.map((eng, idx) => {
+        {/* Alternating Project Compositions */}
+        <div className="space-y-32">
+          {PROJECTS.map((project, idx) => {
             const isEven = idx % 2 === 1;
-            const Icon = eng.icon;
+            const isHovered = hoveredIdx === idx;
+            const isOtherHovered = hoveredIdx !== null && hoveredIdx !== idx;
+            const Icon = project.icon;
 
             return (
               <div
-                key={eng.num}
-                className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center"
+                key={project.num}
+                onMouseEnter={() => setHoveredIdx(idx)}
+                onMouseLeave={() => setHoveredIdx(null)}
+                className={`grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center transition-opacity duration-300 ${
+                  isOtherHovered ? 'opacity-40' : 'opacity-100'
+                }`}
               >
                 {/* Text Block */}
                 <div className={`lg:col-span-6 space-y-6 ${isEven ? 'lg:order-2' : 'lg:order-1'}`}>
+                  
+                  {/* Number & Highlight */}
                   <div className="flex items-center gap-3">
-                    <span className="text-cyan font-mono text-xs font-bold px-2.5 py-1 border border-cyan/40 bg-cyan/10">
-                      ENGINE {eng.num}
+                    <span className="text-[#FF5A1F] font-mono text-xs font-bold px-2.5 py-1 border border-[#FF5A1F]/30 bg-[#FF5A1F]/10 rounded">
+                      {project.num} // SPEC
                     </span>
-                    <span className="text-coord text-muted font-mono">// PRODUCTION SPEC</span>
+                    <span className="text-xs font-mono text-[#85827A]">
+                      {project.highlight}
+                    </span>
                   </div>
 
-                  <h3 className="text-2xl md:text-4xl font-display font-bold text-bone">
-                    {eng.title}
-                  </h3>
-                  <p className="text-xs md:text-sm font-mono text-cyan">{eng.tagline}</p>
-
-                  <div className="space-y-3 text-muted text-sm font-body leading-relaxed">
-                    <p><strong className="text-bone">The Challenge:</strong> {eng.problem}</p>
-                    <p><strong className="text-bone">The Architecture:</strong> {eng.solution}</p>
+                  {/* Title & Subtitle */}
+                  <div>
+                    <h3 className="text-2xl sm:text-4xl font-display font-bold text-[#F1EEE7]">
+                      {project.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm font-mono text-[#FF5A1F] mt-1.5">
+                      {project.subtitle}
+                    </p>
                   </div>
+
+                  {/* Overview Paragraph */}
+                  <p className="text-[#85827A] text-sm sm:text-base font-body leading-relaxed">
+                    {project.overview}
+                  </p>
 
                   {/* Stack Pills */}
-                  <div className="flex flex-wrap gap-1.5 pt-2">
-                    {eng.stack.map(tech => (
-                      <span key={tech} className="text-[0.68rem] font-mono px-2.5 py-1 border border-grid bg-surface text-bone/80">
+                  <div className="flex flex-wrap gap-2 pt-2">
+                    {project.stack.map(tech => (
+                      <span key={tech} className="text-[0.68rem] font-mono px-2.5 py-1 border border-[#292824] bg-[#121212] text-[#F1EEE7]/90 rounded">
                         {tech}
                       </span>
                     ))}
                   </div>
 
-                  {/* GitHub Action */}
-                  <div className="pt-4">
+                  {/* Link Action */}
+                  <div className="pt-2">
                     <a
-                      href={eng.github}
+                      href={project.github}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-2 text-xs font-mono text-bone hover:text-cyan transition-colors"
-                      data-cursor="true"
+                      className="inline-flex items-center gap-2 text-xs font-mono text-[#F1EEE7] hover:text-[#FF5A1F] transition-colors"
                     >
-                      <Github className="w-4 h-4 text-cyan" />
+                      <Github className="w-4 h-4 text-[#FF5A1F]" />
                       <span>Explore Repository on GitHub</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
                     </a>
                   </div>
+
                 </div>
 
-                {/* Visual Representation Block */}
+                {/* Visual Architecture Representation */}
                 <div className={`lg:col-span-6 ${isEven ? 'lg:order-1' : 'lg:order-2'}`}>
-                  <div className="border border-grid bg-surface p-6 md:p-8 shadow-2xl relative group hover:border-cyan/50 transition-all">
-                    {/* Top Console Bar */}
-                    <div className="flex items-center justify-between border-b border-grid pb-3 mb-6">
+                  <div 
+                    className={`border border-[#292824] bg-[#121212] p-6 sm:p-8 rounded-lg shadow-2xl transition-all duration-300 ${
+                      isHovered ? 'border-[#FF5A1F] scale-[1.02] shadow-[0_0_30px_rgba(255,90,31,0.15)]' : ''
+                    }`}
+                  >
+                    {/* Header Bar */}
+                    <div className="flex items-center justify-between border-b border-[#292824] pb-3 mb-6">
                       <div className="flex items-center gap-2">
-                        <Icon className="w-4 h-4 text-cyan" />
-                        <span className="text-xs font-mono text-bone font-bold uppercase">{eng.title} // TELEMETRY</span>
+                        <Icon className="w-4 h-4 text-[#FF5A1F]" />
+                        <span className="text-xs font-mono text-[#F1EEE7] font-bold uppercase tracking-wider">
+                          {project.title}
+                        </span>
                       </div>
-                      <span className="text-[0.65rem] font-mono text-emerald">ACTIVE SPEC</span>
+                      <span className="text-[0.62rem] font-mono text-[#85827A]">
+                        PRODUCTION ENGINE
+                      </span>
                     </div>
 
-                    <div className="bg-obsidian border border-grid p-4 font-mono text-xs space-y-3 text-bone">
-                      <div className="text-[0.68rem] text-muted border-b border-grid/60 pb-1">
-                        PERFORMANCE BENCHMARK:
+                    {/* Console Telemetry Panel */}
+                    <div className="bg-[#090909] border border-[#292824] p-5 rounded font-mono text-xs space-y-3">
+                      <div className="text-[0.68rem] text-[#85827A] border-b border-[#292824] pb-1.5 flex justify-between">
+                        <span>PERFORMANCE SPECIFICATION:</span>
+                        <span className="text-[#FF5A1F]">ACTIVE</span>
                       </div>
-                      <div className="text-cyan font-bold">{eng.metrics}</div>
-                      <div className="text-[0.68rem] text-muted">
-                        DEPLOYMENT: DOCKER CONTAINER / LINUX CLOUD
+                      <div className="text-[#F1EEE7] font-semibold text-sm">
+                        &gt; {project.metrics}
+                      </div>
+                      <div className="text-[0.65rem] text-[#85827A] pt-1">
+                        DEPLOYMENT: LINUX / CONTAINER PIPELINE
                       </div>
                     </div>
+
                   </div>
                 </div>
 

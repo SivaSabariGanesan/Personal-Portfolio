@@ -3,40 +3,39 @@
 @tailwind utilities;
 
 /* ================================================================
-   THE DEVELOPER WORLD — Signature Electric Cyan & Quantum Emerald Palette
+   CINEMATIC INTERACTIVE ENGINEERING DESIGN SYSTEM
    Siva Sabari Ganesan — SSG
-   Zero Orange — Deep Space Obsidian × Electric Cyan × Quantum Emerald × Indigo
+   Palette: Matte Obsidian (#090909) × Surface (#121212) × Bone (#F1EEE7) × Signal (#FF5A1F)
    ================================================================ */
 
 :root {
-  --color-obsidian:  #080B0E;
-  --color-surface:   #0E1318;
-  --color-surface-2: #151D24;
-  --color-surface-3: #1E2832;
-  --color-bone:      #F0F6FC;
-  --color-muted:     #7E8E9F;
-  --color-grid:      #18222C;
+  --color-obsidian:  #090909;
+  --color-surface:   #121212;
+  --color-surface-2: #181817;
+  --color-surface-3: #222220;
+  --color-bone:      #F1EEE7;
+  --color-muted:     #85827A;
+  --color-grid:      #292824;
+  --color-line:      #292824;
   
-  --color-orange:    #00E5FF; /* Mapped to Electric Cyan — Zero Orange */
-  --color-cyan:      #00E5FF;
-  --color-emerald:   #00F5A0;
-  --color-violet:    #8B5CF6;
-  --color-indigo:    #6366F1;
+  --color-signal:    #FF5A1F;
+  --color-orange:    #FF5A1F;
+  --color-cyan:      #FF5A1F; /* Harmonized to signal accent */
+  --color-emerald:   #FF5A1F;
 
   --font-display: 'Space Grotesk', system-ui, sans-serif;
   --font-body:    'Inter', system-ui, sans-serif;
   --font-mono:    'JetBrains Mono', Menlo, monospace;
 
-  --ease-world:   cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-enter:   cubic-bezier(0.4, 0, 0.2, 1);
-  --ease-smooth:  cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth:    cubic-bezier(0.25, 0.46, 0.45, 0.94);
 
   --max-w: 1280px;
   --page-px: clamp(1.25rem, 5vw, 4rem);
 }
 
 /* ================================================================
-   BASE RESET
+   BASE RESET (Native Cursor Preserved)
    ================================================================ */
 @layer base {
   *, *::before, *::after { box-sizing: border-box; }
@@ -45,6 +44,7 @@
     background-color: var(--color-obsidian);
     scroll-behavior: auto;
     -webkit-text-size-adjust: 100%;
+    color-scheme: dark;
   }
 
   body {
@@ -52,108 +52,93 @@
     color: var(--color-bone);
     font-family: var(--font-body);
     font-size: 1rem;
-    line-height: 1.6;
+    line-height: 1.65;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     margin: 0;
     overflow-x: hidden;
-    cursor: none;
   }
 
-  /* Hide default cursor — custom cursor takes over */
-  * { cursor: none !important; }
-
   ::selection {
-    background-color: rgba(0, 229, 255, 0.25);
+    background-color: rgba(255, 90, 31, 0.25);
     color: var(--color-bone);
   }
 
-  ::-webkit-scrollbar        { width: 4px; }
+  ::-webkit-scrollbar        { width: 5px; }
   ::-webkit-scrollbar-track  { background: var(--color-obsidian); }
-  ::-webkit-scrollbar-thumb  { background: var(--color-grid); border-radius: 2px; }
-  ::-webkit-scrollbar-thumb:hover { background: var(--color-cyan); }
+  ::-webkit-scrollbar-thumb  { background: var(--color-surface-3); border-radius: 2px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--color-signal); }
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
       animation-duration: 0.01ms !important;
       transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
     }
-    .float-dot, .flow-particle { animation: none !important; }
   }
 }
 
 /* ================================================================
-   TYPOGRAPHY SYSTEM
+   EDITORIAL TYPOGRAPHY & COMPONENTS
    ================================================================ */
 @layer components {
 
-  /* Display — large world titles */
-  .text-display {
+  /* Display Massive Headlines */
+  .text-display-huge {
     font-family: var(--font-display);
     font-weight: 700;
-    font-size: clamp(3rem, 8vw, 7rem);
-    line-height: 0.95;
-    letter-spacing: -0.03em;
+    font-size: clamp(2.8rem, 6.5vw, 6.2rem);
+    line-height: 0.94;
+    letter-spacing: -0.035em;
     color: var(--color-bone);
   }
 
-  /* Hero headline */
-  .text-hero {
+  .text-stat-huge {
     font-family: var(--font-display);
     font-weight: 700;
-    font-size: clamp(2.4rem, 5.5vw, 5rem);
-    line-height: 0.96;
+    font-size: clamp(3.2rem, 8.5vw, 8rem);
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+    color: var(--color-bone);
+  }
+
+  .text-editorial-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(2rem, 4.5vw, 4rem);
+    line-height: 0.98;
     letter-spacing: -0.025em;
     color: var(--color-bone);
   }
 
-  /* World section title */
-  .text-world-title {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: clamp(2rem, 4vw, 3.8rem);
-    line-height: 1.0;
-    letter-spacing: -0.02em;
-  }
-
-  /* Body text */
-  .text-body {
-    font-family: var(--font-body);
-    font-size: 0.9375rem;
-    line-height: 1.65;
-    color: var(--color-muted);
-  }
-
-  /* System label — monospace, uppercase, tracked */
-  .text-sys {
+  /* Monospace Telemetry & Meta */
+  .text-meta {
     font-family: var(--font-mono);
-    font-size: 0.65rem;
-    line-height: 1;
-    letter-spacing: 0.15em;
+    font-size: 0.68rem;
+    line-height: 1.2;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--color-muted);
   }
 
-  /* Coordinate/index labels */
-  .text-coord {
-    font-family: var(--font-mono);
-    font-size: 0.62rem;
-    letter-spacing: 0.1em;
-    color: var(--color-muted);
-  }
-
-  /* Section world number */
-  .world-number {
+  .text-tag {
     font-family: var(--font-mono);
     font-size: 0.65rem;
-    letter-spacing: 0.2em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--color-cyan);
+    color: var(--color-muted);
+    background: var(--color-surface);
+    border: 1px solid var(--color-grid);
+    padding: 0.25rem 0.6rem;
+    display: inline-block;
+    transition: border-color 0.2s ease, color 0.2s ease;
+  }
+  .text-tag:hover {
+    border-color: var(--color-signal);
+    color: var(--color-bone);
   }
 
-  /* ================================================================
-     LAYOUT
-     ================================================================ */
+  /* Containers */
   .world-container {
     max-width: var(--max-w);
     margin: 0 auto;
@@ -161,87 +146,49 @@
     padding-right: var(--page-px);
   }
 
-  .world-section {
-    min-height: 100vh;
-    position: relative;
-    overflow: hidden;
-  }
-
-  /* ================================================================
-     BUTTONS
-     ================================================================ */
-
-  /* Primary — Electric Cyan bordered with radiant neon glow */
-  .btn-world {
+  /* Editorial Buttons */
+  .btn-signal {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    padding: 0.65rem 1.5rem;
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--color-bone);
-    background: rgba(0, 229, 255, 0.07);
-    border: 1px solid var(--color-cyan);
-    box-shadow: 0 0 16px rgba(0, 229, 255, 0.15);
-    transition: background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
-    position: relative;
-    overflow: hidden;
-  }
-  .btn-world::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: var(--color-cyan);
-    transform: translateX(-100%);
-    transition: transform 0.3s var(--ease-world);
-    z-index: -1;
-  }
-  .btn-world:hover::after { transform: translateX(0); }
-  .btn-world:hover {
+    padding: 0.75rem 1.6rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.8125rem;
     color: var(--color-obsidian);
-    box-shadow: 0 0 24px rgba(0, 229, 255, 0.45);
+    background: var(--color-signal);
+    border-radius: 4px;
+    transition: background 0.2s ease, transform 0.2s var(--ease-cinematic), box-shadow 0.2s ease;
+    box-shadow: 0 0 20px rgba(255, 90, 31, 0.2);
+  }
+  .btn-signal:hover {
+    background: var(--color-bone);
+    transform: translateY(-1px);
+    box-shadow: 0 0 28px rgba(255, 90, 31, 0.35);
   }
 
-  /* Ghost — grid/bone bordered */
   .btn-ghost {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    padding: 0.65rem 1.5rem;
+    padding: 0.75rem 1.4rem;
     font-family: var(--font-mono);
-    font-size: 0.7rem;
-    letter-spacing: 0.14em;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--color-muted);
-    background: rgba(14, 19, 24, 0.6);
+    color: var(--color-bone);
+    background: var(--color-surface);
     border: 1px solid var(--color-grid);
-    transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+    border-radius: 4px;
+    transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
   }
   .btn-ghost:hover {
-    border-color: var(--color-bone);
-    color: var(--color-bone);
+    border-color: var(--color-signal);
     background: var(--color-surface-2);
+    color: var(--color-signal);
   }
 
-  /* ================================================================
-     FINE RULES
-     ================================================================ */
-  .world-rule {
-    height: 1px;
-    background: var(--color-grid);
-  }
-
-  .world-rule-cyan {
-    height: 1px;
-    background: var(--color-cyan);
-  }
-
-  /* ================================================================
-     GRID BACKGROUND ENVIRONMENT
-     ================================================================ */
-
+  /* Subtle Editorial Matrix Grid */
   .env-grid {
     position: absolute;
     inset: 0;
@@ -250,150 +197,11 @@
       linear-gradient(var(--color-grid) 1px, transparent 1px),
       linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
     background-size: 64px 64px;
-    opacity: 0.45;
+    opacity: 0.25;
   }
 
-  /* ================================================================
-     WORLD CARD
-     ================================================================ */
-  .world-card {
-    background: var(--color-surface);
-    border: 1px solid var(--color-grid);
-    transition: border-color 0.3s ease, box-shadow 0.3s ease;
-  }
-  .world-card:hover {
-    border-color: var(--color-cyan);
-    box-shadow: 0 0 24px rgba(0, 229, 255, 0.12);
-  }
-
-  /* ================================================================
-     ACHIEVEMENT TOAST
-     ================================================================ */
-  .achievement-toast {
-    position: fixed;
-    bottom: 1.5rem;
-    right: 1.5rem;
-    z-index: 99990;
-    background: var(--color-surface);
-    border: 1px solid var(--color-grid);
-    border-left: 2px solid var(--color-cyan);
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.7), 0 0 16px rgba(0, 229, 255, 0.25);
-    padding: 1rem 1.25rem;
-    max-width: 290px;
-    transform: translateX(120%);
-    opacity: 0;
-  }
-
-  /* ================================================================
-     FLOW ANIMATIONS
-     ================================================================ */
-  @keyframes marquee {
-    0%   { transform: translateX(0%); }
-    100% { transform: translateX(-50%); }
-  }
-
-  .animate-marquee {
-    display: inline-flex;
-    animation: marquee 28s linear infinite;
-    will-change: transform;
-  }
-  .animate-marquee:hover {
-    animation-play-state: paused;
-  }
-
-  @keyframes radar-blink {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50%       { opacity: 0.35; transform: scale(0.92); }
-  }
-
-  @keyframes world-scan {
-    0%   { transform: translateY(-100%); }
-    100% { transform: translateY(100vh); }
-  }
-
-  /* ================================================================
-     EXPLORATION INDICATOR
-     ================================================================ */
-  .explore-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--color-grid);
-    transition: background 0.3s ease, box-shadow 0.3s ease;
-  }
-  .explore-dot.visited {
-    background: var(--color-emerald);
-    box-shadow: 0 0 8px rgba(0, 245, 160, 0.7);
-  }
-
-  /* ================================================================
-     NAV
-     ================================================================ */
-  .world-nav {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 9000;
-    transition: background 0.4s ease, border-color 0.4s ease;
-  }
-  .world-nav.scrolled {
-    background: rgba(8, 11, 14, 0.92);
-    backdrop-filter: blur(18px);
-    border-bottom: 1px solid var(--color-grid);
-  }
-  .nav-link {
-    font-family: var(--font-mono);
-    font-size: 0.62rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--color-muted);
-    transition: color 0.2s ease;
-    padding: 0.25rem 0;
-    position: relative;
-  }
-  .nav-link::after {
-    content: '';
-    position: absolute;
-    bottom: -2px;
-    left: 0;
-    right: 0;
-    height: 1.5px;
-    background: var(--color-cyan);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.25s var(--ease-world);
-  }
-  .nav-link:hover { color: var(--color-bone); }
-  .nav-link:hover::after,
-  .nav-link.active::after { transform: scaleX(1); }
-  .nav-link.active { color: var(--color-bone); }
-
-  /* ================================================================
-     TECH TAG — system style
-     ================================================================ */
-  .world-tag {
-    font-family: var(--font-mono);
-    font-size: 0.6rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--color-muted);
-    background: rgba(14, 19, 24, 0.5);
-    border: 1px solid var(--color-grid);
-    padding: 0.25rem 0.6rem;
-    display: inline-block;
-    transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
-  }
-  .world-tag:hover {
-    border-color: var(--color-cyan);
-    color: var(--color-bone);
-    background: var(--color-surface-2);
-  }
-
-  /* ================================================================
-     RECRUITER PANEL
-     ================================================================ */
-  .recruiter-panel {
+  /* Quick Access Drawer */
+  .quick-access-panel {
     position: fixed;
     inset: 0;
     z-index: 99000;
@@ -403,33 +211,6 @@
     overflow-y: auto;
     max-width: 520px;
     width: 100%;
-    box-shadow: 16px 0 48px rgba(0, 0, 0, 0.85);
-  }
-  .recruiter-panel.open {
-    transform: translateX(0);
-  }
-
-  /* ================================================================
-     CAREER MAP DOT
-     ================================================================ */
-  .career-dot {
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    background: var(--color-surface-2);
-    border: 1.5px solid var(--color-muted);
-    transition: border-color 0.3s ease, background 0.3s ease;
-    flex-shrink: 0;
-  }
-  .career-dot.active {
-    background: var(--color-cyan);
-    border-color: var(--color-cyan);
-    box-shadow: 0 0 10px rgba(0, 229, 255, 0.6);
-  }
-  .career-dot.current {
-    background: var(--color-emerald);
-    border-color: var(--color-emerald);
-    box-shadow: 0 0 0 4px rgba(0, 245, 160, 0.25);
-    animation: radar-blink 2s ease infinite;
+    box-shadow: 20px 0 60px rgba(0, 0, 0, 0.9);
   }
 }

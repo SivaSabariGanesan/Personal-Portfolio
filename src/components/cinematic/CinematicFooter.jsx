@@ -1,8 +1,8 @@
 // src/components/cinematic/CinematicFooter.jsx
-// Closing Footer CTA: "Let's build something that scales." + Contact + Social transmission links
+// Section 11: CONTACT HORIZON — "LET'S BUILD SOMETHING WORTH REMEMBERING." + direct contact channels
 
 import React, { useState } from 'react';
-import { Mail, Copy, Check, Send, ArrowUpRight, Globe } from 'lucide-react';
+import { Mail, Copy, Check, Send, ArrowUpRight, ArrowUp } from 'lucide-react';
 import { Github, Linkedin } from '../BrandIcons';
 
 export default function CinematicFooter() {
@@ -15,43 +15,51 @@ export default function CinematicFooter() {
     setTimeout(() => setCopied(false), 2000);
   };
 
+  const scrollToTop = () => {
+    const lenis = window.__lenis;
+    if (lenis) lenis.scrollTo(0, { duration: 1.2 });
+    else window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
-    <footer id="contact" className="py-28 md:py-40 bg-obsidian text-bone relative overflow-hidden">
+    <footer id="contact" className="py-28 md:py-40 bg-[#090909] text-[#F1EEE7] relative overflow-hidden">
       <div className="world-container relative z-10">
         
         {/* Eyebrow */}
-        <div className="text-[0.65rem] font-mono tracking-widest text-cyan uppercase mb-4 flex items-center gap-2">
-          <span className="w-1.5 h-1.5 rounded-full bg-cyan animate-ping" />
-          <span>START A PROJECT OR CONVERSATION</span>
+        <div className="flex items-center gap-2 text-[0.65rem] font-mono tracking-widest text-[#FF5A1F] uppercase mb-6">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#FF5A1F]" />
+          <span>11 // INITIATE CONVERSATION</span>
         </div>
 
-        {/* Big Closing Headline */}
-        <h2 className="text-display-huge font-display font-bold text-bone tracking-tight mb-8">
-          Let's build something <br />
-          <span className="text-cyan underline decoration-cyan/30 underline-offset-8">that scales.</span>
+        {/* Big Editorial Closing Headline */}
+        <h2 className="text-display-huge font-display font-bold text-[#F1EEE7] tracking-tight leading-[0.92] mb-8">
+          Let's build <br />
+          something <br />
+          <span className="text-[#FF5A1F]">worth remembering.</span>
         </h2>
 
-        <p className="text-muted text-base md:text-xl font-body max-w-2xl leading-relaxed mb-12">
-          Whether you need a high-throughput backend architecture, a full-stack web application, or an agile engineer for your team — my inbox is open.
+        <p className="text-[#85827A] text-base md:text-xl font-body max-w-2xl leading-relaxed mb-14">
+          Open to high-impact full-stack engineering roles, technical co-founder partnerships, and ambitious software platforms.
         </p>
 
-        {/* Contact Action Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 max-w-4xl mb-20">
+        {/* Direct Contact Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 max-w-4xl mb-24">
           
-          {/* Main Direct Mail Card */}
-          <div className="md:col-span-7 border border-grid bg-surface/80 p-6 md:p-8 flex flex-col justify-between">
+          {/* Main Direct Mail Action Card */}
+          <div className="md:col-span-7 border border-[#292824] bg-[#121212] p-8 rounded-lg flex flex-col justify-between">
             <div>
-              <div className="text-xs font-mono text-muted mb-2">DIRECT EMAIL CHANNEL</div>
-              <div className="text-base md:text-lg font-mono text-bone font-semibold break-all mb-4">
+              <div className="text-xs font-mono text-[#85827A] mb-2 uppercase tracking-wider">
+                DIRECT INBOX CHANNEL
+              </div>
+              <div className="text-base sm:text-lg font-mono text-[#F1EEE7] font-semibold break-all mb-6">
                 {EMAIL}
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-grid">
+            <div className="flex flex-wrap items-center gap-3 pt-6 border-t border-[#292824]">
               <a
                 href={`mailto:${EMAIL}`}
-                className="bg-cyan text-obsidian font-display font-bold text-xs py-3 px-5 rounded-md flex items-center gap-2 hover:bg-white transition-all shadow-[0_0_20px_rgba(0,229,255,0.3)]"
-                data-cursor="active"
+                className="btn-signal"
               >
                 <span>Send Email</span>
                 <Send className="w-3.5 h-3.5" />
@@ -59,80 +67,76 @@ export default function CinematicFooter() {
 
               <button
                 onClick={copyEmail}
-                className="border border-grid bg-obsidian text-bone hover:border-cyan text-xs py-3 px-4 rounded-md font-mono transition-all flex items-center gap-2"
-                data-cursor="true"
+                className="btn-ghost"
               >
                 {copied ? (
                   <>
-                    <Check className="w-3.5 h-3.5 text-cyan" />
-                    <span className="text-cyan">Copied to clipboard</span>
+                    <Check className="w-3.5 h-3.5 text-[#FF5A1F]" />
+                    <span className="text-[#FF5A1F]">Copied</span>
                   </>
                 ) : (
                   <>
                     <Copy className="w-3.5 h-3.5" />
-                    <span>Copy Address</span>
+                    <span>Copy</span>
                   </>
                 )}
               </button>
             </div>
           </div>
 
-          {/* Social Profiles */}
-          <div className="md:col-span-5 border border-grid bg-surface/60 p-6 md:p-8 flex flex-col justify-between space-y-3">
-            <div className="text-xs font-mono text-muted uppercase">CONNECT CHANNELS</div>
+          {/* Connected Networks Card */}
+          <div className="md:col-span-5 border border-[#292824] bg-[#121212] p-8 rounded-lg flex flex-col justify-between space-y-4">
+            <div className="text-xs font-mono text-[#85827A] uppercase tracking-wider">
+              NETWORKS &amp; REPOSITORIES
+            </div>
 
             <div className="space-y-3">
               <a
                 href="https://github.com/SivaSabariGanesan"
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center justify-between p-3 border border-grid bg-obsidian/90 hover:border-cyan text-xs font-mono text-bone transition-colors"
-                data-cursor="true"
+                className="flex items-center justify-between p-3.5 border border-[#292824] bg-[#090909] hover:border-[#FF5A1F] text-xs font-mono text-[#F1EEE7] rounded transition-colors"
               >
-                <span className="flex items-center gap-2">
-                  <Github className="w-4 h-4 text-cyan" />
-                  GitHub / SivaSabariGanesan
+                <span className="flex items-center gap-2.5">
+                  <Github className="w-4 h-4 text-[#FF5A1F]" />
+                  <span>GitHub</span>
                 </span>
-                <ArrowUpRight className="w-3.5 h-3.5 text-muted" />
+                <ArrowUpRight className="w-3.5 h-3.5 text-[#85827A]" />
               </a>
 
               <a
                 href="https://linkedin.com/in/siva-sabari-ganesan-a-b3288a28b"
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center justify-between p-3 border border-grid bg-obsidian/90 hover:border-cyan text-xs font-mono text-bone transition-colors"
-                data-cursor="true"
+                className="flex items-center justify-between p-3.5 border border-[#292824] bg-[#090909] hover:border-[#FF5A1F] text-xs font-mono text-[#F1EEE7] rounded transition-colors"
               >
-                <span className="flex items-center gap-2">
-                  <Linkedin className="w-4 h-4 text-cyan" />
-                  LinkedIn / Sabari Ganesan
+                <span className="flex items-center gap-2.5">
+                  <Linkedin className="w-4 h-4 text-[#FF5A1F]" />
+                  <span>LinkedIn</span>
                 </span>
-                <ArrowUpRight className="w-3.5 h-3.5 text-muted" />
+                <ArrowUpRight className="w-3.5 h-3.5 text-[#85827A]" />
               </a>
             </div>
 
-            <div className="text-[0.65rem] font-mono text-muted text-right">
+            <div className="text-[0.62rem] font-mono text-[#85827A]">
               LOCATION: CHENNAI, IN [UTC +5:30]
             </div>
           </div>
 
         </div>
 
-        {/* Bottom Bar */}
-        <div className="border-t border-grid pt-8 flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-muted">
+        {/* Global Colophon & Back to Top */}
+        <div className="border-t border-[#292824] pt-8 flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-[#85827A]">
           <div>
-            <span className="text-bone font-bold">Sabari</span> · Full Stack Engineer © 2026
+            <span className="text-[#F1EEE7] font-semibold">SSG</span> · Siva Sabari Ganesan © 2026
           </div>
+
           <button
-            onClick={() => {
-              const lenis = window.__lenis;
-              if (lenis) lenis.scrollTo(0, { duration: 1.3 });
-              else window.scrollTo({ top: 0, behavior: 'smooth' });
-            }}
-            className="hover:text-bone transition-colors"
-            data-cursor="true"
+            onClick={scrollToTop}
+            className="flex items-center gap-1.5 hover:text-[#F1EEE7] transition-colors"
           >
-            ↑ Back to Top
+            <span>Back to Top</span>
+            <ArrowUp className="w-3.5 h-3.5 text-[#FF5A1F]" />
           </button>
         </div>
 
