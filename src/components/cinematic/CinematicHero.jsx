@@ -1,13 +1,14 @@
 // src/components/cinematic/CinematicHero.jsx
-// Hero Section with Interactive "Git Diff" Reveal Animation
-// Sequences from monospace git diff (- / +) to large cinematic display headline,
-// followed by tilted project collage and CTA buttons. Includes skip-on-click & prefers-reduced-motion.
+// Hero Section with Git-Diff Reveal Sequence + Subhead + Tools Row + Live GitHub Heatmap + Tilted Collage + CTAs
 
 import React, { useState, useEffect, useRef } from 'react';
-import { ArrowDown, ArrowUpRight, Activity, Terminal, Shield, Sparkles, Code2 } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Activity, Smartphone, Code2 } from 'lucide-react';
+import { TECH_ICONS } from './TechIcons';
+import GithubHeatmap from './GithubHeatmap';
 
 const OLD_LINE = "Hi, I'm a full-stack developer.";
-const NEW_LINE = "I ship systems that hold up at 41,000+ users with zero downtime.";
+const NEW_LINE = "I build things end-to-end — from database to UI.";
+const SUBHEAD = "CS student · Full-stack developer · Building things that ship.";
 
 export default function CinematicHero() {
   // Phase state machine:
@@ -16,8 +17,9 @@ export default function CinematicHero() {
   // 2: Old line marked as removed (- and strikethrough)
   // 3: Typing new line (+)
   // 4: Pause after new line
-  // 5: Morphing into final headline
-  // 6: Final state (headline, collage, subhead, CTAs fully visible)
+  // 5: Morphing into final headline & subhead
+  // 6: Tools row & GitHub graph fade in (~400ms after headline)
+  // 7: Final state with CTAs fully resolved
   const [phase, setPhase] = useState(0);
   const [typedOld, setTypedOld] = useState('');
   const [typedNew, setTypedNew] = useState('');
@@ -25,12 +27,12 @@ export default function CinematicHero() {
   
   const timerRef = useRef(null);
 
-  // Jump straight to final state (for skip or reduced motion)
+  // Jump straight to final state (for skip or prefers-reduced-motion)
   const skipToFinal = () => {
     if (timerRef.current) clearTimeout(timerRef.current);
     setTypedOld(OLD_LINE);
     setTypedNew(NEW_LINE);
-    setPhase(6);
+    setPhase(7);
     setIsSkipped(true);
   };
 
@@ -48,16 +50,16 @@ export default function CinematicHero() {
       if (typedOld.length < OLD_LINE.length) {
         currentTimeout = setTimeout(() => {
           setTypedOld(OLD_LINE.slice(0, typedOld.length + 1));
-        }, 45);
+        }, 40);
       } else {
-        // Finished typing old line -> pause 600ms
+        // Pause 600ms after old line
         currentTimeout = setTimeout(() => {
-          setPhase(2); // Move to removed diff line
+          setPhase(2);
         }, 600);
       }
     }
 
-    // Phase 2: Old line strikethrough & start typing new line
+    // Phase 2: Old line marked as removed (- and strikethrough)
     else if (phase === 2) {
       currentTimeout = setTimeout(() => {
         setPhase(3); // Start typing new line
@@ -69,20 +71,27 @@ export default function CinematicHero() {
       if (typedNew.length < NEW_LINE.length) {
         currentTimeout = setTimeout(() => {
           setTypedNew(NEW_LINE.slice(0, typedNew.length + 1));
-        }, 35);
+        }, 30);
       } else {
-        // Finished typing new line -> pause 500ms
+        // Pause 500ms after new line
         currentTimeout = setTimeout(() => {
           setPhase(5); // Start morphing transition
         }, 500);
       }
     }
 
-    // Phase 5: Morph into final headline
+    // Phase 5: Morph into final headline & reveal collage/subhead
     else if (phase === 5) {
       currentTimeout = setTimeout(() => {
-        setPhase(6); // Final state revealed
-      }, 650);
+        setPhase(6); // Reveal tools row & github graph (~400ms delay)
+      }, 450);
+    }
+
+    // Phase 6: Settle tools & reveal CTAs
+    else if (phase === 6) {
+      currentTimeout = setTimeout(() => {
+        setPhase(7); // Final state
+      }, 350);
     }
 
     timerRef.current = currentTimeout;
@@ -97,13 +106,14 @@ export default function CinematicHero() {
   };
 
   const isFinal = phase >= 5 || isSkipped;
-  const isComplete = phase === 6 || isSkipped;
+  const isToolsVisible = phase >= 6 || isSkipped;
+  const isComplete = phase >= 7 || isSkipped;
 
   return (
     <section 
       id="hero" 
       onClick={!isComplete ? skipToFinal : undefined}
-      className="relative min-h-[92vh] pt-32 pb-24 md:pt-40 md:pb-32 overflow-hidden bg-obsidian text-bone select-none cursor-default flex flex-col justify-center"
+      className="relative min-h-[95vh] pt-32 pb-24 md:pt-40 md:pb-32 overflow-hidden bg-obsidian text-bone select-none cursor-default flex flex-col justify-center"
     >
       {/* Background Matrix Grid */}
       <div className="env-grid absolute inset-0 opacity-30 pointer-events-none" />
@@ -119,23 +129,23 @@ export default function CinematicHero() {
         
         {/* Eyebrow System Badge */}
         <div 
-          className={`flex items-center gap-3 mb-6 transition-all duration-700 ${
+          className={`flex items-center gap-3 mb-5 transition-all duration-700 ${
             isFinal ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-2'
           }`}
         >
           <span className="w-2 h-2 rounded-full bg-cyan animate-ping" />
           <span className="text-[0.68rem] font-mono tracking-widest text-muted uppercase">
-            FULL-STACK ENGINEER // CHENNAI, IN [REC CSE]
+            FULL-STACK DEVELOPER // CHENNAI, IN [REC CSE]
           </span>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           
-          {/* Left Column: Git Diff Stage & Final Headline */}
-          <div className="lg:col-span-7">
+          {/* Left Column: Headline, Subhead, Tools Row, GitHub Heatmap & CTAs */}
+          <div className="lg:col-span-7 space-y-6">
             
             {/* Morphing Git Diff Container */}
-            <div className="relative min-h-[160px] md:min-h-[220px] flex flex-col justify-center">
+            <div className="relative min-h-[140px] md:min-h-[190px] flex flex-col justify-center">
               
               {/* --- 1. MONOSPACE GIT DIFF STAGE (Active during phases 0 - 4) --- */}
               {!isFinal && (
@@ -181,7 +191,7 @@ export default function CinematicHero() {
                 </div>
               )}
 
-              {/* --- 2. FINAL MORPHED HERO HEADLINE (Reveals in Phase 5 & 6) --- */}
+              {/* --- 2. FINAL MORPHED HERO HEADLINE (Reveals in Phase 5+) --- */}
               <div 
                 className={`transition-all duration-700 ease-out transform ${
                   isFinal 
@@ -189,12 +199,8 @@ export default function CinematicHero() {
                     : 'opacity-0 translate-y-4 scale-95 pointer-events-none absolute inset-0'
                 }`}
               >
-                <h1 className="text-display-huge font-display font-bold text-bone tracking-tight leading-[0.94] mb-6">
-                  I ship systems that hold up at{' '}
-                  <span className="text-cyan underline decoration-cyan/30 underline-offset-8">
-                    41,000+ users
-                  </span>{' '}
-                  with zero downtime.
+                <h1 className="text-display-huge font-display font-bold text-bone tracking-tight leading-[0.94]">
+                  I build things <span className="text-cyan underline decoration-cyan/30 underline-offset-8">end-to-end</span> — from database to UI.
                 </h1>
               </div>
 
@@ -203,23 +209,59 @@ export default function CinematicHero() {
             {/* Subhead Line */}
             <div 
               className={`transition-all duration-700 delay-100 ${
-                isComplete ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'
+                isFinal ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3 pointer-events-none'
               }`}
             >
-              <p className="text-muted text-base md:text-xl font-body leading-relaxed max-w-xl mb-8">
-                Full-stack engineer — React, Next.js, Node, PostgreSQL, WebSockets. Website Lead for Titanium Fest · Operations Head at DEVS-REC.
+              <p className="text-muted text-base md:text-lg font-body leading-relaxed max-w-xl">
+                {SUBHEAD}
               </p>
             </div>
 
-            {/* CTA Buttons */}
+            {/* --- NEW: TOOLS ROW & GITHUB CONTRIBUTION GRAPH --- */}
             <div 
-              className={`flex flex-wrap items-center gap-4 transition-all duration-700 delay-200 ${
+              className={`space-y-4 pt-1 transition-all duration-700 ${
+                isToolsVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'
+              }`}
+            >
+              {/* a) Tools Row (Grayscale icons with hover color & glow) */}
+              <div className="flex flex-wrap items-center gap-3">
+                <span className="text-[0.62rem] font-mono uppercase tracking-widest text-muted/80">
+                  Tools I reach for:
+                </span>
+                <div className="flex flex-wrap items-center gap-2">
+                  {TECH_ICONS.map((tech) => (
+                    <div
+                      key={tech.name}
+                      title={tech.name}
+                      className="p-1.5 border border-grid/60 bg-surface/70 rounded text-muted hover:text-bone hover:border-cyan/50 hover:bg-surface transition-all duration-200 group"
+                      data-cursor="true"
+                    >
+                      <div 
+                        className="grayscale group-hover:grayscale-0 transition-all duration-200"
+                        style={{ color: 'currentColor' }}
+                      >
+                        {tech.icon}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* b) GitHub Contribution Heatmap Widget */}
+              <div className="pt-1">
+                <GithubHeatmap />
+              </div>
+            </div>
+
+            {/* CTA Buttons (Fade in Last) */}
+            <div 
+              className={`flex flex-wrap items-center gap-4 pt-3 transition-all duration-700 ${
                 isComplete ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'
               }`}
             >
               <button
                 onClick={() => scrollTo('flagship')}
-                className="bg-cyan text-obsidian font-display font-bold text-sm py-3.5 px-7 rounded-md flex items-center gap-2 hover:bg-white transition-all shadow-[0_0_24px_rgba(0,229,255,0.35)]"
+                className="bg-cyan text-obsidian font-display font-bold text-sm py-3 px-6 rounded-md flex items-center gap-2 hover:bg-white transition-all shadow-[0_0_24px_rgba(0,229,255,0.35)]"
                 data-cursor="active"
               >
                 <span>View Work</span>
@@ -228,7 +270,7 @@ export default function CinematicHero() {
 
               <a
                 href="mailto:asivasabariganesan@gmail.com"
-                className="border border-grid bg-surface/80 text-bone hover:border-cyan text-sm py-3.5 px-6 rounded-md font-mono transition-all flex items-center gap-2"
+                className="border border-grid bg-surface/80 text-bone hover:border-cyan text-sm py-3 px-5 rounded-md font-mono transition-all flex items-center gap-2"
                 data-cursor="true"
               >
                 <span>Contact</span>
@@ -257,7 +299,7 @@ export default function CinematicHero() {
                     <span className="w-2 h-2 rounded-full bg-cyan" />
                     <span className="text-xs font-mono text-bone font-bold">TITANIUM FEST GATE PASS</span>
                   </div>
-                  <span className="text-[0.65rem] font-mono text-emerald">13,000 SIGNUPS</span>
+                  <span className="text-[0.65rem] font-mono text-emerald font-semibold">13,000 SIGNUPS</span>
                 </div>
                 <div className="p-3 bg-obsidian border border-grid rounded font-mono text-xs text-bone space-y-1.5">
                   <div className="text-muted text-[0.68rem]">QR CRYPTO INGRESS STREAM</div>
@@ -274,10 +316,10 @@ export default function CinematicHero() {
                     <Activity className="w-3.5 h-3.5 text-cyan animate-pulse" />
                     <span className="text-xs font-mono text-bone font-bold">CAMPUS KIOSK // REDIS + WS</span>
                   </div>
-                  <span className="text-[0.65rem] font-mono text-cyan">&lt;100ms LATENCY</span>
+                  <span className="text-[0.65rem] font-mono text-cyan font-semibold">&lt;100ms LATENCY</span>
                 </div>
                 <div className="p-3 bg-obsidian border border-grid rounded font-mono text-xs space-y-1 text-bone">
-                  <div className="text-emerald">✓ RAZORPAY TX_VERIFIED</div>
+                  <div className="text-emerald font-semibold">✓ RAZORPAY TX_VERIFIED</div>
                   <div className="text-muted text-[0.68rem]">&gt; QUEUE BUFFER: 0 DROPPED PACKETS</div>
                 </div>
               </div>
