@@ -65,10 +65,10 @@ export default function Lens3DScene({ className = '', mode = 'all' }) {
     const nodePoints = new THREE.Points(nodeGeo, nodeMat);
     mainGroup.add(nodePoints);
 
-    // 3. Inner Optical Torus Rings (Solar Amber + Astral Violet)
+    // 3. Inner Optical Torus Rings (Electric Cyan + Astral Violet)
     const ringGeo = new THREE.TorusGeometry(1.4, 0.038, 16, 100);
     const ringMat1 = new THREE.MeshStandardMaterial({
-      color: 0xFF6B2C, // Solar Amber
+      color: 0x00E5FF, // Electric Cyan
       roughness: 0.15,
       metalness: 0.9,
       transparent: true,
@@ -79,7 +79,7 @@ export default function Lens3DScene({ className = '', mode = 'all' }) {
     mainGroup.add(ring1);
 
     const ringMat2 = new THREE.MeshStandardMaterial({
-      color: 0x9D4EDD, // Astral Violet
+      color: 0x8B5CF6, // Astral Violet
       roughness: 0.2,
       metalness: 0.85,
       transparent: true,
@@ -93,9 +93,9 @@ export default function Lens3DScene({ className = '', mode = 'all' }) {
     // 4. Center Refractive Core (Octahedron Crystal)
     const coreGeo = new THREE.OctahedronGeometry(0.82, 2);
     const coreMat = new THREE.MeshPhysicalMaterial({
-      color: 0x11161B, // Surface
-      emissive: 0x9D4EDD, // Astral Violet glow
-      emissiveIntensity: 0.25,
+      color: 0x0E1318, // Surface
+      emissive: 0x00E5FF, // Cyan glow
+      emissiveIntensity: 0.2,
       roughness: 0.08,
       metalness: 0.3,
       transmission: 0.75,
@@ -108,7 +108,7 @@ export default function Lens3DScene({ className = '', mode = 'all' }) {
     const coreMesh = new THREE.Mesh(coreGeo, coreMat);
     mainGroup.add(coreMesh);
 
-    // 5. Floating Dust Constellation (Cyan + Amber)
+    // 5. Floating Dust Constellation (Cyan + Emerald)
     const particleCount = 200;
     const particlePositions = new Float32Array(particleCount * 3);
     for (let i = 0; i < particleCount; i++) {
@@ -125,7 +125,7 @@ export default function Lens3DScene({ className = '', mode = 'all' }) {
     particlesGeo.setAttribute('position', new THREE.BufferAttribute(particlePositions, 3));
 
     const particlesMat = new THREE.PointsMaterial({
-      color: 0x00D4FF, // Cyan Laser Data
+      color: 0x00E5FF, // Cyan Laser Data
       size: 0.045,
       transparent: true,
       opacity: 0.65,
@@ -134,18 +134,18 @@ export default function Lens3DScene({ className = '', mode = 'all' }) {
     mainGroup.add(particleField);
 
     // --- Lighting ---
-    const ambientLight = new THREE.AmbientLight(0xE8E5D8, 0.85);
+    const ambientLight = new THREE.AmbientLight(0xF0F6FC, 0.85);
     scene.add(ambientLight);
 
-    const dirLight1 = new THREE.DirectionalLight(0xFF5A1F, 2.2);
+    const dirLight1 = new THREE.DirectionalLight(0x00E5FF, 2.2);
     dirLight1.position.set(4, 5, 4);
     scene.add(dirLight1);
 
-    const dirLight2 = new THREE.DirectionalLight(0x7D8076, 1.4);
+    const dirLight2 = new THREE.DirectionalLight(0x7E8E9F, 1.4);
     dirLight2.position.set(-4, -4, -3);
     scene.add(dirLight2);
 
-    const pointerLight = new THREE.PointLight(0xFF5A1F, 3.0, 8);
+    const pointerLight = new THREE.PointLight(0x00E5FF, 3.0, 8);
     pointerLight.position.set(0, 0, 3);
     scene.add(pointerLight);
 

@@ -3,25 +3,25 @@
 @tailwind utilities;
 
 /* ================================================================
-   THE DEVELOPER WORLD — Signature Multi-Spectral Design System
+   THE DEVELOPER WORLD — Signature Electric Cyan & Quantum Emerald Palette
    Siva Sabari Ganesan — SSG
-   Deep Cosmic Obsidian × Solar Amber × Quantum Emerald × Astral Violet
+   Zero Orange — Deep Space Obsidian × Electric Cyan × Quantum Emerald × Indigo
    ================================================================ */
 
 :root {
-  --color-obsidian:  #0A0D10;
-  --color-surface:   #11161B;
-  --color-surface-2: #182027;
-  --color-surface-3: #222C36;
-  --color-bone:      #F0F4F8;
-  --color-muted:     #8696A7;
-  --color-grid:      #1E2732;
+  --color-obsidian:  #080B0E;
+  --color-surface:   #0E1318;
+  --color-surface-2: #151D24;
+  --color-surface-3: #1E2832;
+  --color-bone:      #F0F6FC;
+  --color-muted:     #7E8E9F;
+  --color-grid:      #18222C;
   
-  --color-orange:    #FF6B2C;
-  --color-amber:     #FFB020;
-  --color-emerald:   #00E5A3;
-  --color-violet:    #9D4EDD;
-  --color-cyan:      #00D4FF;
+  --color-orange:    #00E5FF; /* Mapped to Electric Cyan — Zero Orange */
+  --color-cyan:      #00E5FF;
+  --color-emerald:   #00F5A0;
+  --color-violet:    #8B5CF6;
+  --color-indigo:    #6366F1;
 
   --font-display: 'Space Grotesk', system-ui, sans-serif;
   --font-body:    'Inter', system-ui, sans-serif;
@@ -64,14 +64,14 @@
   * { cursor: none !important; }
 
   ::selection {
-    background-color: rgba(255, 107, 44, 0.28);
+    background-color: rgba(0, 229, 255, 0.25);
     color: var(--color-bone);
   }
 
   ::-webkit-scrollbar        { width: 4px; }
   ::-webkit-scrollbar-track  { background: var(--color-obsidian); }
   ::-webkit-scrollbar-thumb  { background: var(--color-grid); border-radius: 2px; }
-  ::-webkit-scrollbar-thumb:hover { background: var(--color-orange); }
+  ::-webkit-scrollbar-thumb:hover { background: var(--color-cyan); }
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
@@ -148,7 +148,7 @@
     font-size: 0.65rem;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: var(--color-orange);
+    color: var(--color-cyan);
   }
 
   /* ================================================================
@@ -171,7 +171,7 @@
      BUTTONS
      ================================================================ */
 
-  /* Primary — Solar Orange bordered with radiant glow */
+  /* Primary — Electric Cyan bordered with radiant neon glow */
   .btn-world {
     display: inline-flex;
     align-items: center;
@@ -182,9 +182,9 @@
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--color-bone);
-    background: rgba(255, 107, 44, 0.08);
-    border: 1px solid var(--color-orange);
-    box-shadow: 0 0 16px rgba(255, 107, 44, 0.15);
+    background: rgba(0, 229, 255, 0.07);
+    border: 1px solid var(--color-cyan);
+    box-shadow: 0 0 16px rgba(0, 229, 255, 0.15);
     transition: background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
     position: relative;
     overflow: hidden;
@@ -193,7 +193,7 @@
     content: '';
     position: absolute;
     inset: 0;
-    background: var(--color-orange);
+    background: var(--color-cyan);
     transform: translateX(-100%);
     transition: transform 0.3s var(--ease-world);
     z-index: -1;
@@ -201,7 +201,7 @@
   .btn-world:hover::after { transform: translateX(0); }
   .btn-world:hover {
     color: var(--color-obsidian);
-    box-shadow: 0 0 24px rgba(255, 107, 44, 0.4);
+    box-shadow: 0 0 24px rgba(0, 229, 255, 0.45);
   }
 
   /* Ghost — grid/bone bordered */
@@ -215,7 +215,7 @@
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--color-muted);
-    background: rgba(17, 22, 27, 0.6);
+    background: rgba(14, 19, 24, 0.6);
     border: 1px solid var(--color-grid);
     transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
   }
@@ -233,9 +233,9 @@
     background: var(--color-grid);
   }
 
-  .world-rule-orange {
+  .world-rule-cyan {
     height: 1px;
-    background: var(--color-orange);
+    background: var(--color-cyan);
   }
 
   /* ================================================================
@@ -262,8 +262,8 @@
     transition: border-color 0.3s ease, box-shadow 0.3s ease;
   }
   .world-card:hover {
-    border-color: var(--color-orange);
-    box-shadow: 0 0 24px rgba(255, 107, 44, 0.08);
+    border-color: var(--color-cyan);
+    box-shadow: 0 0 24px rgba(0, 229, 255, 0.12);
   }
 
   /* ================================================================
@@ -276,8 +276,8 @@
     z-index: 99990;
     background: var(--color-surface);
     border: 1px solid var(--color-grid);
-    border-left: 2px solid var(--color-orange);
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6), 0 0 16px rgba(255, 107, 44, 0.2);
+    border-left: 2px solid var(--color-cyan);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.7), 0 0 16px rgba(0, 229, 255, 0.25);
     padding: 1rem 1.25rem;
     max-width: 290px;
     transform: translateX(120%);
@@ -309,7 +309,7 @@
   }
   .explore-dot.visited {
     background: var(--color-emerald);
-    box-shadow: 0 0 8px rgba(0, 229, 163, 0.6);
+    box-shadow: 0 0 8px rgba(0, 245, 160, 0.7);
   }
 
   /* ================================================================
@@ -324,7 +324,7 @@
     transition: background 0.4s ease, border-color 0.4s ease;
   }
   .world-nav.scrolled {
-    background: rgba(10, 13, 16, 0.92);
+    background: rgba(8, 11, 14, 0.92);
     backdrop-filter: blur(18px);
     border-bottom: 1px solid var(--color-grid);
   }
@@ -345,7 +345,7 @@
     left: 0;
     right: 0;
     height: 1.5px;
-    background: var(--color-orange);
+    background: var(--color-cyan);
     transform: scaleX(0);
     transform-origin: left;
     transition: transform 0.25s var(--ease-world);
@@ -364,14 +364,14 @@
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--color-muted);
-    background: rgba(17, 22, 27, 0.5);
+    background: rgba(14, 19, 24, 0.5);
     border: 1px solid var(--color-grid);
     padding: 0.25rem 0.6rem;
     display: inline-block;
     transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
   }
   .world-tag:hover {
-    border-color: var(--color-orange);
+    border-color: var(--color-cyan);
     color: var(--color-bone);
     background: var(--color-surface-2);
   }
@@ -389,7 +389,7 @@
     overflow-y: auto;
     max-width: 520px;
     width: 100%;
-    box-shadow: 16px 0 48px rgba(0, 0, 0, 0.8);
+    box-shadow: 16px 0 48px rgba(0, 0, 0, 0.85);
   }
   .recruiter-panel.open {
     transform: translateX(0);
@@ -408,14 +408,14 @@
     flex-shrink: 0;
   }
   .career-dot.active {
-    background: var(--color-orange);
-    border-color: var(--color-orange);
-    box-shadow: 0 0 10px rgba(255, 107, 44, 0.5);
+    background: var(--color-cyan);
+    border-color: var(--color-cyan);
+    box-shadow: 0 0 10px rgba(0, 229, 255, 0.6);
   }
   .career-dot.current {
     background: var(--color-emerald);
     border-color: var(--color-emerald);
-    box-shadow: 0 0 0 4px rgba(0, 229, 163, 0.25);
+    box-shadow: 0 0 0 4px rgba(0, 245, 160, 0.25);
     animation: radar-blink 2s ease infinite;
   }
 }

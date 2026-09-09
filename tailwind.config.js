@@ -7,21 +7,21 @@ export default {
   theme: {
     extend: {
       colors: {
-        // THE DEVELOPER WORLD — Signature Multi-Spectral Palette
-        obsidian:    '#0A0D10',   // deep cosmic obsidian void
-        surface:     '#11161B',   // structural console surface
-        'surface-2': '#182027',   // elevated interactive layer
-        'surface-3': '#222C36',   // interactive focus highlight
-        bone:        '#F0F4F8',   // radiant luminescent bone
-        muted:       '#8696A7',   // technical steel muted text
-        grid:        '#1E2732',   // mathematical matrix lines
+        // THE DEVELOPER WORLD — Electric Cyan & Quantum Emerald Signature Palette
+        obsidian:    '#080B0E',   // deep interstellar obsidian void
+        surface:     '#0E1318',   // architectural command surface
+        'surface-2': '#151D24',   // elevated interactive layer
+        'surface-3': '#1E2832',   // interactive focus highlight
+        bone:        '#F0F6FC',   // radiant luminescent bone white
+        muted:       '#7E8E9F',   // technical steel muted specs
+        grid:        '#18222C',   // mathematical wireframe lines
         
-        // Dynamic Accent Spectrum
-        orange:      '#FF6B2C',   // solar amber — primary action & discovery
-        amber:       '#FFB020',   // sub-telemetry highlight
-        emerald:     '#00E5A3',   // quantum green — live verified channels & online beacons
-        violet:      '#9D4EDD',   // refractive crystal depth & neural nodes
-        cyan:        '#00D4FF',   // laser data paths & stream packets
+        // Zero Orange — Replaced with Electric Cyan & Quantum Emerald Spectrum
+        orange:      '#00E5FF',   // mapped to Electric Cyan for instant seamless theme transition
+        cyan:        '#00E5FF',   // electric cyan — primary discovery & active action
+        emerald:     '#00F5A0',   // quantum emerald — verified state, beacons & channels
+        violet:      '#8B5CF6',   // deep ultraviolet — refractive depth & neural connections
+        indigo:      '#6366F1',   // structural laser lines
       },
       fontFamily: {
         display: ['Space Grotesk', 'system-ui', 'sans-serif'],

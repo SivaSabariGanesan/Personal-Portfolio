@@ -107,7 +107,7 @@ export default function SkillNetwork() {
                       y1={fromNode.y}
                       x2={toNode.x}
                       y2={toNode.y}
-                      stroke={isConnected ? '#FF5A1F' : '#292C27'}
+                      stroke={isConnected ? '#00E5FF' : '#18222C'}
                       strokeWidth={isConnected ? '0.8' : '0.4'}
                       strokeDasharray={isConnected ? 'none' : '1, 1'}
                       className="transition-all duration-300"
@@ -135,7 +135,7 @@ export default function SkillNetwork() {
                           cy={node.y}
                           r={isHovered ? 4.5 : 3.5}
                           fill="none"
-                          stroke={isHovered ? '#FF5A1F' : '#7D8076'}
+                          stroke={isHovered ? '#00E5FF' : '#7E8E9F'}
                           strokeWidth="0.4"
                           opacity="0.6"
                           className={isHovered ? 'animate-ping' : ''}
@@ -147,8 +147,8 @@ export default function SkillNetwork() {
                         cx={node.x}
                         cy={node.y}
                         r={isHovered ? 2.8 : 2.0}
-                        fill={isHovered ? '#FF5A1F' : isNeighbor ? '#E8E5D8' : '#1C1F19'}
-                        stroke={isHovered ? '#FF5A1F' : isNeighbor ? '#FF5A1F' : '#7D8076'}
+                        fill={isHovered ? '#00E5FF' : isNeighbor ? '#F0F6FC' : '#151D24'}
+                        stroke={isHovered ? '#00E5FF' : isNeighbor ? '#00E5FF' : '#7E8E9F'}
                         strokeWidth={isHovered ? '0.6' : '0.3'}
                         className="transition-all duration-200"
                       />

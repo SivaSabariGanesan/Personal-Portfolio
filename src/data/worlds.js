@@ -30,8 +30,8 @@ export const WORLDS = [
     world: {
       theme: 'flow-topology',
       description: 'An event pipeline — thousands of users flowing through registration nodes, payment gateways, and verification checkpoints.',
-      envColor: '#0F1209',
-      nodeColor: '#FF5A1F',
+      envColor: '#0A0F14',
+      nodeColor: '#00E5FF',
     },
   },
   {
