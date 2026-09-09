@@ -1,10 +1,94 @@
 // src/components/cinematic/CinematicHero.jsx
-// "Sabari" Cinematic Hero: Oversized multi-line headline, tilted overlapping dashboard collage, solid + ghost CTAs
+// Hero Section with Interactive "Git Diff" Reveal Animation
+// Sequences from monospace git diff (- / +) to large cinematic display headline,
+// followed by tilted project collage and CTA buttons. Includes skip-on-click & prefers-reduced-motion.
 
-import React from 'react';
-import { ArrowDown, ArrowUpRight, Activity, Terminal, Shield, Sparkles } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { ArrowDown, ArrowUpRight, Activity, Terminal, Shield, Sparkles, Code2 } from 'lucide-react';
+
+const OLD_LINE = "Hi, I'm a full-stack developer.";
+const NEW_LINE = "I ship systems that hold up at 41,000+ users with zero downtime.";
 
 export default function CinematicHero() {
+  // Phase state machine:
+  // 0: Initial typing old line
+  // 1: Pause after old line
+  // 2: Old line marked as removed (- and strikethrough)
+  // 3: Typing new line (+)
+  // 4: Pause after new line
+  // 5: Morphing into final headline
+  // 6: Final state (headline, collage, subhead, CTAs fully visible)
+  const [phase, setPhase] = useState(0);
+  const [typedOld, setTypedOld] = useState('');
+  const [typedNew, setTypedNew] = useState('');
+  const [isSkipped, setIsSkipped] = useState(false);
+  
+  const timerRef = useRef(null);
+
+  // Jump straight to final state (for skip or reduced motion)
+  const skipToFinal = () => {
+    if (timerRef.current) clearTimeout(timerRef.current);
+    setTypedOld(OLD_LINE);
+    setTypedNew(NEW_LINE);
+    setPhase(6);
+    setIsSkipped(true);
+  };
+
+  useEffect(() => {
+    // Check prefers-reduced-motion
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      skipToFinal();
+      return;
+    }
+
+    let currentTimeout;
+
+    // Phase 0: Type out old line
+    if (phase === 0) {
+      if (typedOld.length < OLD_LINE.length) {
+        currentTimeout = setTimeout(() => {
+          setTypedOld(OLD_LINE.slice(0, typedOld.length + 1));
+        }, 45);
+      } else {
+        // Finished typing old line -> pause 600ms
+        currentTimeout = setTimeout(() => {
+          setPhase(2); // Move to removed diff line
+        }, 600);
+      }
+    }
+
+    // Phase 2: Old line strikethrough & start typing new line
+    else if (phase === 2) {
+      currentTimeout = setTimeout(() => {
+        setPhase(3); // Start typing new line
+      }, 300);
+    }
+
+    // Phase 3: Type out new line
+    else if (phase === 3) {
+      if (typedNew.length < NEW_LINE.length) {
+        currentTimeout = setTimeout(() => {
+          setTypedNew(NEW_LINE.slice(0, typedNew.length + 1));
+        }, 35);
+      } else {
+        // Finished typing new line -> pause 500ms
+        currentTimeout = setTimeout(() => {
+          setPhase(5); // Start morphing transition
+        }, 500);
+      }
+    }
+
+    // Phase 5: Morph into final headline
+    else if (phase === 5) {
+      currentTimeout = setTimeout(() => {
+        setPhase(6); // Final state revealed
+      }, 650);
+    }
+
+    timerRef.current = currentTimeout;
+    return () => clearTimeout(currentTimeout);
+  }, [phase, typedOld, typedNew]);
+
   const scrollTo = (id) => {
     const el = document.getElementById(id);
     const lenis = window.__lenis;
@@ -12,110 +96,208 @@ export default function CinematicHero() {
     else el?.scrollIntoView({ behavior: 'smooth' });
   };
 
+  const isFinal = phase >= 5 || isSkipped;
+  const isComplete = phase === 6 || isSkipped;
+
   return (
-    <section id="hero" className="relative pt-36 pb-24 md:pt-44 md:pb-32 overflow-hidden bg-obsidian text-bone">
-      {/* Subtle Background Asymmetric Grid */}
+    <section 
+      id="hero" 
+      onClick={!isComplete ? skipToFinal : undefined}
+      className="relative min-h-[92vh] pt-32 pb-24 md:pt-40 md:pb-32 overflow-hidden bg-obsidian text-bone select-none cursor-default flex flex-col justify-center"
+    >
+      {/* Background Matrix Grid */}
       <div className="env-grid absolute inset-0 opacity-30 pointer-events-none" />
 
-      <div className="world-container relative z-10">
+      {/* Skip indicator hint during typing sequence */}
+      {!isComplete && (
+        <div className="absolute top-24 right-6 text-[0.62rem] font-mono text-muted/60 border border-grid px-2.5 py-1 bg-surface/60 backdrop-blur-sm z-30 animate-pulse">
+          CLICK ANYWHERE TO SKIP REVEAL [ESC / TAP]
+        </div>
+      )}
+
+      <div className="world-container relative z-10 w-full">
         
-        {/* Top Eyebrow Tag */}
-        <div className="flex items-center gap-3 mb-6">
+        {/* Eyebrow System Badge */}
+        <div 
+          className={`flex items-center gap-3 mb-6 transition-all duration-700 ${
+            isFinal ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-2'
+          }`}
+        >
           <span className="w-2 h-2 rounded-full bg-cyan animate-ping" />
           <span className="text-[0.68rem] font-mono tracking-widest text-muted uppercase">
-            FULL-STACK ARCHITECT // CS @ RAJALAKSHMI ENG COLLEGE
+            FULL-STACK ENGINEER // CHENNAI, IN [REC CSE]
           </span>
         </div>
 
-        {/* Oversized Headline with Mixed Weights */}
-        <h1 className="text-display-huge font-display font-bold text-bone max-w-5xl tracking-tight mb-8">
-          Full-stack engineer building <span className="text-cyan font-bold underline decoration-cyan/30 underline-offset-8">production-scale</span> systems that hold up under real traffic.
-        </h1>
-
-        {/* Subtitle / Bio Strip */}
-        <p className="text-muted text-base md:text-xl max-w-2xl leading-relaxed mb-10 font-body">
-          Computer Science student at REC Chennai · Website Lead for Titanium Fest (13,000+ users) · Operations Head at DEVS-REC · Creator of real-time WebSocket pipelines and intelligent systems.
-        </p>
-
-        {/* CTAs */}
-        <div className="flex flex-wrap items-center gap-4 mb-20">
-          <button
-            onClick={() => scrollTo('flagship')}
-            className="bg-cyan text-obsidian font-display font-bold text-sm py-3.5 px-7 rounded-md flex items-center gap-2 hover:bg-white transition-all shadow-[0_0_24px_rgba(0,229,255,0.35)]"
-            data-cursor="active"
-          >
-            <span>View work</span>
-            <ArrowDown className="w-4 h-4" />
-          </button>
-
-          <a
-            href="mailto:asivasabariganesan@gmail.com"
-            className="border border-grid bg-surface/80 text-bone hover:border-cyan text-sm py-3.5 px-6 rounded-md font-mono transition-all flex items-center gap-2"
-            data-cursor="true"
-          >
-            <span>Contact me</span>
-            <ArrowUpRight className="w-4 h-4 text-cyan" />
-          </a>
-        </div>
-
-        {/* Tilted Overlapping UI Collage (Filmbot MacBook Stack Style) */}
-        <div className="relative mt-8 pt-6">
-          <div className="text-[0.65rem] font-mono text-muted mb-4 tracking-widest flex items-center gap-2">
-            <span>[ SYSTEM OVERVIEWS // LIVE DASHBOARDS ]</span>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center relative">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          
+          {/* Left Column: Git Diff Stage & Final Headline */}
+          <div className="lg:col-span-7">
             
-            {/* Card 1: Titanium Fest (Tilted Left -3deg) */}
-            <div className="lg:col-span-5 transform lg:-rotate-2 hover:rotate-0 transition-transform duration-500 border border-grid bg-surface p-5 shadow-2xl z-20">
-              <div className="flex items-center justify-between border-b border-grid pb-3 mb-4">
-                <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-cyan" />
-                  <span className="text-xs font-mono text-bone font-bold">TITANIUM FEST // GATE ENGINE</span>
+            {/* Morphing Git Diff Container */}
+            <div className="relative min-h-[160px] md:min-h-[220px] flex flex-col justify-center">
+              
+              {/* --- 1. MONOSPACE GIT DIFF STAGE (Active during phases 0 - 4) --- */}
+              {!isFinal && (
+                <div className="font-mono text-sm md:text-base space-y-3 bg-[#0E1117] border border-[#30363D] p-5 rounded-md shadow-2xl backdrop-blur-md">
+                  
+                  {/* Git Diff Header Gutter */}
+                  <div className="flex items-center justify-between border-b border-[#21262D] pb-2 text-[0.65rem] text-[#8B949E]">
+                    <div className="flex items-center gap-2">
+                      <Code2 className="w-3.5 h-3.5 text-cyan" />
+                      <span>diff --git a/engineer/hero.ts b/engineer/hero.ts</span>
+                    </div>
+                    <span>@@ -1,1 +1,1 @@</span>
+                  </div>
+
+                  {/* Removed Diff Line (-) */}
+                  <div 
+                    className={`flex items-start gap-3 transition-all duration-300 ${
+                      phase >= 2 
+                        ? 'bg-[#F85149]/15 text-[#F85149] line-through opacity-40' 
+                        : 'text-[#C9D1D9]'
+                    }`}
+                  >
+                    <span className="select-none font-bold text-[#F85149] w-4 text-center">
+                      {phase >= 2 ? '-' : ' '}
+                    </span>
+                    <span className="break-words">
+                      {typedOld}
+                      {phase === 0 && <span className="inline-block w-2 h-4 bg-cyan ml-1 animate-pulse" />}
+                    </span>
+                  </div>
+
+                  {/* Added Diff Line (+) */}
+                  {phase >= 2 && (
+                    <div className="flex items-start gap-3 bg-[#3FB950]/15 text-[#3FB950] transition-opacity duration-300">
+                      <span className="select-none font-bold text-[#3FB950] w-4 text-center">+</span>
+                      <span className="break-words font-medium">
+                        {typedNew}
+                        {phase === 3 && <span className="inline-block w-2 h-4 bg-[#3FB950] ml-1 animate-pulse" />}
+                      </span>
+                    </div>
+                  )}
+
                 </div>
-                <span className="text-[0.65rem] font-mono text-emerald">13,000 SIGNUPS</span>
+              )}
+
+              {/* --- 2. FINAL MORPHED HERO HEADLINE (Reveals in Phase 5 & 6) --- */}
+              <div 
+                className={`transition-all duration-700 ease-out transform ${
+                  isFinal 
+                    ? 'opacity-100 translate-y-0 scale-100' 
+                    : 'opacity-0 translate-y-4 scale-95 pointer-events-none absolute inset-0'
+                }`}
+              >
+                <h1 className="text-display-huge font-display font-bold text-bone tracking-tight leading-[0.94] mb-6">
+                  I ship systems that hold up at{' '}
+                  <span className="text-cyan underline decoration-cyan/30 underline-offset-8">
+                    41,000+ users
+                  </span>{' '}
+                  with zero downtime.
+                </h1>
               </div>
-              <div className="space-y-3 font-mono text-xs">
-                <div className="p-3 bg-obsidian border border-grid text-bone">
-                  <div className="text-muted text-[0.65rem]">EVENT STREAM // QR CRYPTO INGRESS</div>
-                  <div className="text-cyan font-bold mt-1">&gt; 3,400+ QR PASSES SCANNED &lt;42ms</div>
-                </div>
-                <div className="grid grid-cols-2 gap-2 text-[0.7rem]">
-                  <div className="p-2 border border-grid bg-obsidian/60 text-muted">PAYMENTS: <span className="text-bone">1,900+</span></div>
-                  <div className="p-2 border border-grid bg-obsidian/60 text-muted">UPTIME: <span className="text-emerald">100.0%</span></div>
-                </div>
-              </div>
+
             </div>
 
-            {/* Card 2: Kiosk Web App (Center Floating Elevation) */}
-            <div className="lg:col-span-4 transform lg:scale-105 z-30 border border-cyan/40 bg-surface/95 p-5 shadow-[0_20px_50px_rgba(0,0,0,0.8),0_0_30px_rgba(0,229,255,0.15)]">
-              <div className="flex items-center justify-between border-b border-grid pb-3 mb-4">
-                <div className="flex items-center gap-2">
-                  <Activity className="w-3.5 h-3.5 text-cyan animate-pulse" />
-                  <span className="text-xs font-mono text-bone font-bold">CAMPUS KIOSK // REDIS + WS</span>
-                </div>
-                <span className="text-[0.65rem] font-mono text-cyan">&lt;100ms LATENCY</span>
-              </div>
-              <div className="bg-obsidian border border-grid p-3 text-[0.7rem] font-mono space-y-1.5 text-bone">
-                <div className="text-muted text-[0.65rem]">STREAM SOCKET: LIVE</div>
-                <div className="text-emerald">✓ TX_AUTH: RAZORPAY SETTLED</div>
-                <div className="text-muted">&gt; REDIS CACHE QUEUE: 0 DROPPED</div>
-              </div>
+            {/* Subhead Line */}
+            <div 
+              className={`transition-all duration-700 delay-100 ${
+                isComplete ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'
+              }`}
+            >
+              <p className="text-muted text-base md:text-xl font-body leading-relaxed max-w-xl mb-8">
+                Full-stack engineer — React, Next.js, Node, PostgreSQL, WebSockets. Website Lead for Titanium Fest · Operations Head at DEVS-REC.
+              </p>
             </div>
 
-            {/* Card 3: AI Travel Planner (Tilted Right +3deg) */}
-            <div className="lg:col-span-3 transform lg:rotate-3 hover:rotate-0 transition-transform duration-500 border border-grid bg-surface p-5 shadow-2xl z-10">
-              <div className="flex items-center justify-between border-b border-grid pb-3 mb-4">
-                <span className="text-xs font-mono text-bone font-bold">AI TRAVEL // GEMINI</span>
-                <span className="text-[0.65rem] font-mono text-muted">FLUTTER + NODE</span>
-              </div>
-              <div className="p-3 bg-obsidian border border-grid text-xs font-mono text-muted space-y-1">
-                <div className="text-bone font-bold">Day-by-Day Dynamic Maps</div>
-                <div className="text-cyan text-[0.65rem]">BYOK API Key Architecture</div>
-              </div>
+            {/* CTA Buttons */}
+            <div 
+              className={`flex flex-wrap items-center gap-4 transition-all duration-700 delay-200 ${
+                isComplete ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'
+              }`}
+            >
+              <button
+                onClick={() => scrollTo('flagship')}
+                className="bg-cyan text-obsidian font-display font-bold text-sm py-3.5 px-7 rounded-md flex items-center gap-2 hover:bg-white transition-all shadow-[0_0_24px_rgba(0,229,255,0.35)]"
+                data-cursor="active"
+              >
+                <span>View Work</span>
+                <ArrowDown className="w-4 h-4" />
+              </button>
+
+              <a
+                href="mailto:asivasabariganesan@gmail.com"
+                className="border border-grid bg-surface/80 text-bone hover:border-cyan text-sm py-3.5 px-6 rounded-md font-mono transition-all flex items-center gap-2"
+                data-cursor="true"
+              >
+                <span>Contact</span>
+                <ArrowUpRight className="w-4 h-4 text-cyan" />
+              </a>
             </div>
 
           </div>
+
+          {/* Right Column: Tilted / Overlapping Collage of Dashboard Screenshots */}
+          <div className="lg:col-span-5 relative">
+            <div 
+              className={`space-y-4 relative transition-all duration-800 delay-150 ${
+                isFinal 
+                  ? 'opacity-100 translate-x-0' 
+                  : 'opacity-0 translate-x-12 pointer-events-none'
+              }`}
+            >
+              
+              {/* Card 1: Titanium Fest (Tilted -4deg) */}
+              <div 
+                className="transform lg:-rotate-4 hover:rotate-0 transition-transform duration-500 border border-grid bg-surface p-5 rounded-lg shadow-2xl relative z-20"
+              >
+                <div className="flex items-center justify-between border-b border-grid pb-2.5 mb-3">
+                  <div className="flex items-center gap-2">
+                    <span className="w-2 h-2 rounded-full bg-cyan" />
+                    <span className="text-xs font-mono text-bone font-bold">TITANIUM FEST GATE PASS</span>
+                  </div>
+                  <span className="text-[0.65rem] font-mono text-emerald">13,000 SIGNUPS</span>
+                </div>
+                <div className="p-3 bg-obsidian border border-grid rounded font-mono text-xs text-bone space-y-1.5">
+                  <div className="text-muted text-[0.68rem]">QR CRYPTO INGRESS STREAM</div>
+                  <div className="text-cyan font-bold">&gt; 3,400+ QR PASSES VALIDATED &lt;42ms</div>
+                </div>
+              </div>
+
+              {/* Card 2: Campus Kiosk (Tilted +2deg with negative margin overlap) */}
+              <div 
+                className="transform lg:rotate-2 lg:-mt-6 hover:rotate-0 transition-transform duration-500 border border-cyan/40 bg-surface/95 p-5 rounded-lg shadow-[0_20px_40px_rgba(0,0,0,0.8),0_0_24px_rgba(0,229,255,0.15)] relative z-30"
+              >
+                <div className="flex items-center justify-between border-b border-grid pb-2.5 mb-3">
+                  <div className="flex items-center gap-2">
+                    <Activity className="w-3.5 h-3.5 text-cyan animate-pulse" />
+                    <span className="text-xs font-mono text-bone font-bold">CAMPUS KIOSK // REDIS + WS</span>
+                  </div>
+                  <span className="text-[0.65rem] font-mono text-cyan">&lt;100ms LATENCY</span>
+                </div>
+                <div className="p-3 bg-obsidian border border-grid rounded font-mono text-xs space-y-1 text-bone">
+                  <div className="text-emerald">✓ RAZORPAY TX_VERIFIED</div>
+                  <div className="text-muted text-[0.68rem]">&gt; QUEUE BUFFER: 0 DROPPED PACKETS</div>
+                </div>
+              </div>
+
+              {/* Card 3: AI Travel Planner (Tilted -1deg with overlap) */}
+              <div 
+                className="transform lg:-rotate-1 lg:-mt-4 hover:rotate-0 transition-transform duration-500 border border-grid bg-surface p-4 rounded-lg shadow-xl relative z-10"
+              >
+                <div className="flex items-center justify-between border-b border-grid pb-2 mb-2 font-mono text-xs">
+                  <span className="text-bone font-bold">AI TRAVEL PLANNER</span>
+                  <span className="text-[0.65rem] text-muted">FLUTTER + GEMINI</span>
+                </div>
+                <div className="text-xs font-mono text-muted">
+                  Dynamic Day-by-Day Maps · BYOK Architecture
+                </div>
+              </div>
+
+            </div>
+          </div>
+
         </div>
 
       </div>
