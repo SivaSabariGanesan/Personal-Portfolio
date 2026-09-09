@@ -42,48 +42,48 @@ export default function Lens3DScene({ className = '', mode = 'all' }) {
     // 1. Geodesic Outer Lattice (Grid color)
     const outerGeo = new THREE.IcosahedronGeometry(2.1, 2);
     const outerMat = new THREE.MeshBasicMaterial({
-      color: 0x292C27, // Grid lines
+      color: 0x1E2732, // Deep Space Grid
       wireframe: true,
       transparent: true,
-      opacity: 0.7,
+      opacity: 0.75,
     });
     const outerMesh = new THREE.Mesh(outerGeo, outerMat);
     mainGroup.add(outerMesh);
 
-    // 2. Vertex Nodes on Geodesic Mesh (Orange pulse nodes)
+    // 2. Vertex Nodes on Geodesic Mesh (Quantum Emerald + Solar Amber nodes)
     const vertGeo = new THREE.IcosahedronGeometry(2.1, 2);
     const posAttr = vertGeo.getAttribute('position');
     const nodeGeo = new THREE.BufferGeometry();
     nodeGeo.setAttribute('position', posAttr);
 
     const nodeMat = new THREE.PointsMaterial({
-      color: 0xFF5A1F, // Signal Orange
-      size: 0.085,
+      color: 0x00E5A3, // Quantum Emerald
+      size: 0.09,
       transparent: true,
-      opacity: 0.9,
+      opacity: 0.95,
     });
     const nodePoints = new THREE.Points(nodeGeo, nodeMat);
     mainGroup.add(nodePoints);
 
-    // 3. Inner Optical Torus Rings (Signal Orange + Bone)
-    const ringGeo = new THREE.TorusGeometry(1.4, 0.035, 16, 100);
+    // 3. Inner Optical Torus Rings (Solar Amber + Astral Violet)
+    const ringGeo = new THREE.TorusGeometry(1.4, 0.038, 16, 100);
     const ringMat1 = new THREE.MeshStandardMaterial({
-      color: 0xFF5A1F, // Signal Orange
+      color: 0xFF6B2C, // Solar Amber
       roughness: 0.15,
-      metalness: 0.85,
+      metalness: 0.9,
       transparent: true,
-      opacity: 0.85,
+      opacity: 0.9,
     });
     const ring1 = new THREE.Mesh(ringGeo, ringMat1);
     ring1.rotation.x = Math.PI / 3;
     mainGroup.add(ring1);
 
     const ringMat2 = new THREE.MeshStandardMaterial({
-      color: 0xE8E5D8, // Bone
-      roughness: 0.25,
-      metalness: 0.75,
+      color: 0x9D4EDD, // Astral Violet
+      roughness: 0.2,
+      metalness: 0.85,
       transparent: true,
-      opacity: 0.55,
+      opacity: 0.75,
     });
     const ring2 = new THREE.Mesh(ringGeo, ringMat2);
     ring2.rotation.y = Math.PI / 2.5;
@@ -93,22 +93,22 @@ export default function Lens3DScene({ className = '', mode = 'all' }) {
     // 4. Center Refractive Core (Octahedron Crystal)
     const coreGeo = new THREE.OctahedronGeometry(0.82, 2);
     const coreMat = new THREE.MeshPhysicalMaterial({
-      color: 0x151713, // Surface
-      emissive: 0xFF5A1F,
-      emissiveIntensity: 0.18,
-      roughness: 0.1,
-      metalness: 0.25,
-      transmission: 0.65,
-      ior: 1.5,
+      color: 0x11161B, // Surface
+      emissive: 0x9D4EDD, // Astral Violet glow
+      emissiveIntensity: 0.25,
+      roughness: 0.08,
+      metalness: 0.3,
+      transmission: 0.75,
+      ior: 1.55,
       transparent: true,
-      opacity: 0.92,
+      opacity: 0.95,
       clearcoat: 1.0,
-      clearcoatRoughness: 0.08,
+      clearcoatRoughness: 0.05,
     });
     const coreMesh = new THREE.Mesh(coreGeo, coreMat);
     mainGroup.add(coreMesh);
 
-    // 5. Floating Dust Constellation
+    // 5. Floating Dust Constellation (Cyan + Amber)
     const particleCount = 200;
     const particlePositions = new Float32Array(particleCount * 3);
     for (let i = 0; i < particleCount; i++) {
@@ -125,10 +125,10 @@ export default function Lens3DScene({ className = '', mode = 'all' }) {
     particlesGeo.setAttribute('position', new THREE.BufferAttribute(particlePositions, 3));
 
     const particlesMat = new THREE.PointsMaterial({
-      color: 0x7D8076, // Muted
+      color: 0x00D4FF, // Cyan Laser Data
       size: 0.045,
       transparent: true,
-      opacity: 0.6,
+      opacity: 0.65,
     });
     const particleField = new THREE.Points(particlesGeo, particlesMat);
     mainGroup.add(particleField);

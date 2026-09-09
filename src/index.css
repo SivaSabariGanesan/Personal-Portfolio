@@ -3,20 +3,25 @@
 @tailwind utilities;
 
 /* ================================================================
-   THE DEVELOPER WORLD — Design System
+   THE DEVELOPER WORLD — Signature Multi-Spectral Design System
    Siva Sabari Ganesan — SSG
-   Obsidian × Bone × Signal Orange
-   A world, not a website.
+   Deep Cosmic Obsidian × Solar Amber × Quantum Emerald × Astral Violet
    ================================================================ */
 
 :root {
-  --color-obsidian:  #0D0E0C;
-  --color-surface:   #151713;
-  --color-surface-2: #1C1F19;
-  --color-bone:      #E8E5D8;
-  --color-muted:     #7D8076;
-  --color-orange:    #FF5A1F;
-  --color-grid:      #292C27;
+  --color-obsidian:  #0A0D10;
+  --color-surface:   #11161B;
+  --color-surface-2: #182027;
+  --color-surface-3: #222C36;
+  --color-bone:      #F0F4F8;
+  --color-muted:     #8696A7;
+  --color-grid:      #1E2732;
+  
+  --color-orange:    #FF6B2C;
+  --color-amber:     #FFB020;
+  --color-emerald:   #00E5A3;
+  --color-violet:    #9D4EDD;
+  --color-cyan:      #00D4FF;
 
   --font-display: 'Space Grotesk', system-ui, sans-serif;
   --font-body:    'Inter', system-ui, sans-serif;
@@ -59,14 +64,14 @@
   * { cursor: none !important; }
 
   ::selection {
-    background-color: rgba(255, 90, 31, 0.25);
+    background-color: rgba(255, 107, 44, 0.28);
     color: var(--color-bone);
   }
 
-  ::-webkit-scrollbar        { width: 3px; }
+  ::-webkit-scrollbar        { width: 4px; }
   ::-webkit-scrollbar-track  { background: var(--color-obsidian); }
-  ::-webkit-scrollbar-thumb  { background: var(--color-grid); border-radius: 1px; }
-  ::-webkit-scrollbar-thumb:hover { background: var(--color-muted); }
+  ::-webkit-scrollbar-thumb  { background: var(--color-grid); border-radius: 2px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--color-orange); }
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
@@ -132,9 +137,9 @@
   /* Coordinate/index labels */
   .text-coord {
     font-family: var(--font-mono);
-    font-size: 0.6rem;
+    font-size: 0.62rem;
     letter-spacing: 0.1em;
-    color: var(--color-grid);
+    color: var(--color-muted);
   }
 
   /* Section world number */
@@ -166,7 +171,7 @@
      BUTTONS
      ================================================================ */
 
-  /* Primary — Signal Orange bordered */
+  /* Primary — Solar Orange bordered with radiant glow */
   .btn-world {
     display: inline-flex;
     align-items: center;
@@ -177,9 +182,10 @@
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--color-bone);
-    background: transparent;
+    background: rgba(255, 107, 44, 0.08);
     border: 1px solid var(--color-orange);
-    transition: background 0.2s ease, color 0.2s ease;
+    box-shadow: 0 0 16px rgba(255, 107, 44, 0.15);
+    transition: background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
     position: relative;
     overflow: hidden;
   }
@@ -193,9 +199,12 @@
     z-index: -1;
   }
   .btn-world:hover::after { transform: translateX(0); }
-  .btn-world:hover { color: var(--color-obsidian); }
+  .btn-world:hover {
+    color: var(--color-obsidian);
+    box-shadow: 0 0 24px rgba(255, 107, 44, 0.4);
+  }
 
-  /* Ghost — bone bordered */
+  /* Ghost — grid/bone bordered */
   .btn-ghost {
     display: inline-flex;
     align-items: center;
@@ -206,17 +215,18 @@
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--color-muted);
-    background: transparent;
+    background: rgba(17, 22, 27, 0.6);
     border: 1px solid var(--color-grid);
-    transition: border-color 0.2s ease, color 0.2s ease;
+    transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
   }
   .btn-ghost:hover {
     border-color: var(--color-bone);
     color: var(--color-bone);
+    background: var(--color-surface-2);
   }
 
   /* ================================================================
-     FINE RULE
+     FINE RULES
      ================================================================ */
   .world-rule {
     height: 1px;
@@ -239,34 +249,22 @@
     background-image:
       linear-gradient(var(--color-grid) 1px, transparent 1px),
       linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
-    background-size: 60px 60px;
-    opacity: 0.4;
+    background-size: 64px 64px;
+    opacity: 0.45;
   }
 
   /* ================================================================
-     SKILL NETWORK
-     ================================================================ */
-  .skill-node {
-    transition: fill 0.25s ease;
-  }
-  .skill-node:hover { fill: var(--color-orange); }
-  .skill-connection {
-    stroke: var(--color-grid);
-    stroke-width: 1;
-    fill: none;
-    transition: stroke 0.25s ease;
-  }
-  .skill-connection.active { stroke: var(--color-orange); }
-
-  /* ================================================================
-     WORLD CARD / PROJECT WORLD
+     WORLD CARD
      ================================================================ */
   .world-card {
     background: var(--color-surface);
     border: 1px solid var(--color-grid);
-    transition: border-color 0.3s ease;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
   }
-  .world-card:hover { border-color: var(--color-orange); }
+  .world-card:hover {
+    border-color: var(--color-orange);
+    box-shadow: 0 0 24px rgba(255, 107, 44, 0.08);
+  }
 
   /* ================================================================
      ACHIEVEMENT TOAST
@@ -279,8 +277,9 @@
     background: var(--color-surface);
     border: 1px solid var(--color-grid);
     border-left: 2px solid var(--color-orange);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6), 0 0 16px rgba(255, 107, 44, 0.2);
     padding: 1rem 1.25rem;
-    max-width: 280px;
+    max-width: 290px;
     transform: translateX(120%);
     opacity: 0;
   }
@@ -288,39 +287,15 @@
   /* ================================================================
      FLOW ANIMATIONS
      ================================================================ */
-  @keyframes flow-dot {
-    0%   { offset-distance: 0%; opacity: 0; }
-    5%   { opacity: 1; }
-    90%  { opacity: 1; }
-    100% { offset-distance: 100%; opacity: 0; }
-  }
-
-  @keyframes pulse-ring {
-    0%   { transform: scale(0.8); opacity: 0.8; }
-    100% { transform: scale(2); opacity: 0; }
-  }
-
   @keyframes radar-blink {
-    0%, 100% { opacity: 1; }
-    50%       { opacity: 0.35; }
-  }
-
-  @keyframes draw-path {
-    from { stroke-dashoffset: 1000; }
-    to   { stroke-dashoffset: 0; }
-  }
-
-  @keyframes float-y {
-    0%, 100% { transform: translateY(0px); }
-    50%       { transform: translateY(-8px); }
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%       { opacity: 0.35; transform: scale(0.92); }
   }
 
   @keyframes world-scan {
     0%   { transform: translateY(-100%); }
     100% { transform: translateY(100vh); }
   }
-
-  .float-dot { animation: float-y 4s ease-in-out infinite; }
 
   /* ================================================================
      EXPLORATION INDICATOR
@@ -330,10 +305,11 @@
     height: 6px;
     border-radius: 50%;
     background: var(--color-grid);
-    transition: background 0.3s ease;
+    transition: background 0.3s ease, box-shadow 0.3s ease;
   }
   .explore-dot.visited {
-    background: var(--color-orange);
+    background: var(--color-emerald);
+    box-shadow: 0 0 8px rgba(0, 229, 163, 0.6);
   }
 
   /* ================================================================
@@ -348,8 +324,8 @@
     transition: background 0.4s ease, border-color 0.4s ease;
   }
   .world-nav.scrolled {
-    background: rgba(13, 14, 12, 0.92);
-    backdrop-filter: blur(16px);
+    background: rgba(10, 13, 16, 0.92);
+    backdrop-filter: blur(18px);
     border-bottom: 1px solid var(--color-grid);
   }
   .nav-link {
@@ -368,7 +344,7 @@
     bottom: -2px;
     left: 0;
     right: 0;
-    height: 1px;
+    height: 1.5px;
     background: var(--color-orange);
     transform: scaleX(0);
     transform-origin: left;
@@ -380,20 +356,6 @@
   .nav-link.active { color: var(--color-bone); }
 
   /* ================================================================
-     LINES AND MISC
-     ================================================================ */
-  .line-reveal { overflow: hidden; display: block; }
-  .line-reveal-inner {
-    display: block;
-    transform: translateY(105%);
-  }
-
-  .reveal-up {
-    opacity: 0;
-    transform: translateY(28px);
-  }
-
-  /* ================================================================
      TECH TAG — system style
      ================================================================ */
   .world-tag {
@@ -402,14 +364,16 @@
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--color-muted);
+    background: rgba(17, 22, 27, 0.5);
     border: 1px solid var(--color-grid);
     padding: 0.25rem 0.6rem;
     display: inline-block;
-    transition: border-color 0.2s ease, color 0.2s ease;
+    transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
   }
   .world-tag:hover {
-    border-color: var(--color-bone);
+    border-color: var(--color-orange);
     color: var(--color-bone);
+    background: var(--color-surface-2);
   }
 
   /* ================================================================
@@ -425,6 +389,7 @@
     overflow-y: auto;
     max-width: 520px;
     width: 100%;
+    box-shadow: 16px 0 48px rgba(0, 0, 0, 0.8);
   }
   .recruiter-panel.open {
     transform: translateX(0);
@@ -445,11 +410,12 @@
   .career-dot.active {
     background: var(--color-orange);
     border-color: var(--color-orange);
+    box-shadow: 0 0 10px rgba(255, 107, 44, 0.5);
   }
   .career-dot.current {
-    background: var(--color-orange);
-    border-color: var(--color-orange);
-    box-shadow: 0 0 0 4px rgba(255, 90, 31, 0.2);
+    background: var(--color-emerald);
+    border-color: var(--color-emerald);
+    box-shadow: 0 0 0 4px rgba(0, 229, 163, 0.25);
     animation: radar-blink 2s ease infinite;
   }
 }

@@ -7,14 +7,21 @@ export default {
   theme: {
     extend: {
       colors: {
-        // THE DEVELOPER WORLD — Color System
-        obsidian:  '#0D0E0C',   // primary background — the void
-        surface:   '#151713',   // elevated surface — cards, panels
-        bone:      '#E8E5D8',   // primary text — warm off-white
-        muted:     '#7D8076',   // secondary text — labels, descriptions
-        orange:    '#FF5A1F',   // signal orange — active / discovery / CTA
-        grid:      '#292C27',   // grid lines, fine dividers, skeleton
-        'surface-2': '#1C1F19', // mid-surface
+        // THE DEVELOPER WORLD — Signature Multi-Spectral Palette
+        obsidian:    '#0A0D10',   // deep cosmic obsidian void
+        surface:     '#11161B',   // structural console surface
+        'surface-2': '#182027',   // elevated interactive layer
+        'surface-3': '#222C36',   // interactive focus highlight
+        bone:        '#F0F4F8',   // radiant luminescent bone
+        muted:       '#8696A7',   // technical steel muted text
+        grid:        '#1E2732',   // mathematical matrix lines
+        
+        // Dynamic Accent Spectrum
+        orange:      '#FF6B2C',   // solar amber — primary action & discovery
+        amber:       '#FFB020',   // sub-telemetry highlight
+        emerald:     '#00E5A3',   // quantum green — live verified channels & online beacons
+        violet:      '#9D4EDD',   // refractive crystal depth & neural nodes
+        cyan:        '#00D4FF',   // laser data paths & stream packets
       },
       fontFamily: {
         display: ['Space Grotesk', 'system-ui', 'sans-serif'],
