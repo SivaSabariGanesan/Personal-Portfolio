@@ -5,27 +5,10 @@
 
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import { TECH_ICONS } from './techIcons';
 
 const COLS = 6;
 const FOV = 28;
-
-// One [cap, legend] pair per skill category.
-const CAPS = [
-  ['#3bff5b', '#0b0b09'],
-  ['#fffbea', '#0b0b09'],
-  ['#ffd84a', '#0b0b09'],
-  ['#2b2b26', '#3bff5b'],
-  ['#17863a', '#fffbea'],
-];
-
-const SHORT = {
-  JavaScript: 'JS', TypeScript: 'TS', HTML5: 'HTML', CSS3: 'CSS', 'React.js': 'React',
-  'Next.js': 'Next', 'Node.js': 'Node', 'Express.js': 'Expr', FastAPI: 'Fast', 'Tailwind CSS': 'TW',
-  PostgreSQL: 'PSQL', MongoDB: 'Mngo', SQLite: 'SQLt', 'VS Code': 'Code', Postman: 'Post',
-  'Chrome DevTools': 'Dev', Coolify: 'Cool', 'REST APIs': 'REST', WebSockets: 'WS', 'OAuth 2.0': 'Auth',
-  Razorpay: 'Rzp', Cashfree: 'Cash', 'Google Maps API': 'Maps', Docker: 'Dckr', Python: 'Py', GitHub: 'Hub',
-  Django: 'Djan', MySQL: 'MSQL',
-};
 
 const clamp01 = (v) => Math.min(1, Math.max(0, v));
 const smooth = (a, b, v) => {
@@ -42,18 +25,29 @@ function seeded(seed) {
   };
 }
 
-function legend(text, color) {
+function legend({ text, path, stroke, ink }) {
+  const size = 256;
   const c = document.createElement('canvas');
-  c.width = c.height = 128;
+  c.width = c.height = size;
   const g = c.getContext('2d');
-  g.fillStyle = color;
-  g.textAlign = 'center';
-  g.textBaseline = 'middle';
-  g.font = `${text.length > 3 ? 62 : 80}px "Jersey 25", monospace`;
-  g.fillText(text, 64, 66);
+  g.fillStyle = g.strokeStyle = ink;
+  if (path) {
+    const k = size / 24;
+    g.scale(k, k);
+    g.lineWidth = 2.6;
+    g.lineCap = g.lineJoin = 'round';
+    // line glyphs need room for their stroke
+    if (stroke) g.transform(0.9, 0, 0, 0.9, 1.2, 1.2);
+    g[stroke ? 'stroke' : 'fill'](new Path2D(path));
+  } else {
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    g.font = '130px "Jersey 25", monospace';
+    g.fillText(text, size / 2, size / 2, size);
+  }
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 4;
+  tex.anisotropy = 8;
   return tex;
 }
 
@@ -93,14 +87,14 @@ export function createKeyboard({ canvas, skills, anchors, onHover, calm }) {
   scene.add(board);
 
   const capGeo = capGeometry();
-  const topGeo = new THREE.PlaneGeometry(0.64, 0.64);
+  const topGeo = new THREE.PlaneGeometry(0.54, 0.54);
   const rand = seeded(77);
   const keys = skills.map((skill, i) => {
-    const [cap, ink] = CAPS[skill.cat % CAPS.length];
-    const mesh = new THREE.Mesh(capGeo, new THREE.MeshStandardMaterial({ color: cap, roughness: 0.45 }));
+    const icon = TECH_ICONS[skill.name] ?? { cap: '#fffbea', ink: '#0b0b09', text: skill.name };
+    const mesh = new THREE.Mesh(capGeo, new THREE.MeshStandardMaterial({ color: icon.cap, roughness: 0.45 }));
     const top = new THREE.Mesh(
       topGeo,
-      new THREE.MeshBasicMaterial({ map: legend(SHORT[skill.name] ?? skill.name, ink), transparent: true })
+      new THREE.MeshBasicMaterial({ map: legend(icon), transparent: true })
     );
     top.position.z = 0.315;
     mesh.add(top);
