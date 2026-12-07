@@ -146,6 +146,12 @@ export function createKeyboard({ canvas, skills, anchors, onHover, calm }) {
     };
   };
 
+  const setHovered = (i) => {
+    if (i === hovered) return;
+    hovered = i;
+    onHover(i < 0 ? null : skills[i]);
+  };
+
   function frame(now) {
     raf = requestAnimationFrame(frame);
     const scroll = window.scrollY;
@@ -178,6 +184,7 @@ export function createKeyboard({ canvas, skills, anchors, onHover, calm }) {
     if (burst < 0.02 && Math.abs(y) > H / 2 + reach) {
       if (drawn) renderer.clear();
       drawn = false;
+      setHovered(-1);
       return;
     }
     drawn = true;
@@ -222,10 +229,7 @@ export function createKeyboard({ canvas, skills, anchors, onHover, calm }) {
       ray.setFromCamera(ndc, camera);
       hit = ray.intersectObjects(keys, false)[0]?.object.userData.i ?? -1;
     }
-    if (hit !== hovered) {
-      hovered = hit;
-      onHover(hit < 0 ? null : skills[hit]);
-    }
+    setHovered(hit);
     renderer.render(scene, camera);
   }
 
