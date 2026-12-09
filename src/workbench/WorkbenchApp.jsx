@@ -11,7 +11,7 @@ import Contact from './Contact';
 import './workbench.css';
 
 const NAV = ['About', 'Skills', 'Work', 'Experience', 'Contact'];
-const LEAD = 'I like the part where real people show up: the sign-up rush, the payment queue, the line at the gate.';
+const LEAD = 'I build for the moment everyone shows up at once: the fest sign-up, the hostel booking window, the payment queue.';
 const BAND_TECH = ['React', 'Next.js', 'Django', 'FastAPI', 'Node.js', 'PostgreSQL', 'Redis', 'Docker'];
 const BAND_LINE = ['Break it', 'Fix it', 'Ship it', 'Sleep later'];
 const KEYS = SKILLS.flatMap((c, cat) => c.items.map((name) => ({ name, cat })));
@@ -183,7 +183,17 @@ function buildMotion(root) {
     const work = root.querySelector('.work');
     const track = work.querySelector('.work-track');
     const far = () => Math.max(0, track.scrollWidth - work.clientWidth);
+    // after the last card arrives, stay pinned a little longer so it can be read
+    const hold = () => window.innerHeight * 0.5;
     work.classList.add('is-pinned');
+    // the pin runs past the slide by `hold`; created first so the slide measures after it
+    ScrollTrigger.create({
+      trigger: work,
+      start: 'top top',
+      end: () => `+=${far() + hold()}`,
+      pin: true,
+      invalidateOnRefresh: true,
+    });
     const tween = gsap.to(track, {
       x: () => -far(),
       ease: 'none',
@@ -191,12 +201,28 @@ function buildMotion(root) {
         trigger: work,
         start: 'top top',
         end: () => `+=${far()}`,
-        pin: true,
         scrub: true,
         invalidateOnRefresh: true,
         onUpdate: (s) => gsap.set('.work-bar i', { scaleX: s.progress }),
       },
     });
+
+    // content above (photo, fonts, the 3D keyboard) can change height after
+    // the first measure, which would leave the pin ending early: re-measure
+    // whenever the page above the slider or the track itself changes size
+    let raf = 0;
+    let last = '';
+    const ro = new ResizeObserver(() => {
+      const key = `${work.parentElement.offsetTop}:${track.scrollWidth}:${work.clientWidth}`;
+      if (key === last) return;
+      last = key;
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => ScrollTrigger.refresh());
+    });
+    root.querySelectorAll('main > section, main > .bands').forEach((el) => ro.observe(el));
+    ro.observe(track);
+    const onLoad = () => ScrollTrigger.refresh();
+    window.addEventListener('load', onLoad);
     // tabbing to an off-screen card moves the page instead of the clipped track
     const onFocus = (e) => {
       work.scrollLeft = 0;
@@ -207,6 +233,9 @@ function buildMotion(root) {
     };
     work.addEventListener('focusin', onFocus);
     return () => {
+      ro.disconnect();
+      cancelAnimationFrame(raf);
+      window.removeEventListener('load', onLoad);
       work.classList.remove('is-pinned');
       work.removeEventListener('focusin', onFocus);
     };

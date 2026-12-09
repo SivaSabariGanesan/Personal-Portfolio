@@ -11,7 +11,7 @@ export const INTRO =
   'I build full-stack products that stay up when thousands of people show up at once.';
 
 export const ABOUT =
-  "I'm a Computer Science student at Rajalakshmi Engineering College in Chennai. I work across the whole stack: React and Next.js on the front, Django, FastAPI and Node behind them, PostgreSQL and Redis underneath. I led the platform that took Titanium Fest through 13,000+ signups, and I keep entering hackathons because a 24-hour deadline teaches faster than anything else.";
+  "I'm a final-year Computer Science student at Rajalakshmi Engineering College in Chennai, with two full-stack internships behind me: FastAPI procurement workflows at Firstsource, and Node, React and Docker deploys at WeDigi Studio. On campus I led the Titanium Fest platform through 13,000+ signups and built the hostel booking system 2,000+ first-years used to get their rooms. I like owning both halves of the job, writing the code and keeping it running in production.";
 
 // The one number that sums up each project, shown in the hover card.
 const HEADLINE = {
