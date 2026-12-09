@@ -14,6 +14,9 @@ const NAV = ['About', 'Skills', 'Work', 'Experience', 'Contact'];
 const LEAD = 'I build for the moment everyone shows up at once: the fest sign-up, the hostel booking window, the payment queue.';
 const BAND_TECH = ['React', 'Next.js', 'Django', 'FastAPI', 'Node.js', 'PostgreSQL', 'Redis', 'Docker'];
 const BAND_LINE = ['Break it', 'Fix it', 'Ship it', 'Sleep later'];
+// a project's own repo, not just the GitHub profile every card falls back to
+const PROFILE = LINKS.find((l) => l.id === 'github').url;
+const hasRepo = (w) => w.links.github && w.links.github !== PROFILE;
 const KEYS = SKILLS.flatMap((c, cat) => c.items.map((name) => ({ name, cat })));
 
 function Boot({ onDone }) {
@@ -149,7 +152,12 @@ function Work() {
               <p>{w.summary}</p>
               <p className="result"><b className="px">{w.headline.value}</b> {w.headline.label}</p>
               <div className="tags">{w.tags.map((t) => <span key={t}>{t}</span>)}</div>
-              {w.links.live && <a className="btn btn-ink btn-sm" href={w.links.live} target="_blank" rel="noreferrer">Visit the site</a>}
+              {(w.links.live || hasRepo(w)) && (
+                <p className="card-links">
+                  {w.links.live && <a className="btn btn-ink btn-sm" href={w.links.live} target="_blank" rel="noreferrer">Visit the site</a>}
+                  {hasRepo(w) && <a className="btn btn-line btn-sm" href={w.links.github} target="_blank" rel="noreferrer">View the code</a>}
+                </p>
+              )}
             </div>
           </article>
         ))}
@@ -157,7 +165,15 @@ function Work() {
           <div className="card-body">
             <h3 className="px">Smaller builds</h3>
             <ul>
-              {OTHER_WORK.map((o) => <li key={o.id}><b>{o.title}</b>{o.desc}</li>)}
+              {OTHER_WORK.map((o) => {
+                const href = o.live || (o.github !== PROFILE && o.github);
+                return (
+                  <li key={o.id}>
+                    {href ? <a href={href} target="_blank" rel="noreferrer"><b>{o.title} ↗</b></a> : <b>{o.title}</b>}
+                    {o.desc}
+                  </li>
+                );
+              })}
             </ul>
             <a className="btn btn-neon btn-sm" href={LINKS.find((l) => l.id === 'github').url} target="_blank" rel="noreferrer">More on GitHub</a>
           </div>

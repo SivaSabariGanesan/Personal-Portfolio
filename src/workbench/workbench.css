@@ -155,17 +155,23 @@ body:has(.boot) { transition: none; }
 .card h3 { font-size: clamp(38px, 3.2vw, 52px); line-height: 0.95; }
 .card-body { padding: 22px 26px 26px; display: grid; gap: 12px; justify-items: start; align-content: start; }
 .card-meta { color: #5d5843; font-size: 15px; }
+.card-links { display: flex; flex-wrap: wrap; gap: 12px; }
 .card .result { display: flex; align-items: baseline; gap: 8px; }
 .card .result b { font-size: 32px; line-height: 1; background: var(--neon); padding: 0 8px; }
 .card-ink { background: var(--ink); color: #f6f3e4; box-shadow: 10px 10px 0 var(--neon); }
 .card-ink .card-body { gap: 18px; }
 .card-ink li { font-size: 15px; line-height: 1.4; padding-block: 8px; border-bottom: 1px solid rgb(246 243 228 / 0.18); }
 .card-ink li b { display: block; color: var(--neon); font-size: 17px; font-weight: 500; }
+.card-ink li a { text-decoration: none; }
+.card-ink li a:hover b, .card-ink li a:focus-visible b { text-decoration: underline; }
 .art { border-bottom: 2px solid var(--ink); background: var(--butter-2); display: grid; place-items: center; min-height: 190px; flex: 1; }
 .art svg { width: 100%; height: 100%; max-height: 300px; padding: 14px; }
 .art-titanium-fest { background: #17863a; }
 .art-pms-devs { background: var(--ink); }
 .art-hostel-booking { background: #ffd84a; }
+.art-devs-recruitment { background: #3bff5b; }
+.art-stocksense { background: var(--ink); }
+.art-travel-planner { background: #17863a; }
 .scan { animation: scan 2.4s steps(16) infinite alternate; }
 @keyframes scan { to { transform: translateY(16px); } }
 .blip { animation: blip 1.4s steps(3) infinite alternate; }
@@ -175,6 +181,10 @@ body:has(.boot) { transition: none; }
 .is-pinned .work-track { flex-direction: row; width: max-content; flex-shrink: 0; gap: 40px; padding-right: calc(var(--pad) + 12px); align-items: stretch; height: min(700px, 100vh - 160px); margin-top: 40px; }
 .is-pinned .work-intro { width: min(540px, 40vw); align-self: center; }
 .is-pinned .card { width: clamp(420px, 38vw, 560px); min-height: 0; }
+.is-pinned .card-ink { width: clamp(600px, 52vw, 820px); }
+.is-pinned .card-ink ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
+.is-pinned .card-ink .card-body { gap: 12px; }
+.is-pinned .card-ink li { font-size: 14px; padding-block: 6px; }
 .is-pinned .card .art { min-height: 0; flex-basis: 0; overflow: hidden; grid-template-rows: minmax(0, 1fr); }
 .is-pinned .work-bar { display: block; position: absolute; inset: auto var(--pad) 22px; height: 10px; border: 2px solid var(--ink); }
 .work-bar i { display: block; height: 100%; background: var(--ink); transform: scaleX(0); transform-origin: left; }

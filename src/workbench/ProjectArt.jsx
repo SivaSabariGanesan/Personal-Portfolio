@@ -118,7 +118,119 @@ function Hostel() {
   );
 }
 
-const ART = { 'titanium-fest': GatePass, 'hostel-booking': Hostel, 'kiosk-app': Kiosk, 'pms-devs': Roles };
+// Pathway I scorecard: [label, score, out of]
+const CRITERIA = [
+  ['Domain', 21, 25],
+  ['Cross', 18, 25],
+  ['Interview', 42, 50],
+];
+const RANKS = [['#1', 86], ['#2', 81], ['#3', 77]];
+
+function Scorecard() {
+  return (
+    <svg viewBox="0 0 64 26">
+      <g transform="translate(4 2)">
+        <rect x="1" y="1" width="33" height="22" fill="#0b0b09" />
+        <rect width="33" height="22" fill="#fff" stroke="#0b0b09" strokeWidth=".4" />
+        <text className="px" x="2.500" y="5" fontSize="3.800" fill="#0b0b09">Pathway I</text>
+        <rect x="22" y="1.800" width="9" height="3.600" fill="#0b0b09" />
+        <text className="px" x="26.500" y="4.650" fontSize="2.900" textAnchor="middle" fill="#3bff5b">Locked</text>
+        {CRITERIA.map(([label, score, max], i) => (
+          <g key={label} transform={`translate(2.500 ${8 + i * 4.600})`} shapeRendering="crispEdges">
+            <text className="px" x="0" y="2.400" fontSize="2.900" fill="#0b0b09">{label}</text>
+            <rect x="11" y="0" width="14" height="2.800" fill="#fffbea" stroke="#0b0b09" strokeWidth=".3" />
+            <rect className="blip" style={{ animationDelay: `${i * 200}ms` }} x="11" y="0" width={(14 * score) / max} height="2.800" fill="#17863a" />
+            <text className="px" x="28" y="2.400" fontSize="2.900" textAnchor="middle" fill="#0b0b09">{score}</text>
+          </g>
+        ))}
+      </g>
+      <g transform="translate(42 2)">
+        {RANKS.map(([rank, avg], i) => (
+          <g key={rank} transform={`translate(0 ${i * 7.500})`}>
+            <rect x=".8" y=".8" width="18" height="6" fill="#0b0b09" />
+            <rect width="18" height="6" fill={i === 0 ? '#ffd84a' : '#fffbea'} stroke="#0b0b09" strokeWidth=".3" />
+            <text className="px" x="2" y="4.300" fontSize="3.800" fill="#0b0b09">{rank}</text>
+            <text className="px" x="16" y="4.300" fontSize="3.800" textAnchor="end" fill="#0b0b09">{avg}</text>
+          </g>
+        ))}
+      </g>
+    </svg>
+  );
+}
+
+// warehouse shelves on the left, the movement ledger on the right
+const SHELF = [[5, 3, 6], [2, 6, 4], [6, 1, 5]];
+const LEDGER = [['IN', '+40'], ['OUT', '-12'], ['MOVE', '8'], ['ADJ', '-2']];
+
+function Stock() {
+  return (
+    <svg viewBox="0 0 64 26">
+      <g transform="translate(4 2)" shapeRendering="crispEdges">
+        <rect x="1" y="1" width="27" height="22" fill="#0b0b09" />
+        <rect width="27" height="22" fill="#fffbea" stroke="#0b0b09" strokeWidth=".4" />
+        {SHELF.map((row, r) => (
+          <g key={r} transform={`translate(2 ${2 + r * 6.800})`}>
+            {row.map((h, i) => (
+              <rect key={i} x={i * 8} y={6 - h} width="6.500" height={h} fill={r === 1 && i === 1 ? '#3bff5b' : '#0b0b09'} />
+            ))}
+            <rect x="-1" y="6" width="25" height=".6" fill="#0b0b09" />
+          </g>
+        ))}
+      </g>
+      <g transform="translate(37 2)">
+        <rect x="1" y="1" width="23" height="22" fill="#0b0b09" />
+        <rect width="23" height="22" fill="#fff" stroke="#0b0b09" strokeWidth=".4" />
+        <rect x="1.500" y="1.500" width="8" height="3.400" fill="#3bff5b" />
+        <text className="px blip" x="5.500" y="4.250" fontSize="2.600" textAnchor="middle" fill="#0b0b09">Live</text>
+        {LEDGER.map(([kind, qty], i) => (
+          <g key={kind} className="px" fontSize="3" fill="#0b0b09">
+            <text x="2" y={9 + i * 3.800}>{kind}</text>
+            <text x="21" y={9 + i * 3.800} textAnchor="end">{qty}</text>
+          </g>
+        ))}
+      </g>
+    </svg>
+  );
+}
+
+// a phone with a route: one pin per day
+const STOPS = [[5, 21], [14, 9], [22, 17], [31, 6]];
+
+function Travel() {
+  return (
+    <svg viewBox="0 0 64 26">
+      <g transform="translate(6 1)">
+        <rect x="1" y="1" width="36" height="23" fill="#0b0b09" />
+        <rect width="36" height="23" fill="#fffbea" stroke="#0b0b09" strokeWidth=".4" />
+        <path d={`M${STOPS.map(([x, y]) => `${x} ${y}`).join('L')}`} fill="none" stroke="#0b0b09" strokeWidth=".6" strokeDasharray="1.200 .8" />
+        {STOPS.map(([x, y], i) => (
+          <g key={i} transform={`translate(${x} ${y})`}>
+            <rect className={i === STOPS.length - 1 ? 'blip' : undefined} x="-2.200" y="-2.200" width="4.400" height="4.400" fill={i === STOPS.length - 1 ? '#3bff5b' : '#ffd84a'} stroke="#0b0b09" strokeWidth=".4" />
+            <text className="px" x="0" y="1.100" fontSize="3.200" textAnchor="middle" fill="#0b0b09">{i + 1}</text>
+          </g>
+        ))}
+      </g>
+      <g transform="translate(47 2)">
+        <rect x="1" y="1" width="12" height="22" fill="#0b0b09" />
+        <rect width="12" height="22" fill="#0b0b09" stroke="#fffbea" strokeWidth=".5" />
+        <rect x="1.500" y="2" width="9" height="17" fill="#fff" />
+        <text className="px" x="6" y="6" fontSize="2.800" textAnchor="middle" fill="#0b0b09">Day 1</text>
+        <path d="M3 8.500h6M3 10.500h4.500M3 12.500h6M3 14.500h3.500" stroke="#0b0b09" strokeWidth=".6" />
+        <rect x="3" y="16" width="6" height="1.600" fill="#3bff5b" />
+      </g>
+    </svg>
+  );
+}
+
+const ART = {
+  stocksense: Stock,
+  'travel-planner': Travel,
+  'titanium-fest': GatePass,
+  'hostel-booking': Hostel,
+  'kiosk-app': Kiosk,
+  'pms-devs': Roles,
+  'devs-recruitment': Scorecard,
+};
 
 export default function ProjectArt({ id }) {
   const Art = ART[id];

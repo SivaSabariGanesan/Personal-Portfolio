@@ -17,11 +17,17 @@ export const ABOUT =
 const HEADLINE = {
   'titanium-fest': { value: '13,000+', label: 'users' },
   'hostel-booking': { value: '2,000+', label: 'students booked, 800+ payments' },
+  'devs-recruitment': { value: '3', label: 'scoring pathways, double-blind panels' },
+  stocksense: { value: '266', label: 'end-to-end tests' },
+  'travel-planner': { value: 'Day 1→N', label: 'itineraries from Gemini' },
   'kiosk-app': { value: '<100ms', label: 'transaction updates' },
   'pms-devs': { value: '4', label: 'permission levels' },
 };
 
-export const WORK = WORLDS.map((w) => ({
+// still in WORLDS for the older builds, but listed under smaller builds here
+const SMALLER = new Set(OTHER_PROJECTS.map((p) => p.id));
+
+export const WORK = WORLDS.filter((w) => !SMALLER.has(w.id)).map((w) => ({
   id: w.id,
   title: w.title,
   role: w.role,

@@ -37,7 +37,7 @@ export const WORLDS = [
   {
     id: 'hostel-booking',
     worldNumber: '02',
-    title: 'Campus Accommodation Suite',
+    title: 'Hostel Booking App',
     tagline: 'Concurrency-Safe Hostel Booking',
     shortDesc:
       'The hostel booking platform our college runs on: first-year students pick a room, pay online and get their allotment slip in minutes, with no double-booked beds.',
@@ -58,8 +58,8 @@ export const WORLDS = [
     ],
     tags: ['React', 'TypeScript', 'Django REST', 'PostgreSQL', 'Redis', 'PayU', 'Docker', 'Nginx'],
     links: {
-      live: null,
-      github: 'https://github.com/SivaSabariGanesan',
+      live: 'https://hostel.rajalakshmi.org/',
+      github: 'https://github.com/SivaSabariGanesan/hostel-booking-app',
     },
     // Visual language: block and floor grid of beds filling up
     world: {
@@ -72,7 +72,7 @@ export const WORLDS = [
   {
     id: 'kiosk-app',
     worldNumber: '03',
-    title: 'Campus Kiosk',
+    title: 'REC Food Ordering',
     tagline: 'Real-Time Transaction Pipeline',
     shortDesc: 'A WebSocket-driven digital kiosk for campus purchases with live transaction streaming.',
     role: 'Full Stack Developer',
@@ -90,7 +90,7 @@ export const WORLDS = [
     tags: ['React', 'Django', 'PostgreSQL', 'Redis', 'WebSockets', 'Razorpay'],
     links: {
       live: null,
-      github: 'https://github.com/SivaSabariGanesan',
+      github: 'https://github.com/SivaSabariGanesan/REC-KIOSK',
     },
     // Visual language: oscilloscope signal / live data feed
     world: {
@@ -131,49 +131,151 @@ export const WORLDS = [
       nodeColor: '#E8E5D8',
     },
   },
+  {
+    id: 'devs-recruitment',
+    worldNumber: '05',
+    title: 'DEVS Recruitment Portal',
+    tagline: 'Blind, Pathway-Based Candidate Scoring',
+    shortDesc:
+      'The recruitment portal for the DEVS core team: candidates apply through a multi-step form, assigned panels score them blind, and admins rank every role.',
+    role: 'Full Stack Developer',
+    period: '2025 — 2026',
+    problem:
+      'Core-team recruitment needed a fair way to take applications for several roles, split candidates across evaluator panels, and compare scores without evaluators influencing each other.',
+    solution:
+      'Built a React + TypeScript client and an Express + TypeScript API on MongoDB. Application forms are generated from database presets, evaluators only see candidates assigned to them, scores follow three pathway structures, and admins lock sessions and get averaged role rankings. Sign-in uses Google OAuth with JWT.',
+    architecture: 'React 19 · TypeScript · Tailwind CSS · Express · Bun · MongoDB · JWT · Google OAuth',
+    result:
+      'One portal for the whole recruitment cycle: applications, double-blind evaluation, locked scoring sessions and ranked shortlists per role.',
+    stats: [
+      { label: 'Scoring pathways', value: '3' },
+      { label: 'Evaluation', value: 'Double-blind' },
+      { label: 'Auth', value: 'Google OAuth' },
+      { label: 'Database', value: 'MongoDB' },
+    ],
+    tags: ['React', 'TypeScript', 'Express', 'Bun', 'MongoDB', 'JWT', 'Google OAuth'],
+    links: {
+      live: null,
+      github: 'https://github.com/SivaSabariGanesan/Devs-Core-Recruitment',
+    },
+    // Visual language: an evaluator scorecard
+    world: {
+      theme: 'scorecard',
+      description: 'A panel scorecard — criteria filling up, scores locked, candidates ranked.',
+      envColor: '#0B0B0D',
+      nodeColor: '#FFD84A',
+    },
+  },
+  {
+    id: 'stocksense',
+    worldNumber: '06',
+    title: 'StockSense',
+    tagline: 'Inventory Ledger with a Grounded AI Assistant',
+    shortDesc:
+      'Multi-warehouse inventory platform with a double-entry stock ledger, live WebSocket updates and an AI assistant that asks before it moves stock.',
+    role: 'Full Stack Developer',
+    period: '2025 — 2026',
+    problem:
+      'Manufacturing and logistics teams need stock counts they can trust across many warehouses, with every movement traceable and no half-applied updates.',
+    solution:
+      'Built on Bun, Hono, Drizzle ORM and PostgreSQL with a React frontend. Receipts, deliveries, transfers and adjustments update balances and write an immutable movement ledger in one transaction. A Groq-powered assistant answers from real data through tools and needs confirmation before any stock change. WebSocket events stream live, with Prometheus, Grafana and Loki for monitoring.',
+    architecture: 'React · Bun · Hono · Drizzle ORM · PostgreSQL · WebSockets · Groq LLM · Prometheus · Grafana',
+    result: 'Atomic stock movements with a full audit trail, live dashboards, and 266 end-to-end tests across 20 backend modules.',
+    stats: [
+      { label: 'E2E tests', value: '266' },
+      { label: 'Ledger', value: 'Immutable' },
+      { label: 'Real-time', value: 'WebSocket' },
+      { label: 'AI', value: 'Groq' },
+    ],
+    tags: ['React', 'Bun', 'Hono', 'Drizzle ORM', 'PostgreSQL', 'WebSockets', 'Groq', 'Grafana'],
+    links: {
+      live: null,
+      github: 'https://github.com/SivaSabariGanesan/ODOO-X-GCET-Stock-Sense',
+    },
+    world: {
+      theme: 'stock-ledger',
+      description: 'Warehouse shelves and a movement ledger that only ever grows.',
+      envColor: '#0B0D0B',
+      nodeColor: '#3BFF5B',
+    },
+  },
+  {
+    id: 'travel-planner',
+    worldNumber: '07',
+    title: 'AI Travel Planner',
+    tagline: 'Day-by-Day Itineraries from Gemini',
+    shortDesc:
+      'A Flutter app on an Express API that turns a destination and preferences into a day-by-day itinerary with meals, packing list and budget notes.',
+    role: 'Full Stack Developer',
+    period: '2025 — 2026',
+    problem: 'Planning a trip means stitching together places, food, budget and packing from a dozen tabs.',
+    solution:
+      'Built a Flutter app with Provider state and Material 3, backed by a TypeScript Express API on MongoDB. Users sign up with OTP email verification and JWT sessions, Gemini generates the itinerary, and a Travel Snapshot panel summarises saved trips.',
+    architecture: 'Flutter · Dart · Express · TypeScript · MongoDB · JWT · Gemini API',
+    result: 'Full sign-up-to-itinerary flow on mobile, with saved plans and trip insights on the dashboard.',
+    stats: [
+      { label: 'Client', value: 'Flutter' },
+      { label: 'AI', value: 'Gemini' },
+      { label: 'Auth', value: 'OTP + JWT' },
+      { label: 'Database', value: 'MongoDB' },
+    ],
+    tags: ['Flutter', 'Dart', 'Express', 'TypeScript', 'MongoDB', 'JWT', 'Gemini'],
+    links: {
+      live: null,
+      github: 'https://github.com/SivaSabariGanesan/AI-Travel-Planner-App',
+    },
+    world: {
+      theme: 'route-map',
+      description: 'A route across a map, one pin per day.',
+      envColor: '#0B0B0D',
+      nodeColor: '#FFD84A',
+    },
+  },
 ];
 
 export const OTHER_PROJECTS = [
   {
-    id: 'weather-app',
-    title: 'Weather App',
-    desc: 'Real-time weather dashboard using OpenWeather API.',
-    tags: ['React', 'API'],
+    id: 'answer-evaluator',
+    title: 'AI Answer Script Evaluator',
+    desc: 'Full-stack app that uses AI to evaluate students\u2019 answer scripts.',
+    tags: ['AI', 'Full Stack'],
     github: 'https://github.com/SivaSabariGanesan',
   },
   {
-    id: 'qr-generator',
-    title: 'QR Generator',
-    desc: 'Dynamic QR code generator with custom styling and download.',
-    tags: ['React', 'Canvas API'],
+    id: 'devs-portal',
+    title: 'DEVS Society Portal',
+    desc: 'Manages society events, members and activities, with Cashfree payments. React and Express on Supabase, run with Docker.',
+    tags: ['React', 'TypeScript', 'Express', 'Supabase', 'Cashfree', 'Docker'],
+    github: 'https://github.com/SivaSabariGanesan/devs-society',
+  },
+  {
+    id: 'fraud-investigation',
+    title: 'Fraud Investigation System',
+    desc: 'Team project that investigates card-fraud cases with graph queries and LLM reasoning, checked against a policy-rule engine with an audit trail.',
+    tags: ['Python', 'FastAPI', 'React', 'TypeScript', 'TigerGraph', 'LLMs'],
+    github: 'https://github.com/SivaSabariGanesan/Fraud-Investigation-System',
+    live: 'https://fraud-investigation-system.vercel.app',
+  },
+  {
+    id: 'villain-violet',
+    title: 'Villain & Violet',
+    desc: 'Watch e-commerce store. I worked on the backend and deployment.',
+    tags: ['E-commerce', 'Backend', 'Deployment'],
     github: 'https://github.com/SivaSabariGanesan',
   },
   {
-    id: 'notes-app',
-    title: 'Notes App',
-    desc: 'Markdown notes with local storage persistence and tagging.',
-    tags: ['React', 'LocalStorage', 'Markdown'],
-    github: 'https://github.com/SivaSabariGanesan',
+    id: 'bus-booking',
+    title: 'Bus Booking',
+    desc: 'Campus bus seat booking with OTP login, built on Django and PostgreSQL and deployed in Docker on Azure.',
+    tags: ['Django', 'PostgreSQL', 'Docker', 'Azure'],
+    github: 'https://github.com/SivaSabariGanesan/Bus-Booking',
+    live: 'https://bus-booking-lac-nu.vercel.app',
   },
   {
-    id: 'portfolio-v1',
-    title: 'Portfolio v1',
-    desc: 'The first iteration — HTML, CSS, vanilla JS, built from scratch.',
-    tags: ['HTML', 'CSS', 'JavaScript'],
-    github: 'https://github.com/SivaSabariGanesan',
-  },
-  {
-    id: 'color-palette',
-    title: 'Color Palette Tool',
-    desc: 'Generate, explore and export harmonious color palettes.',
-    tags: ['JavaScript', 'Canvas'],
-    github: 'https://github.com/SivaSabariGanesan',
-  },
-  {
-    id: 'markdown-previewer',
-    title: 'Markdown Previewer',
-    desc: 'Live markdown editor and previewer with syntax highlighting.',
-    tags: ['React', 'Marked.js'],
+    id: 'pms-devs',
+    title: 'PMS Devs',
+    desc: 'Project management system with role-based access for Mentor, President, VP and Lead.',
+    tags: ['React', 'Django', 'PostgreSQL', 'RBAC'],
     github: 'https://github.com/SivaSabariGanesan',
   },
 ];
