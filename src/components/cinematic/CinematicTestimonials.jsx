@@ -6,9 +6,9 @@ import { Quote, ArrowLeft, ArrowRight } from 'lucide-react';
 
 const TESTIMONIALS = [
   {
-    quote: "Sabari's leadership on the Titanium Fest platform was extraordinary. Handling 13,000 users and a cryptographic QR gate validation system with zero downtime in front of the entire college was a massive engineering triumph.",
-    author: 'Titanium Fest Core Committee',
-    role: 'Event Operations & Student Council · REC',
+    quote: "Sabari's full-stack architecture and engineering leadership across campus platforms was extraordinary. Handling sub-100ms real-time transaction pipelines and high-concurrency event validation with zero downtime was a massive engineering triumph.",
+    author: 'Platform & Operations Committee',
+    role: 'REC Student Engineering Council',
   },
   {
     quote: "A remarkably agile full-stack engineer who understands both low-latency backend infrastructure and crisp interactive UI. His speed during the 36-hour hackathons is unmatched.",

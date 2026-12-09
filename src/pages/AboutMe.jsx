@@ -147,7 +147,7 @@ export default function AboutMe() {
               period="Aug 2023 – May 2027"
               points={[
                 'Specializing in full-stack web platforms and system design',
-                'Website Lead for Titanium Fest (13,000+ registered users)',
+                'Engineering Lead for REC campus platforms (13,000+ registered users)',
                 '1st Place Winner at Saveetha Engineering College Hackathon',
               ]}
             />

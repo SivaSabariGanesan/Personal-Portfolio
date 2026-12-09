@@ -61,7 +61,7 @@ export default function SignatureProjectObject({
                 <span className="w-2.5 h-2.5 rounded-full bg-[#FF5A1F]/80" />
               </div>
               <span className="font-mono text-[0.68rem] text-[#F1EEE7] font-semibold tracking-wider ml-1">
-                TITANIUM FEST // PRODUCTION SYSTEM
+                FULL-STACK PRODUCTION ENGINE
               </span>
             </div>
             <div className="flex items-center gap-2 text-[0.62rem] font-mono text-[#FF5A1F]">

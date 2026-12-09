@@ -50,7 +50,7 @@ export default function WorldNav({ onOpenRecruiter }) {
           </span>
           <span className="text-muted">•</span>
           <span className="text-emerald">
-            13,000+ Users Served on Titanium Fest
+            3 Production Systems Shipped (Campus Kiosk · PMS Devs · Titanium Fest)
           </span>
           <span className="text-muted">•</span>
           <span className="text-bone">

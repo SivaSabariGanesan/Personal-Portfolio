@@ -358,7 +358,7 @@ export default function CinematicHero() {
                     onClick={handleEnterProject}
                     className="text-[#F1EEE7] hover:text-[#FF5A1F] transition-colors font-medium flex items-center gap-1 mt-0.5"
                   >
-                    <span>TITANIUM FEST (13K+)</span>
+                    <span>FEATURED SYSTEMS (3)</span>
                     <ArrowUpRight className="w-3.5 h-3.5 text-[#FF5A1F]" />
                   </button>
                 </div>
@@ -456,7 +456,7 @@ export default function CinematicHero() {
         <div className="flex items-center gap-3">
           <span className="text-[0.62rem] font-mono text-[#FF5A1F] font-bold">01 //</span>
           <span className="text-xs font-mono text-[#85827A] group-hover:text-[#F1EEE7] uppercase tracking-wider transition-colors">
-            ENTERING PROJECT: <strong className="text-[#F1EEE7]">TITANIUM FEST PRODUCTION SYSTEM</strong>
+            FEATURED SHOWCASE: <strong className="text-[#F1EEE7]">PRODUCTION SYSTEMS & ARCHITECTURE</strong>
           </span>
         </div>
 

@@ -216,7 +216,7 @@ export default function WorldEnv({ onOpenRecruiter }) {
             <div className="space-y-3 pt-1">
               <div>
                 <div className="flex justify-between text-xs font-mono text-bone mb-1">
-                  <span>Titanium &amp; WebSocket Architecture</span>
+                  <span>Real-Time &amp; High-Concurrency Pipeline</span>
                   <span className="text-cyan font-bold">&lt;42ms (98% Optimized)</span>
                 </div>
                 <div className="w-full bg-obsidian h-2 border border-grid">

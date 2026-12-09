@@ -76,7 +76,7 @@ export default function CinematicStat() {
         {/* Minimal Supporting Editorial Copy */}
         <div ref={metaRef} className="pt-12 max-w-2xl">
           <p className="text-[#85827A] text-base md:text-lg font-body leading-relaxed">
-            The infrastructure behind the official Titanium Fest platform at Rajalakshmi Engineering College. High-traffic registration spikes, real-time cryptographic QR gate pass validations, and seamless payment processing under continuous concurrent load.
+            Production engineering across high-concurrency systems at Rajalakshmi Engineering College. Spanning real-time WebSocket transaction streams for Campus Kiosk, RBAC project workflow engines for PMS Devs, and campus event platforms handling 13,000+ registrations.
           </p>
         </div>
 
