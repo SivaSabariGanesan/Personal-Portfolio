@@ -48,18 +48,43 @@ export const SKILLS = skillCategories.map((c) => ({ label: c.label, items: c.ski
 
 export const EXPERIENCE = [
   {
-    years: '2025 — 2026',
-    role: 'Full Stack Developer Intern',
-    org: 'WeDigi Studio',
-    detail:
-      'Shipped client apps from Figma to production: React interfaces, FastAPI services on PostgreSQL, container deploys on Coolify.',
+    years: 'Jun — Sep 2026',
+    role: 'Software Developer Intern',
+    org: 'Firstsource Private Limited',
+    detail: 'Worked on the backend of an enterprise Procure-to-Pay application used to raise, approve and track company purchases.',
+    points: [
+      'Built backend APIs and business logic in Python and FastAPI.',
+      'Implemented 2 core procurement workflows, Purchase Requests and Purchase Orders, each with multi-step approvals.',
+      'Added role-based access control so every approval step is limited to the right people.',
+      'Wrote the database operations behind both workflows.',
+      'Integrated frontend and backend features with the development team and debugged issues across both.',
+    ],
+    tags: ['Python', 'FastAPI', 'RBAC', 'REST APIs', 'SQL'],
   },
   {
-    years: '2024',
+    years: 'Dec 2025 — Feb 2026',
+    role: 'Full Stack Developer Intern',
+    org: 'WeDigi Studio',
+    detail: 'Worked on both development and deployment of live client applications during a 3-month internship.',
+    points: [
+      'Built the HomeMan API in Node.js, TypeScript and Express.js, with Firebase Authentication and 3 sign-in methods.',
+      'Tested the API with Vitest and Supertest and documented it with Swagger/OpenAPI.',
+      'Containerised the HomeMan backend with Docker and handled production deployments on Coolify.',
+      'Developed React.js interfaces and REST APIs for live client projects, and optimised database queries.',
+    ],
+    tags: ['Node.js', 'TypeScript', 'Express.js', 'Firebase Auth', 'Docker', 'Coolify', 'React.js', 'Vitest'],
+  },
+  {
+    years: '2025 — 2026',
     role: 'Website Engineering Lead',
     org: 'Titanium Fest, REC',
-    detail:
-      'Led the event platform: 13,000+ signups, 1,900+ PayU payments and a QR gate-pass system that handled 3,400+ scans.',
+    detail: 'Led the website team behind the live event platform for Titanium Fest at Rajalakshmi Engineering College.',
+    points: [
+      'Worked on backend development and deployment of a platform with 13,000+ signups and 4,700+ registrations.',
+      'Integrated the PayU payment gateway with secure transaction handling, processing 1,900+ payments.',
+      'Built a QR gate-pass system with real-time validation that handled 3,400+ scans during live events.',
+    ],
+    tags: ['Next.js', 'PostgreSQL', 'PayU', 'QR Systems'],
   },
   {
     years: '2023 — 2027',

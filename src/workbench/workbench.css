@@ -188,6 +188,10 @@ body:has(.boot) { transition: none; }
 .panel h3 { font-size: 40px; line-height: 0.95; }
 .years { display: inline-block; background: var(--neon); color: var(--ink); font: 14px var(--mono); padding: 2px 8px; margin-bottom: 14px; }
 .org { font-weight: 600; color: var(--neon); margin: 6px 0 12px; }
+.job-points { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 8px; }
+.job-points li { position: relative; padding-left: 20px; opacity: 0.85; }
+.job-points li::before { content: '■'; position: absolute; left: 0; top: 0.1em; font-size: 0.7em; color: var(--neon); }
+.panel .tags { margin-top: 18px; }
 
 /* contact */
 .contact { padding-block: clamp(70px, 9vw, 140px); }

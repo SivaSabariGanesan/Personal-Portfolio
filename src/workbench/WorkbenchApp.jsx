@@ -347,11 +347,13 @@ export default function WorkbenchApp() {
           <div className="jobs">
             <div className="rail" aria-hidden="true"><i /></div>
             {EXPERIENCE.map((j) => (
-              <article key={j.role} className="panel" data-reveal>
+              <article key={`${j.role}-${j.org}`} className="panel" data-reveal>
                 <p className="years">{j.years}</p>
                 <h3 className="px">{j.role}</h3>
                 <p className="org">{j.org}</p>
                 <p>{j.detail}</p>
+                {j.points && <ul className="job-points">{j.points.map((p) => <li key={p}>{p}</li>)}</ul>}
+                {j.tags && <div className="tags">{j.tags.map((t) => <span key={t}>{t}</span>)}</div>}
               </article>
             ))}
           </div>
