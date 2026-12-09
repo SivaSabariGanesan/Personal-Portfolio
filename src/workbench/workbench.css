@@ -165,6 +165,7 @@ body:has(.boot) { transition: none; }
 .art svg { width: 100%; height: 100%; max-height: 300px; padding: 14px; }
 .art-titanium-fest { background: #17863a; }
 .art-pms-devs { background: var(--ink); }
+.art-hostel-booking { background: #ffd84a; }
 .scan { animation: scan 2.4s steps(16) infinite alternate; }
 @keyframes scan { to { transform: translateY(16px); } }
 .blip { animation: blip 1.4s steps(3) infinite alternate; }

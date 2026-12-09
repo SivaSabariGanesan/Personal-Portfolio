@@ -80,7 +80,45 @@ function Roles() {
   );
 }
 
-const ART = { 'titanium-fest': GatePass, 'kiosk-app': Kiosk, 'pms-devs': Roles };
+// a hostel block: 4 floors x 6 rooms, most beds taken, one being booked right now
+const FLOORS = 4;
+const ROOMS = 6;
+const FREE = new Set(['0-1', '0-4', '1-5', '2-2', '3-0', '3-3']);
+const BOOKING = '1-2';
+
+function Hostel() {
+  return (
+    <svg viewBox="0 0 64 26">
+      <rect x="5.200" y="3.200" width="31" height="22" fill="#0b0b09" />
+      <rect x="4" y="2" width="31" height="22" fill="#fffbea" stroke="#0b0b09" strokeWidth=".5" />
+      <path d="M4 2l15.500-1.500L35 2" fill="none" stroke="#0b0b09" strokeWidth=".5" />
+      <g shapeRendering="crispEdges">
+        {Array.from({ length: FLOORS }, (_, f) =>
+          Array.from({ length: ROOMS }, (_, r) => {
+            const k = `${f}-${r}`;
+            const fill = k === BOOKING ? '#ffd84a' : FREE.has(k) ? '#3bff5b' : '#0b0b09';
+            return (
+              <rect key={k} className={k === BOOKING ? 'blip' : undefined}
+                x={6 + r * 4.6} y={4 + f * 5} width="3.600" height="3.800" fill={fill} />
+            );
+          })
+        )}
+      </g>
+      <g transform="translate(41 3)">
+        <rect x="1" y="1" width="19" height="20" fill="#0b0b09" />
+        <rect width="19" height="20" fill="#fff" stroke="#0b0b09" strokeWidth=".4" />
+        <g className="px" fill="#0b0b09">
+          <text x="9.500" y="5.500" fontSize="4" textAnchor="middle">Allotted</text>
+          <text x="9.500" y="10.500" fontSize="5" textAnchor="middle">B-204</text>
+        </g>
+        <path d="M3 13h13M3 15.500h9" stroke="#0b0b09" strokeWidth=".6" />
+        <rect x="3" y="17" width="13" height="1.600" fill="#3bff5b" />
+      </g>
+    </svg>
+  );
+}
+
+const ART = { 'titanium-fest': GatePass, 'hostel-booking': Hostel, 'kiosk-app': Kiosk, 'pms-devs': Roles };
 
 export default function ProjectArt({ id }) {
   const Art = ART[id];

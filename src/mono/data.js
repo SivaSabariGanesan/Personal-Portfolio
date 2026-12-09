@@ -16,6 +16,7 @@ export const ABOUT =
 // The one number that sums up each project, shown in the hover card.
 const HEADLINE = {
   'titanium-fest': { value: '13,000+', label: 'users' },
+  'hostel-booking': { value: '2,000+', label: 'students booked, 800+ payments' },
   'kiosk-app': { value: '<100ms', label: 'transaction updates' },
   'pms-devs': { value: '4', label: 'permission levels' },
 };
